@@ -180,7 +180,7 @@
       link: 'pricing.html#toc-store', preview: 'pricing.html#toc-store', minutes: 10,
       next: '先确认本店房量档 → 看交付清单 → 邮件确认',
       tags: ['按店计价', '房量三档', '不承诺提升幅度']
-    }
+    },
     {
       id: 'yingli-course', cat: 'course', name: '收益管理实战课 · 10 模块自学版',
       value: '10 个模块、每周交数出招复盘，结业带走一套数字都是自己店的决策卡；不是训练营。',
