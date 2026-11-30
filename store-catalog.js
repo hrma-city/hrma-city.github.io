@@ -156,15 +156,7 @@
       tags: ['组合包', '有预览']
     },
 
-    /* ---------- 授权 · 2 件（教师包 / 院校授权） ---------- */
-    {
-      id: 'lic-teacher', cat: 'license', name: '教师备课授权包',
-      value: '46 章课件 + 14 教案 + 讲稿 + 题库 + 评分量规，用自己的老师就能开课。',
-      price: '¥1,999 / 年', priceType: 'paid',
-      link: 'courseware-studio.html', preview: 'teacher-manual-vol1.html', minutes: 20,
-      next: '拿到包 → 用质量手册核对授课规范与判分标准',
-      tags: ['教师版', '带质量手册']
-    },
+    /* ---------- 授权 · 院校授权 ---------- */
     {
       id: 'lic-school', cat: 'license', name: '院校课程包授权',
       value: '一套完整的基础设施：教材/判定表/题库/证书考点，学校自己开课、学生可获证书。',
