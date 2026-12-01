@@ -176,7 +176,7 @@
     {
       id: 'yingli-course', cat: 'course', name: '收益管理实战课 · 10 模块自学版',
       value: '10 个模块、每周交数出招复盘，结业带走一套数字都是自己店的决策卡；不是训练营。',
-      price: '¥799', priceType: 'paid',
+      price: '社区年费含', priceType: 'sample',
       link: 'product-yingli-course.html', preview: 'products/course/camp-design.html', minutes: 60,
       next: '先看课程设计 → 用四周作业循环做一次判断',
       tags: ['课程', '10 模块', '自学']
@@ -184,7 +184,7 @@
     {
       id: 'yingli-ppt', cat: 'slide', name: '案例库与决策卡 PPT',
       value: '20 卡切片 19 页、55 案例精选 13 页、全量 74 页图片版与可编辑版，按可信度分色。',
-      price: '精选 ¥99 · 全量可编辑 ¥399', priceType: 'paid',
+      price: '社区年费含', priceType: 'sample',
       link: 'product-yingli-ppt.html', preview: 'products/ppt/case-library-74p-web.html', minutes: 10,
       next: '先看 13 页精选 → 需要逐条讲再取全量版',
       tags: ['PPT', '可编辑', '案例分色']
@@ -192,7 +192,7 @@
     {
       id: 'yingli-excel', cat: 'sheet', name: '案例对照表 + 作业模板',
       value: '43 条逐卡对照、55 个案例库、五年份与城市换算；作业模板 5 表 156 公式，填数出结果。',
-      price: '¥199', priceType: 'paid',
+      price: '社区年费含', priceType: 'sample',
       link: 'product-yingli-excel.html', preview: 'products/excel/homework-template.xlsx', minutes: 15,
       next: '先填价格日历 → 周五复盘看判断差多少',
       tags: ['Excel', '156 公式', '三档可信度']
@@ -200,7 +200,7 @@
     {
       id: 'yingli-cards', cat: 'card', name: '20 张决策卡 · 教学切片',
       value: '诊断、定价、渠道、库存与落地四类动作卡；是教材与判定表的切片，不是第三套标准。',
-      price: '¥39', priceType: 'paid',
+      price: '社区年费含', priceType: 'sample',
       link: 'product-yingli-cards.html', preview: 'decision-cards-mindmap.html', minutes: 5,
       next: '看图 → 追章号与表号 → 做四周样题',
       tags: ['卡片', '教学切片', '可打印']
@@ -208,7 +208,7 @@
     {
       id: 'yingli-images', cat: 'image', name: '案例图包与决策导图',
       value: '算账示意图、课程配图与 20 卡导图；图上标明示意，不是案例实测数据。',
-      price: '¥29', priceType: 'paid',
+      price: '社区年费含', priceType: 'sample',
       link: 'product-yingli-images.html', preview: 'products/cards/decision-cards-mindmap.png', minutes: 3,
       next: '放进讲义前 → 换成自己店的数字',
       tags: ['图片', '示意图', '导图']
