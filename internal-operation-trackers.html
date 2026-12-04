@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>内部运营记录表：升级信号 + 答一个教不了的问题 · RMC</title>
+<style>
+:root{--navy:#173e5b;--ink:#1f2937;--mut:#5b6a7d;--line:#dfe6ed;--bg:#f7f9fb;--gold:#b8894a;--ok:#2e7d52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 20px 70px}h1{font-size:23px;color:var(--navy)}
+h2{font-size:18px;color:var(--navy);margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
+.note{background:#fdf8ef;border-left:4px solid var(--gold);border-radius:8px;padding:11px 15px;font-size:13px;color:#5a4a32;margin-top:10px}
+.small{font-size:12.5px;color:var(--mut)}a{color:#1d6fb8}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef3f8;color:var(--navy)}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:13.5px/1.6 inherit;background:#fff}
+textarea{min-height:56px;resize:vertical}
+button{background:var(--navy);color:#fff;border:0;border-radius:7px;padding:8px 15px;cursor:pointer;font-weight:600;font-size:13.5px;margin:6px 6px 0 0}
+button.ghost{background:#eef3f8;color:var(--navy)}
+.row{display:grid;grid-template-columns:1.1fr 1.7fr 1fr 1fr 1.6fr;gap:6px;margin:6px 0;align-items:start}
+.row.q{grid-template-columns:1.6fr 1.6fr 1fr 1.4fr}
+.hd{font-weight:700;color:var(--navy);font-size:12.5px}
+.tip{background:#eef6f2;border-left:4px solid var(--ok);border-radius:8px;padding:10px 14px;font-size:13px;color:#1e5b3e;margin-top:10px}
+</style></head><body><div class="wrap">
+<h1>内部运营记录表</h1>
+<p class="small">内部工具 · 2026-12-04 · 数据只存本机浏览器（localStorage），不上传；换设备请复制导出。</p>
+
+<div class="card">
+<div class="note"><b>两张表的用途</b>：① <b>升级信号清单</b>——记录谁在追问超出标准范围的问题，这份清单决定何时推下一层产品、下一层该含什么；② <b>答一个教不了的问题</b>——坦诚记录你答不上来的问题，把"咨询顾问没教过书"的弱点转成"认真补短板"的信任证据。</div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">① 升级信号清单</h2>
+<div class="row"><span class="hd">教师 / 院系</span><span class="hd">他问了什么（原话）</span><span class="hd">信号类型</span><span class="hd">日期</span><span class="hd">下一步 / 触发哪一层</span></div>
+<div id="sigRows"></div>
+<div class="row"><input id="n1" placeholder="教师或院系"><input id="n2" placeholder="原话，越具体越好"><select id="n3"><option>超出标准范围</option><option>院系询问后续</option><option>标准明显不够用</option><option>想对外讲/咨询</option><option>要求定制</option></select><input id="n4" type="date"><input id="n5" placeholder="如：进 L3 定制 / 写进 L4 设计"></div>
+<button onclick="addSig()">添加一条</button><button class="ghost" onclick="exp('sig')">导出 CSV</button><button class="ghost" onclick="clr('sig')">清空</button>
+<div class="tip">判断规则：同一类信号出现 3 次以上，说明下一层产品该做了；单点信号只记录不动作。</div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">② 答一个教不了的问题</h2>
+<div class="row q"><span class="hd">问题（原话）</span><span class="hd">我当时怎么答的</span><span class="hd">日期</span><span class="hd">发布状态</span></div>
+<div id="qRows"></div>
+<div class="row q"><input id="q1" placeholder="如：学生没有数据怎么实训？"><input id="q2" placeholder="如实记录答不上来的部分"><input id="q3" type="date"><select id="q4"><option>未发布</option><option>已写文章</option><option>已发公众号</option><option>暂不公开</option></select></div>
+<button onclick="addQ()">添加一条</button><button class="ghost" onclick="exp('q')">导出 CSV</button><button class="ghost" onclick="clr('q')">清空</button>
+<div class="tip">发布时写清"这个问题我还在找答案"，不硬答、不编。这是最值得公开的信任证据。</div>
+</div>
+
+<script>
+var K={sig:'rmc_upgrade_signals',q:'rmc_cant_answer'};
+function load(k){try{return JSON.parse(localStorage.getItem(K[k])||'[]')}catch(e){return []}}
+function save(k,v){localStorage.setItem(K[k],JSON.stringify(v));render()}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+ var s=load('sig'),q=load('q');
+ document.getElementById('sigRows').innerHTML=s.map((r,i)=>'<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span><span>'+esc(r[2])+'</span><span>'+esc(r[3])+'</span><span>'+esc(r[4])+' <a href="javascript:;" onclick="del(\'sig\','+i+')">删</a></span></div>').join('');
+ document.getElementById('qRows').innerHTML=q.map((r,i)=>'<div class="row q"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span><span>'+esc(r[2])+'</span><span>'+esc(r[3])+' <a href="javascript:;" onclick="del(\'q\','+i+')">删</a></span></div>').join('');
+}
+function addSig(){var r=[n1.value,n2.value,n3.value,n4.value,n5.value];if(!r[0]&&!r[1])return;var a=load('sig');a.push(r);save('sig',a);['n1','n2','n5'].forEach(function(id){document.getElementById(id).value=''})}
+function addQ(){var r=[q1.value,q2.value,q3.value,q4.value];if(!r[0])return;var a=load('q');a.push(r);save('q',a);['q1','q2'].forEach(function(id){document.getElementById(id).value=''})}
+function del(k,i){var a=load(k);a.splice(i,1);save(k,a)}
+function clr(k){if(confirm('确定清空？导出后再清。'))save(k,[])}
+function exp(k){var a=load(k),csv=a.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(',')}).join('\n');var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(blob),a2=document.createElement('a');a2.href=u;a2.download=k+'_'+new Date().toISOString().slice(0,10)+'.csv';a2.click();URL.revokeObjectURL(u)}
+render();
+</script>
+<p class="foot small">内部工具，数据不上传；<a href="index.html">回到首页</a>　<a href="lighthouse-teacher-screening.html">灯塔筛选工具 →</a></p>
+</div><script src="assets/js/access-gate.js?v=v12"></script></body></html>
