@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow"><meta name="description" content="量价拆解： RevPAR 变了，是谁贡献的｜一个模块、一个真实算例、一份教学解析。RMC 收益管理教学案例。">
+<title>量价拆解： RevPAR 变了，是谁贡献的｜教学案例 03 · RMC 收益管理社区</title><style>
+:root{--navy:#173e5b;--blue:#1d6fb8;--ink:#1f2937;--mut:#5b6a7d;--line:#dfe6ed;--bg:#f7f9fb;--gold:#b8894a;--ok:#2e7d52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.85 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:22px 20px 70px}
+.hero{background:#173e5b;color:#fff;border-radius:14px;padding:26px 28px;margin-bottom:14px}
+.hero .k{color:#e6c78f;font-size:12px;font-weight:700;letter-spacing:.08em}.hero h1{font-size:25px;margin:7px 0}.hero p{margin:3px 0;color:#c3d4e8;font-size:13.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 21px;margin:13px 0}
+.card h2{font-size:18px;color:var(--navy);margin:0 0 10px}
+.fml{background:#eef6f2;border-left:4px solid #2e7d52;border-radius:8px;padding:10px 14px;margin:8px 0;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:#1e5b3e}
+.ex{background:#f9fafb;border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin:9px 0;font-size:14px}
+.judge{background:#fdf8ef;border-left:4px solid #b8894a;border-radius:8px;padding:10px 14px;margin:8px 0;font-size:13.5px;color:#5a4a32}
+.lesson{background:#eef3f8;border-left:4px solid var(--navy);border-radius:8px;padding:11px 15px;margin-top:12px;font-size:14px;color:#274260}
+.small{font-size:12.5px;color:var(--mut)}a{color:var(--blue)}b{color:var(--navy)}
+ol,ul{margin:8px 0 8px 22px;padding:0}li{margin:5px 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.nav a{border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12.5px;text-decoration:none;background:#fff}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="k">RMC · 教学案例 · MODULE 03 · 动态定价</div><h1>量价拆解： RevPAR 变了，是谁贡献的</h1>
+<p>一个模块 · 一个真实算例 · 一份教学解析</p><p>对应教材第 03 周　<a href="../textbook/ch03.html" style="color:#e6c78f">看教材正文 →</a></p></div>
+<div class="card"><h2>核心公式（讲义原文）</h2>
+<div class="fml">核心公式 价格弹性 E = 需求量变动% ÷ 价格变动%
+收入变动 ≈ (1 + 量变动%) × (1 + 价变动%) − 1
+临界条件：量变动% &gt; 1/(1 − 降价幅度) − 1 算例 1： 价降 20%（−20%），量升 25%（+25%）。 收入变动 = 1.25 × 0.80 − 1 = 0% —— 白忙一场。 若量只升 15%：1.15 × 0.80 − 1 = −8% （亏）。 若量升 40%：1.40 × 0.80 − 1 = +12% （赚）。 算例 2（临界速查）： 降 10% → 量需涨 11.1% 降 20% → 量需涨 25% 降 30% → 量需涨 42.9% 降 50% → 量需涨 100% 。 降价幅度越大，回本越难——这是最常用的速判表。</div>
+<div class="fml">算例 4 · 一次带 buy-down 的完整核算 房价 600，打八折 → 480，每间让利 120
+活动带来 150 间夜，其中 60 间本会全价购买
+收入变化 = (150-60)×480 + 60×480 - 150×600(原全价假设)
+简化：新增 90 间 × 480 = 43,200
+ 损失 60 间 × 120 = 7,200
+净效果 = 43,200 − 7,200 = +36,000 若加栅栏后，60 间中有一半（30 间）不再享受折扣： 损失降为 30 × 120 = 3,600 → 净效果 = 43,200 + 30×120 − 3,600 = +43,200 。 栅栏让同一场促销多赚 7,200 元，而它几乎不花成本。</div>
+<div class="fml">核心判据（三条信号） ① 在手 ≥ 历史同期在手 × (1 + 阈值)
+② pickup 速度 &gt; 历史同期
+③ 剩余天数 &gt; 最低提前期
+三条全中 → 涨；缺任一 → 不动或改用可得性控制 算例 1（全中，涨）： 距入住 14 天，在手 52 间（去年同期 40 间）→ 高出 30%，阈值 10% → ①满足。 近 3 天日均 pickup 12 间（历史 7 间）→ ②满足。剩 14 天 → ③满足。 三条全中 → 上调 BAR 一档。 算例 2（缺一，不动）： 在手 52（高 30%），但 pickup 日均 4 间（历史 7 间，更慢）。 说明需求后劲不足（可能是早期一个大团队撑起来的）→ 不涨。 算例 3（时间紧）： 只剩 1 天，剩 5 间，在手高、pickup 快。 但时间太短，涨价可能把客人吓走 → 应保守，宁可卖掉。</div>
+<div class="fml">算例 4 · 三条信号的四种组合 ① 在手高 + pickup 快 + 时间充裕 → 涨（最标准的涨价信号）
+② 在手高 + pickup 慢 + 时间充裕 → 不涨（警惕早期大单虚高）
+③ 在手高 + pickup 快 + 时间紧迫 → 谨慎（宁可卖掉，别贪）
+④ 在手低 + pickup 快 + 时间充裕 → 观察（可能后劲足，再等两天） 只有第 ① 种是明确的涨价信号。 很多酒店犯的错是把第 ② 种当成信号——看到一个团队订了 40 间就以为需求很旺，结果散客一直没来。 记住：pickup 才是速度表，在手只是里程表。</div>
+<p class="small">公式摘自《酒店收益管理》现行正典。阈值与系数是教学示例值，用于课堂练习；用前请按本店数据校准。</p></div>
+<div class="card"><h2>把公式用到真实算例上</h2>
+<div class="ex">算例 1： 价降 20%（−20%），量升 25%（+25%）。 收入变动 = 1.25 × 0.80 − 1 = 0% —— 白忙一场。 若量只升 15%：1.15 × 0.80 − 1 = −8% （亏）。 若量升 40%：1.40 × 0.80 − 1 = +12% （赚）。 算例 2（临界速查）： 降 10% → 量需涨 11.1% 降 20% → 量需涨 25% 降 30% → 量需涨 42.9% 降 50% → 量需涨 100% 。 降价幅度越大，回本越难——这是最常用的速判表。</div>
+<div class="ex">若加栅栏后，60 间中有一半（30 间）不再享受折扣： 损失降为 30 × 120 = 3,600 → 净效果 = 43,200 + 30×120 − 3,600 = +43,200 。 栅栏让同一场促销多赚 7,200 元，而它几乎不花成本。</div>
+<div class="ex">用法： 任何降价提议，先答这七项。 第 2、3、4 项任一不满足，就不该降。</div>
+<div class="ex">结论：七项中有四项不满足 → 不跟降到 350。 替代方案： 维持 500，加赠早餐与升级券（成本 50，相当于隐性让利 10%），既不破坏价格体系，也守住了回升的通道。</div>
+<div class="lesson"><b>这一课：</b>先认出题目给的是哪个量，再选公式；公式背下来不算会，换个数字还能算对才算会。</div></div>
+<div class="card"><h2>判定表：什么时候用、什么时候不用</h2>
+<div class="judge">本章判定表 · 该不该降这一档价（逐项勾选） 降价后量能涨多少？ 涨幅 &gt; 临界值（见上方速查）→ 划算；否则不划算 会不会挤走高价客？ 有栅栏（提前订/不可退/会员/资质）→ 可降；无栅栏 → 先加栅栏再降 离入住日还有多久？ 还早 → 有时间等高价客，慎降；临近 → 该降就降（空房归零） 是否低于变动成本？ 是 → 绝对不降 （第 30 章） 竞品会跟吗？ 会跟 → 降价无意义，只会一起亏；不跟 → 才有效 能否用"加价值"替代？ 赠早餐/升级/积分的成本通常低于降价 → 优先加价值 降了还能涨回来吗？ 不能 → 这是永久降价，需慎重（第 6 章） 用法： 任何降价提议，先答这七项。 第 2、3、4 项任一不满足，就不该降。</div>
+<div class="judge">场景：竞品降到 350，销售要求跟降到 350（您现价 500） 降幅多少？ 500→350 = 降 30% → 量需涨 42.9% 才回本 量能涨这么多吗？ 历史同类情况最多涨 20% → 不能 ✗ 有栅栏吗？ 销售提议是"对所有客人" → 无栅栏 ✗ 低于变动成本？ 变动成本 120，350 &gt; 120 → 未破底线 ✓ 竞品是长期降吗？ 新开业爬坡，预计 3–6 个月 → 不是长期 ✗ 能否加价值替代？ 可加早餐(成本30)+升级券(20) → 优先用这个 ✓ 降了能涨回吗？ 客人在平台已形成低价预期 → 难 ✗ 结论：七项中有四项不满足 → 不跟降到 350。 替代方案： 维持 500，加赠早餐与升级券（成本 50，相当于隐性让利 10%），既不破坏价格体系，也守住了回升的通道。</div>
+<div class="judge">遇到下面这些情况，直接按"动作"做 有人提"降到 299" 先问 量能涨多少 ，再对照临界表（降 30% 需涨 42.9%） 要做淡季促销 必须配 栅栏 （提前期/不可退/会员），否则等于永久降价 老客户也开始用折扣 说明 buy-down 发生了 → 立即加严栅栏 不知道需求敏不敏感 小范围测试 （限量限时）测出弹性，不要猜 竞品降价了 走第 6 章流程：先看原因与 MPI，不急着跟</div>
+<div class="judge">本章判定表 · 涨价决策 在手 vs 历史同期 高出阈值（建议 10–15%）→ 考虑涨；持平或低于 → 不涨 pickup 速度 快于历史 → 涨；慢于历史 → 即使在手高也不涨（警惕团队虚高） 剩余天数 &gt;7 天 → 可从容涨；2–7 天 → 小幅涨；≤1 天 → 慎涨（宁可卖掉） 竞品价格 已高于竞品 15% 以上 → 再涨会流失；明显低于竞品 → 可涨 库存水位 剩余 ≤10–15% → 优先关低价档 （可得性控制），而非直接提价 动作顺序 先关低价档 → 再加限制（MinLOS）→ 最后才提 BAR 涨后观察 涨价后 24 小时内盯 pickup；若明显变慢 → 立即回撤 用法： 每天对照这七项。 关键是第 6 行的顺序 ——先动可得性，最后才动价格。直接提价是最贵的一种涨法。</div>
+<p class="small">判定表教的是边界条件。同一条公式，在不同条件下动作不同——这正是"看表"比"背公式"重要的原因。</p></div>
+<div class="card"><h2>案例导航（18 篇）</h2><div class="nav">
+<a href="teaching-case-01.html">01 三个分母：OCC、ADR、RevPAR 到底差在哪</a><a href="teaching-case-02.html">02 MPI、ARI、RGI：为什么必须除以 100</a><a href="teaching-case-03.html">03 量价拆解： RevPAR 变了，是谁贡献的</a>
+</div></div>
+<p class="small"><a href="../teaching-case-overbooking.html">← 教学案例首篇（超售精讲）</a>　<a href="../teacher-toolkit-track.html">收益管理教学陪跑 →</a>　<a href="../index.html">回到首页</a></p>
+</div><script src="../assets/js/access-gate-public.js"></script></body></html>

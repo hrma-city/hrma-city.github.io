@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow"><meta name="description" content="预测不是猜：Pickup 偏差怎么算｜一个模块、一个真实算例、一份教学解析。RMC 收益管理教学案例。">
+<title>预测不是猜：Pickup 偏差怎么算｜教学案例 04 · RMC 收益管理社区</title><style>
+:root{--navy:#173e5b;--blue:#1d6fb8;--ink:#1f2937;--mut:#5b6a7d;--line:#dfe6ed;--bg:#f7f9fb;--gold:#b8894a;--ok:#2e7d52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.85 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:22px 20px 70px}
+.hero{background:#173e5b;color:#fff;border-radius:14px;padding:26px 28px;margin-bottom:14px}
+.hero .k{color:#e6c78f;font-size:12px;font-weight:700;letter-spacing:.08em}.hero h1{font-size:25px;margin:7px 0}.hero p{margin:3px 0;color:#c3d4e8;font-size:13.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 21px;margin:13px 0}
+.card h2{font-size:18px;color:var(--navy);margin:0 0 10px}
+.fml{background:#eef6f2;border-left:4px solid #2e7d52;border-radius:8px;padding:10px 14px;margin:8px 0;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:#1e5b3e}
+.ex{background:#f9fafb;border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin:9px 0;font-size:14px}
+.judge{background:#fdf8ef;border-left:4px solid #b8894a;border-radius:8px;padding:10px 14px;margin:8px 0;font-size:13.5px;color:#5a4a32}
+.lesson{background:#eef3f8;border-left:4px solid var(--navy);border-radius:8px;padding:11px 15px;margin-top:12px;font-size:14px;color:#274260}
+.small{font-size:12.5px;color:var(--mut)}a{color:var(--blue)}b{color:var(--navy)}
+ol,ul{margin:8px 0 8px 22px;padding:0}li{margin:5px 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.nav a{border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12.5px;text-decoration:none;background:#fff}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="k">RMC · 教学案例 · MODULE 04 · 需求预测</div><h1>预测不是猜：Pickup 偏差怎么算</h1>
+<p>一个模块 · 一个真实算例 · 一份教学解析</p><p>对应教材第 04 周　<a href="../textbook/ch04.html" style="color:#e6c78f">看教材正文 →</a></p></div>
+<div class="card"><h2>核心公式（讲义原文）</h2>
+<div class="fml">核心公式 某日最终预订量预测 = 当前在手 + Σ(剩余各提前期的历史 pickup)
+pickup(提前期 d) = 历史上「距入住 d 天」那天新增的预订数
+预测准确度：MAPE（平均绝对百分比误差）&lt;10% 为良好 算例： 距某日还有 10 天，当前在手 50 间。 历史 pickup：D-10 新增 4、D-9 增 5、D-8 增 3……D-1 增 2，剩余期合计约 35 间。 预测最终 = 50 + 35 = 85 间 。可售 100 间 → 预计出租率 85%，属紧俏 → 可执行保护位与关低价档。 关键：随着时间推进，用实际 pickup 替换历史值，预测会自动收敛变准。</div>
+<div class="fml">算例 3 · 预测随时间的自我修正 D-10：在手 50，历史剩余 pickup 35 → 预测最终 85
+D-7 ：在手 63（实际新增 13，历史为 11）→ 略快
+ 剩余 pickup 修正为 26 → 预测最终 89
+D-3 ：在手 78（新增快于历史）→ 预测最终 94
+D-1 ：在手 91 → 预测最终 93（收敛） 预测会随实际数据不断收敛，越临近越准。 这正是"每天用实际替换历史"的意义—— 预测不是一次算完就放着，而是每天在更新。 若某天实际 pickup 明显偏离，就是需要人工干预的信号（检查是否有事件变化或渠道异常）。</div>
+<p class="small">公式摘自《酒店收益管理》现行正典。阈值与系数是教学示例值，用于课堂练习；用前请按本店数据校准。</p></div>
+<div class="card"><h2>把公式用到真实算例上</h2>
+<div class="ex">算例： 距某日还有 10 天，当前在手 50 间。 历史 pickup：D-10 新增 4、D-9 增 5、D-8 增 3……D-1 增 2，剩余期合计约 35 间。 预测最终 = 50 + 35 = 85 间 。可售 100 间 → 预计出租率 85%，属紧俏 → 可执行保护位与关低价档。 关键：随着时间推进，用实际 pickup 替换历史值，预测会自动收敛变准。</div>
+<div class="ex">预测会随实际数据不断收敛，越临近越准。 这正是"每天用实际替换历史"的意义—— 预测不是一次算完就放着，而是每天在更新。 若某天实际 pickup 明显偏离，就是需要人工干预的信号（检查是否有事件变化或渠道异常）。</div>
+<div class="ex">用法： 预测与日历是"一个定性、一个定量"： 日历告诉您哪天特殊，pickup 告诉您实际来了多少。 两者配合才是完整预测。</div>
+<div class="ex">结论：预测偏了不可怕，可怕的是不查原因、也不修正动作。 预测的价值一半在于估算，一半在于"偏差触发您去查发生了什么"。</div>
+<div class="lesson"><b>这一课：</b>先认出题目给的是哪个量，再选公式；公式背下来不算会，换个数字还能算对才算会。</div></div>
+<div class="card"><h2>判定表：什么时候用、什么时候不用</h2>
+<div class="judge">本章判定表 · 预测与需求日历怎么用 用多久的历史 至少 2 年， 剔除异常年 （如疫情、大修、政策突变） 按什么分组 按星期几分组 （周一与周六 pickup 完全不同）；再叠加事件日 偏差怎么看 实际 pickup 持续高于预测 → 上调；持续低于 → 下调 日历标什么 展会、演出、赛事、节假日、寒暑假、考试季、航班换季 日历更新频率 每周一更新，滚动往后补 7 天 （固定动作） 事件日提前量 大型事件提前 6–12 个月 标注并开始布价 准确度标准 MAPE &lt;10% 为良好；&gt;20% 需重建模型 最重要的用途 预测决定保护位（第 13 章） ——预测越准，收益越高 用法： 预测与日历是"一个定性、一个定量"： 日历告诉您哪天特殊，pickup 告诉您实际来了多少。 两者配合才是完整预测。</div>
+<div class="judge">场景：距入住 6 天，预测最终 88 间，但近 3 天实际 pickup 明显偏慢 预测值 88 间（可售 100，预计出租率 88%） 实际 pickup 近 3 天日均 5 间，历史同期 9 间 → 明显偏慢 是日历事件变化吗？ 查日历：原标注的展会取消 → 是原因之一 是渠道异常吗？ 查渠道：某 OTA 配额已满，关闭了 → 是原因之二 修正预测 下调至约 76 间 对应动作 释放保护位、开放低价档填量 （不硬守） 记录 写明"展会取消 + OTA 配额满"两个原因，供下次参考 结论：预测偏了不可怕，可怕的是不查原因、也不修正动作。 预测的价值一半在于估算，一半在于"偏差触发您去查发生了什么"。</div>
+<div class="judge">遇到下面这些情况，直接按"动作"做 "在手很低，是不是很淡" 不一定——看 pickup 是否还没启动 （参考去年同期的增长节奏） 要不要现在降价 先查历史： 增长发生在哪个提前期 ；别动手太早 预测偏差很大 先 查原因 （事件取消？渠道关闭？），再修正动作 没有预测系统 用 Excel： 行=星期几，列=提前期 ，填历史 pickup 不知道有什么活动 建 信息源清单 ：展馆、票务、校历、航线公告 MAPE &gt; 20% 预测模型需重建（先查口径与异常年）</div>
+<p class="small">判定表教的是边界条件。同一条公式，在不同条件下动作不同——这正是"看表"比"背公式"重要的原因。</p></div>
+<div class="card"><h2>案例导航（18 篇）</h2><div class="nav">
+<a href="teaching-case-01.html">01 三个分母：OCC、ADR、RevPAR 到底差在哪</a><a href="teaching-case-02.html">02 MPI、ARI、RGI：为什么必须除以 100</a><a href="teaching-case-03.html">03 量价拆解： RevPAR 变了，是谁贡献的</a><a href="teaching-case-04.html">04 预测不是猜：Pickup 偏差怎么算</a>
+</div></div>
+<p class="small"><a href="../teaching-case-overbooking.html">← 教学案例首篇（超售精讲）</a>　<a href="../teacher-toolkit-track.html">收益管理教学陪跑 →</a>　<a href="../index.html">回到首页</a></p>
+</div><script src="../assets/js/access-gate-public.js"></script></body></html>
