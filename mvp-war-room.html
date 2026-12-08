@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>MVP 作战卡 · 开课诊断包（内部）· RMC</title>
+<style>
+:root{--navy:#173e5b;--blue:#1d6fb8;--ink:#1f2937;--mut:#5b6a7d;--line:#dfe6ed;--bg:#f7f9fb;--gold:#b8894a;--ok:#2e7d52;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px 70px}h1{font-size:23px;color:var(--navy)}
+h2{font-size:18px;color:var(--navy);margin-top:26px}h3{font-size:15px;color:var(--navy);margin:14px 0 5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.4px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3f8;color:var(--navy)}
+.note{background:#fdf8ef;border-left:4px solid var(--gold);border-radius:8px;padding:11px 15px;font-size:13.2px;color:#5a4a32;margin-top:10px}
+.tip{background:#eef6f2;border-left:4px solid var(--ok);border-radius:8px;padding:11px 15px;font-size:13.4px;color:#1e5b3e;margin-top:10px}
+.bad{background:#fef2f2;border-left:4px solid var(--red);border-radius:8px;padding:11px 15px;font-size:13.4px;color:#7f1d1d;margin-top:10px}
+.small{font-size:12.5px;color:var(--mut)}a{color:var(--blue)}b{color:var(--navy)}
+ol,ul{margin:8px 0 8px 22px;padding:0}li{margin:5px 0}
+.ck{display:inline-block;width:13px;height:13px;border:1.5px solid var(--navy);border-radius:3px;vertical-align:-2px;margin-right:8px}
+.fill{border-bottom:1px solid #9aa7b5;display:inline-block;min-width:120px}
+.hyp{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 9px 9px 0;padding:11px 15px;margin:9px 0;background:#fbfdff}
+.hyp .h{font-weight:700;color:var(--navy);margin-bottom:3px}
+table input[type=text]{width:96%;border:none;border-bottom:1px solid #c3ccd6;padding:2px 4px;font:inherit;font-size:13px;background:transparent}
+table textarea{width:96%;border:1px solid var(--line);border-radius:5px;padding:4px 6px;font:inherit;font-size:12.5px;min-height:34px;background:transparent}
+button{background:#1d6fb8;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px}
+button:hover{background:#1a5f9c}
+@media print{body{background:#fff}.card{break-inside:avoid}button{display:none}}
+</style></head><body>
+<script>window.HRMA_PREFIX="";</script>
+<script src="auth-config.js?v=gate20261013"></script>
+<script src="assets/js/access-gate.js?v=v12"></script>
+<script src="assets/js/site-nav.js?v=v24"></script>
+<div class="wrap">
+<h1>MVP 作战卡 · 开课诊断包</h1>
+<p class="small">内部执行稿 · 2026-12-08 · 配套《最小 MVP 设计》 · 可直接打印，逐项打勾；数据只存本机</p>
+
+<div class="card">
+<div class="bad"><b>这一张卡只验证一件事</b>：<b>有人愿意为「10 个工作日拿到一份能提交审查的教学大纲 + 一次试讲点评」付钱</b>。其余全部不重要——包括教材做得多漂亮、量规补到第几章、AI 做得多智能。</div>
+<div class="tip"><b>三条硬规矩</b>：① <b>探针也要收费</b>（¥99–199），不做免费诊断——免费测出的是「愿不愿意聊」，不是「愿不愿意付」；② <b>先收后做</b>，钱不到不动笔，最多先给一页诊断思路；③ <b>90 天冻结新增内容</b>，本期唯一新增资产就是这一件交付物。</div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">一、假设卡（抄在这里，改一处就重打一次）</h2>
+<div class="hyp"><div class="h">主假设 H0</div>
+被安排或决定新开《酒店收益管理》课程的酒店管理专业教师，愿意为「10 个工作日内拿到一份能提交教研室审查的 32 学时教学大纲 + 一次试讲点评 + 一张成果申报缺口表」支付个人 ¥1,999，或由院系支付 ¥8,000 起。
+</div>
+<table>
+<thead><tr><th style="width:8%">#</th><th style="width:26%">子假设</th><th style="width:34%">成功信号（行为数据）</th><th style="width:14%">实测</th><th>观测方式</th></tr></thead>
+<tbody>
+<tr><td>H1</td><td>目标用户存在且密集</td><td>20 个有效触达里 ≥5 人愿意聊</td><td class="fill"></td><td>私信回复 / 通话预约</td></tr>
+<tr><td>H2</td><td>痛点真实</td><td>≥3 人能说出具体卡点（写不出大纲 / 怕过审 / 没实训系统）</td><td class="fill"></td><td>45 分钟诊断录音</td></tr>
+<tr><td>H3</td><td><b>愿意为结果付钱</b></td><td>诊断后 ≥1 人付款（哪怕只付 ¥99）</td><td class="fill"></td><td>到账</td></tr>
+<tr><td>H4</td><td>¥1,999 可接受</td><td>诊断包成交 ≥1 单（个人或院系）</td><td class="fill"></td><td>到账 + 合同</td></tr>
+<tr><td>H5</td><td>结果可交付</td><td>验收单逐项打勾，完成率 100%</td><td class="fill"></td><td>交付验收单</td></tr>
+<tr><td>H6</td><td>结果可见</td><td>≥1 位教师署名授权公开成果</td><td class="fill"></td><td>案例授权书</td></tr>
+<tr><td>H7</td><td>有升级信号</td><td>≥2 人主动问「下学期怎么继续 / 院系能否一起买」</td><td class="fill"></td><td>复盘表第 5、9 栏</td></tr>
+<tr><td>R1</td><td><b>反向</b>：第一痛点不是大纲</td><td>3 人以上选「怕上课」→ 重心移到试讲陪练</td><td class="fill"></td><td>诊断固定问句</td></tr>
+</tbody></table>
+<p class="small">伪信号（不算数）：点赞、公众号阅读、群里说「很有意思」、电话里说「我考虑一下」。</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">二、45 分钟诊断固定问句（照着问，不讲课）</h2>
+<div class="box" style="border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:8px 0;background:#fcfdfe">
+<div class="ck"></div>① 这门课现在的真实状态：定了没？下学期开不开？多少学时？
+<div class="ck"></div>② 你最怕的是哪一关：<b>写不出大纲 / 不敢交 / 怕上课</b>？（记录人数，测 R1）
+<div class="ck"></div>③ 学校要的绩效口径是什么：开新课？教改立项？一流课程？
+<div class="ck"></div>④ 你每周能挤几小时做这门课？
+<div class="ck"></div>⑤ 你这边能出多少钱、谁来批：你自己垫付报销，还是院系走采购？
+</div>
+<div class="note"><b>诊断只做三件事</b>：判断贵校能不能开 / 放哪个学期 / 32 学时怎么分。不讲收益管理知识，不演示教材，不承诺结果。</div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">三、交付物清单（写死 6 项，不许加）</h2>
+<table>
+<thead><tr><th style="width:8%">#</th><th style="width:30%">交付物</th><th style="width:34%">完成标准</th><th style="width:14%">已交</th><th>教师确认</th></tr></thead>
+<tbody>
+<tr><td>D1</td><td>课程教学设计方案</td><td>课程目标表述可直接用于申报</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>D2</td><td>32 学时进度表（含 36/48 学时两版）</td><td>与本校课表学时匹配</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>D3</td><td>资源包目录</td><td>目录所列文件全部可打开</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>D4</td><td>90 分钟示范课课件 + 逐字讲稿</td><td>试讲已完成</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>D5</td><td>试讲书面点评（录屏 + 五维）</td><td>已完成 1 轮修改并复核</td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>D6</td><td><b>成果申报缺口表</b></td><td>明确下学期三件动作</td><td class="fill"></td><td class="fill"></td></tr>
+</tbody></table>
+<h3>明确不做的 7 条（原样进合同第三条）</h3>
+<ul>
+<li>不代课：不进课堂替教师上课，不出具授课证明</li>
+<li>不代写申报材料：申报书、课题申请书、成果报告由教师本人撰写</li>
+<li>不承诺立项：不承诺一流课程认定、课题立项、竞赛获奖的任何结果</li>
+<li>不负责学生成绩与教学事故</li>
+<li>不提供院校采购投标服务，不代做比价文件</li>
+<li>不授予任何认证资格（1+X 评价组织业务已于 2025 年移交）</li>
+<li>不转让方法论版权：案例库与判定表的使用权仅限该教师本人该门课教学</li>
+</ul>
+<div class="bad"><b>兴奋型清单默认全砍</b>：AI 助教、专属课件定制、录播微课、结业证书、年度复训。新增任何一项 → 走加项报价，不塞进原单。</div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">四、10 个工作日排期（先收后做）</h2>
+<table>
+<thead><tr><th style="width:14%">时点</th><th style="width:46%">动作</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>D-3 ~ D0</td><td>签约 → 对方审批 → 发票 → 到账 → 建群；同步发 12 问采集表</td><td>合同 + 采集表 + 到账凭证</td></tr>
+<tr><td>D1</td><td>开课访谈 90 分钟，只问四件事不讲课</td><td>录音 + 1 页纪要请对方确认</td></tr>
+<tr><td>D2–D3</td><td>先发骨架图（6 模块 + 学时）确认，再填肉</td><td>大纲初稿</td></tr>
+<tr><td>D4</td><td>中期对齐 30 分钟，锁死范围并预告节奏</td><td>对齐纪要</td></tr>
+<tr><td>D5–D7</td><td>交付第一批（D1 + D2 + D3）</td><td>网盘 + 资源目录 + 进度确认单</td></tr>
+<tr><td>D8</td><td>试讲录屏 + 五维点评，每条批评后跟一句可替换说法</td><td>D4 + D5</td></tr>
+<tr><td>D9</td><td>复核修改稿 + 成果申报缺口表 + 12 个月路线图</td><td>D6</td></tr>
+<tr><td>D10</td><td>验收单逐项打勾 + 200 字反馈 + 案例匿名授权</td><td>验收单 + 反馈 + 授权书</td></tr>
+</tbody></table>
+<p class="small">最后一句只说：「开学第三周你把学生作业发我 10 份，我帮你看一次。」当天不报价。产能上限：同时不超过 3 单。</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">五、成交复盘表（每单一份，填完才算这单结束）</h2>
+<table>
+<thead><tr><th style="width:26%">字段</th><th>记录</th></tr></thead>
+<tbody>
+<tr><td>① 他从哪里认识你</td><td><input type="text"></td></tr>
+<tr><td>② 他看了哪条内容 / 哪个工具</td><td><input type="text"></td></tr>
+<tr><td>③ 他最痛的一句话（原话，一字不改）</td><td><input type="text"></td></tr>
+<tr><td>④ 他为什么没买别家</td><td><input type="text"></td></tr>
+<tr><td>⑤ 他犹豫了什么</td><td><input type="text"></td></tr>
+<tr><td>⑥ 你哪句话促成成交</td><td><input type="text"></td></tr>
+<tr><td>⑦ 哪个证据让他信任</td><td><input type="text"></td></tr>
+<tr><td>⑧ 价格是否构成障碍</td><td><input type="text"></td></tr>
+<tr><td>⑨ 他希望得到什么结果</td><td><input type="text"></td></tr>
+<tr><td>⑩ 他最终实际得到了什么</td><td><input type="text"></td></tr>
+<tr><td>⑪ 交付中我实际投入工时</td><td><input type="text"></td></tr>
+<tr><td>⑫ 是否愿意署名公开</td><td><input type="text"></td></tr>
+</tbody></table>
+<h3>卡点日志（四段式，每单至少 3 条）</h3>
+<table>
+<thead><tr><th style="width:22%">卡在哪个具体动作</th><th style="width:26%">你给了什么建议</th><th style="width:26%">教师执行后发生什么</th><th>效果如何</th></tr></thead>
+<tbody>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+</tbody></table>
+<p class="small">这 12 栏 + 卡点日志是你未来所有定价与话术的原始数据库，也是 AI 接管的唯一素材来源。当天不记，一周后一定忘。</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">六、止损线（写死，不许自我说服）</h2>
+<table>
+<thead><tr><th style="width:34%">触发条件</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td>2 周内 0 付费探针</td><td>换问题或换人群。<b>不改产品、不降价、不加功能。</b></td></tr>
+<tr><td>3 单成交但 0 份署名成果</td><td>交付价值假设不成立，停止复制，重做交付物</td></tr>
+<tr><td>「怕上课」占多数</td><td>产品重心从大纲移到试讲陪练</td></tr>
+<tr><td>工时 &gt; 30 小时/单且不下降</td><td>交付没标准化，暂停接新单，先做 SOP</td></tr>
+<tr><td>90 天内 0 付费</td><td>全面暂停，保留免费工具箱，重新判断人群</td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">七、五个硬指标（每周记一次）</h2>
+<table>
+<thead><tr><th style="width:26%">指标</th><th style="width:34%">定义</th><th style="width:12%">现在</th><th>第 13 周目标</th></tr></thead>
+<tbody>
+<tr><td>有效咨询率</td><td>有人主动说「我想解决这个问题，多少钱，怎么开始」</td><td>≈0</td><td>≥10</td></tr>
+<tr><td>首单成交率</td><td>咨询者愿意付钱</td><td>0</td><td>≥3（其中 ≥1 院系付费）</td></tr>
+<tr><td>交付完成率</td><td>承诺的结果真正完成</td><td>无样本</td><td>100%</td></tr>
+<tr><td>结果可见率</td><td>用户愿提供前后对比、反馈、案例授权</td><td>0</td><td>≥2 位署名</td></tr>
+<tr><td>复购/转介绍率</td><td>二次购买、升级、推荐</td><td>0</td><td>≥2 个升级信号</td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">八、这一轮的三个数（本期只测前两个）</h2>
+<table>
+<thead><tr><th style="width:24%">指标</th><th style="width:24%">阈值</th><th>不达标的动作</th></tr></thead>
+<tbody>
+<tr><td>教师行动转化率</td><td>收到建议后下一周真的执行并反馈</td><td>回种子期，产品没嵌进工作流</td></tr>
+<tr><td>升级信号密度</td><td>主动问「再聊一次 / 怎么继续」的比例</td><td>陪跑需求不真实，定价锚要重估</td></tr>
+<tr><td>AI 接管率</td><td colspan="2">本期不测——等有 30–50 条卡点记录再启动（按 1205 的顺序：先记录，后工具）</td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">九、这一轮的产出物（每单结束必产）</h2>
+<div class="box" style="border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:8px 0;background:#fcfdfe">
+<div class="ck"></div>一份卡点日志（≥3 条，四段式）
+<div class="ck"></div>一份成交复盘 12 字段
+<div class="ck"></div>一个可复用件（模板 / 清单 / 话术片段）→ 下单直接用，边际成本必须逐单下降
+</div>
+</div>
+
+<p class="foot small" style="margin-top:18px">内部执行稿，不对外发布。价格区间与凭证要求来自公开的高校培训通知、财务报销细则与中标公告，各校差异较大，签约前须与对方财务与教务处逐校核对；成效指标为经验估计，请用真实成交数据替换。</p>
+</div>
+<script>
+document.querySelectorAll('input[type=text]').forEach(function(el){
+  const key='rmc_mvp_'+Math.random().toString(36).slice(2,8);
+  el.addEventListener('input',function(){try{localStorage.setItem(key,el.value);}catch(e){}});
+  try{const v=localStorage.getItem(key); if(v!==null&&v!=='') el.value=v;}catch(e){}
+});
+</script>
+</body></html>
