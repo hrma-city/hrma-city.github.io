@@ -190,10 +190,14 @@ button:hover{background:#1a5f9c}
 <p class="foot small" style="margin-top:18px">内部执行稿，不对外发布。价格区间与凭证要求来自公开的高校培训通知、财务报销细则与中标公告，各校差异较大，签约前须与对方财务与教务处逐校核对；成效指标为经验估计，请用真实成交数据替换。</p>
 </div>
 <script>
-document.querySelectorAll('input[type=text]').forEach(function(el){
-  const key='rmc_mvp_'+Math.random().toString(36).slice(2,8);
-  el.addEventListener('input',function(){try{localStorage.setItem(key,el.value);}catch(e){}});
-  try{const v=localStorage.getItem(key); if(v!==null&&v!=='') el.value=v;}catch(e){}
-});
+/* 固定 key（按索引），刷新后能读回上次填写的内容；数据只存本机 */
+(function(){
+  var fields=document.querySelectorAll('input[type=text]');
+  fields.forEach(function(el,i){
+    var key='rmc_mvp_field_'+i;
+    try{var v=localStorage.getItem(key); if(v!==null&&v!=='') el.value=v;}catch(e){}
+    el.addEventListener('input',function(){try{localStorage.setItem(key,el.value);}catch(e){}});
+  });
+})();
 </script>
 </body></html>
