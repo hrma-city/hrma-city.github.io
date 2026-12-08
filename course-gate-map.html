@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开课闸门地图 · RMC 免费工具</title>
+<meta name="description" content="高校新开一门《酒店收益管理》课要过五道闸门：开课申请、大纲过审、写教案、上第一节课、上完一学期。答 12 题定位你卡在哪道闸门，给出这一关该交什么文件。">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<script>window.HRMA_PREFIX="";</script>
+<script src="auth-config.js?v=gate20261013"></script>
+<script src="assets/js/access-gate-public.js?v=v1"></script>
+<script src="assets/js/site-nav.js?v=v24"></script>
+<style>
+:root{--navy:#0f2a4a;--navy2:#1d4e7e;--ink:#1f2937;--mut:#5b6a7d;--line:#e3e9f1;--page:#f4f7fb;--brand:#0284C7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);color:var(--ink)}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:34px 0 30px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.top h1{font-size:29px;margin:7px 0}
+.top p{color:#c9d8ea;font-size:14px;max-width:660px}
+main{max-width:900px;margin:0 auto;padding:28px 24px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+h2{font-size:19px;color:var(--navy);margin:0 0 14px}
+h3{font-size:16px;color:var(--navy);margin:0 0 8px}
+.gates{display:grid;gap:9px;margin:6px 0 4px}
+.gate{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#fcfdfe}
+.gate .n{flex:0 0 26px;height:26px;border-radius:50%;background:#e7eef6;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.gate .tx b{display:block;color:var(--navy);font-size:14.5px}
+.gate .tx span{font-size:13px;color:var(--mut)}
+.q{border-top:1px solid var(--line);padding:17px 0 4px}
+.q:first-of-type{border-top:none}
+.q .t{font-weight:600;color:var(--navy);margin-bottom:3px}
+.q .layer{display:inline-block;font-size:11px;background:#eff6ff;color:#1d6fb8;border-radius:10px;padding:1px 9px;margin-right:8px;vertical-align:2px}
+.opts{display:grid;gap:7px;margin-top:10px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;font-size:14px;line-height:1.6}
+.opts label:has(input:checked){border-color:var(--brand);background:#f0f9ff}
+.opts input{margin-top:5px;accent-color:var(--brand);flex:0 0 auto}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+button{border:none;border-radius:9px;background:var(--brand);color:#fff;font-size:15px;font-weight:600;padding:11px 26px;cursor:pointer}
+button:hover{background:#0369a1}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.hint{font-size:12.5px;color:var(--mut)}
+#result{display:none}
+#result.show{display:block}
+.rtop{border-left:4px solid var(--brand);background:#f0f9ff;padding:14px 18px;border-radius:0 10px 10px 0;margin-bottom:16px}
+.rtop .big{font-size:22px;font-weight:700;color:var(--navy)}
+.rtop .s{font-size:13.5px;color:#33506b;margin-top:4px}
+.track{display:grid;gap:7px;margin:14px 0 6px}
+.tr{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:#fcfdfe;font-size:13.6px}
+.tr .n{flex:0 0 22px;height:22px;border-radius:50%;background:#e7eef6;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.tr.passed{background:#eef6f1;border-color:#c4e2d0}
+.tr.passed .n{background:#2e7d52;color:#fff}
+.tr.now{border-color:var(--brand);background:#f0f9ff}
+.tr.now .n{background:var(--brand);color:#fff}
+.tr .st{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
+.tr.passed .st{color:#2e7d52;font-weight:600}
+.tr.now .st{color:#1d6fb8;font-weight:600}
+.action{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.action h3{font-size:15px;margin-bottom:6px}
+.action ul{margin:6px 0 0 20px;padding:0}
+.action li{margin:4px 0;font-size:14px}
+.action a{color:#1d6fb8;font-weight:600;text-decoration:none}
+.note{background:#eef6f1;border:1px solid #c4e2d0;border-radius:9px;padding:11px 15px;font-size:13px;color:#2c6e48;margin-top:14px}
+.warn{background:#fdf8ef;border:1px solid #ecd9b4;border-radius:9px;padding:11px 15px;font-size:13px;color:#5a4a32;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3f8;color:var(--navy)}
+@media print{.top{background:#fff;color:#000}.top p{color:#333}.bar{display:none}main{padding:0}body{background:#fff}.card{break-inside:avoid}}
+@media(max-width:600px){.top h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<div style="font-size:12px;color:#bae6fd;letter-spacing:2px">RMC · 免费工具</div>
+<h1>开课闸门地图</h1>
+<p>高校新开一门《酒店收益管理》课，要连过五道闸门。答 12 题定位你卡在哪一道，并拿到这一关该交的文件清单。</p>
+</div></div>
+
+<main>
+<div class="card">
+<h2>五道闸门，按顺序过</h2>
+<div class="gates">
+<div class="gate"><div class="n">1</div><div class="tx"><b>开课申请</b><span>培养方案里有没有这门课、学时学分怎么定、谁批</span></div></div>
+<div class="gate"><div class="n">2</div><div class="tx"><b>大纲过审</b><span>教研室或教学委员会审的是大纲，不是教材——这是第一道真闸门</span></div></div>
+<div class="gate"><div class="n">3</div><div class="tx"><b>写教案</b><span>每一讲的导入、例子、实训、作业，以及考核口径</span></div></div>
+<div class="gate"><div class="n">4</div><div class="tx"><b>上第一节课</b><span>开场怎么讲、学生第一眼看到什么、第一节实训用什么数据</span></div></div>
+<div class="gate"><div class="n">5</div><div class="tx"><b>上完一学期</b><span>考核怎么批、学生作品怎么收、这门课能不能变成申报材料</span></div></div>
+</div>
+<p class="hint" style="margin-top:12px">很多老师卡住不是因为不会教，是因为卡在<b>第 2 道</b>——大纲写不出来、不敢交、怕过不了审查。这一关有明确的验收人和截止日（排课前），也是最值得先解决的一关。</p>
+</div>
+
+<div class="card" id="quiz">
+<h2>先答 12 题（约 3 分钟）</h2>
+<div id="questions"></div>
+<div class="bar">
+<button id="submit">看我在哪道闸门</button>
+<button class="ghost" id="reset">重答</button>
+<span class="hint">答案只存在你本机，不上传。</span>
+</div>
+</div>
+
+<div class="card" id="result">
+<h2>你的定位结果</h2>
+<div class="rtop">
+<div class="big" id="mainTitle"></div>
+<div class="s" id="mainDesc"></div>
+</div>
+<div class="track" id="track"></div>
+<div id="actions"></div>
+<div class="note" id="note"></div>
+<div class="bar"><button onclick="window.print()">打印这份结果</button><a href="free-tools-hub.html" class="hint">← 返回免费工具箱</a></div>
+</div>
+</main>
+
+<script>
+const GATES={
+ g1:{name:'开课申请',color:'#96671a',
+   desc:'这一关还没走完，卡点通常在"这门课算不算新增、归谁管"。',
+   files:['一份《课程基本信息表》：课程名、学时、学分、适用专业、先修课、开课学期',
+          '一份《培养方案对应说明》：说明这门课落在哪个培养环节、承接哪门先修课',
+          '一份《拟开课理由》：三段以内，写清现实需求（学生就业/用人单位反馈）与课程特色，不要写成课程简介'],
+   ask:'这一关要问清的三件事：批这份申请的是谁（教务/院系/教研室）、需要几个附件、下一次截止到哪一天。'},
+ g2:{name:'大纲过审',color:'#a8422f',
+   desc:'这一关是第一道真闸门，有验收人、有截止日，卡在这里最不值。',
+   files:['一份按校方模板写的教学大纲：课程目标、章节与学时分配、重点难点、考核方式与权重',
+          '一份《目标—章节—考核》对照表：每一章对应哪个毕业要求，靠什么考核检验',
+          '一份《实践环节说明》：没有实训系统时，实践环节怎么写、用什么数据、产出什么作品',
+          '一份学时换算：36 学时 / 48 学时两版各排一次，说明章节取舍的依据'],
+   ask:'这一关要问清的三件事：用学校哪个模板、审查会什么时候开、上一届被退回的主要原因是什么。'},
+ g3:{name:'写教案',color:'#1d6fb8',
+   desc:'大纲过了，接下来是把章节变成每一讲怎么上。',
+   files:['每一讲一张教案：开场问题、核心概念、例子、课堂实训、随堂测、作业',
+          '一份作业与评分口径：题目、提交形式、评分维度与权重（同一套口径要贯穿全学期）',
+          '一份数据方案：用哪份数据贯穿全学期、每次实训学生交什么',
+          '一份备用方案：某次课学生到得少/设备坏了怎么改'],
+   ask:'这一关要问清的三件事：教案是逐讲写还是按模块写、作业是个人还是小组、批改时间从哪来。'},
+ g4:{name:'上第一节课',color:'#7a3f9d',
+   desc:'课表排好了，第一节课决定学生后面还愿不愿意来。',
+   files:['第一节课逐字讲稿：开场前 5 分钟、核心概念怎么引入、第一节实训怎么带',
+          '一份第一次课的板书/投屏清单：只留能当场用的那几页',
+          '一份第一次实训的数据与操作说明：学生打开什么、填什么、5 分钟内得到什么',
+          '一份前两周跟进清单：学生卡住时问什么、第二节课怎么接住上节课'],
+   ask:'这一关要问清的三件事：第一节课用哪份数据、学生有没有电脑/手机可用、课后答疑走哪个渠道。'},
+ g5:{name:'上完一学期',color:'#2e7d52',
+   desc:'这一关不是"上完了"，是这门课能不能留下能交接的东西。',
+   files:['一份考核方案与评分标准：权重、量规、组卷映射、防抄的具体做法',
+          '一套学生作品集：每次实训的产出，能脱敏后作为教学成果留存',
+          '一份课程资产包：课表、大纲、教案、题库、判定表使用记录，换人也能接着教',
+          '一份成果申报缺口表：明年能申什么（教改课题/一流课程/课程标准），现在缺哪几份材料'],
+   ask:'这一关要问清的三件事：验收看过程材料还是成果材料、成果署名归谁、这门课换老师怎么交接。'}
+};
+const Q=[
+ {g:'g1',t:'你确认过这门课在培养方案里的位置和审批人吗？',o:['不知道，先把内容准备好再说','知道是院系批，但具体要哪些附件不清楚','已确认过审批人、附件清单和截止日']},
+ {g:'g1',t:'这门课你打算按多少学时开？',o:['还没定','定了大概学时，但没排过章节怎么分','已按本校学时排出章节与学时分配表']},
+ {g:'g1',t:'学校有没有同专业的老师已经开过相近课程？',o:['不知道','知道有，但没打听过','打听过，能拿到教学日历或大纲参考']},
+ {g:'g2',t:'你能写出这门课的教学大纲吗？',o:['写不出，教材翻完还是不知道从哪下手','能写个大概，但不确定能不能过审','能按校方模板写出章节、学时、考核方式']},
+ {g:'g2',t:'这门课的大纲由谁审、什么时候审？',o:['不知道','知道是教研室/教学委员会，但时间不清楚','知道审查人和时间节点，并按倒排推进']},
+ {g:'g2',t:'大纲里的实践环节，你打算怎么写？',o:['没想过','想过用实训系统，但学校没有预算','打算用 Excel、课堂手工演算和卡片式演练写进实践环节']},
+ {g:'g2',t:'你的课程目标，能和毕业要求对上吗？',o:['没对上，讲的是内容不是能力','大概能对上，但没逐条写','已做"目标—章节—考核"对照表，每章对应一个可考核能力']},
+ {g:'g3',t:'每一讲怎么上（导入、例子、实训、作业）你想清楚了？',o:['没有','有大致想法，还没写成教案','已按讲次准备导入问题、例子、实训和作业']},
+ {g:'g3',t:'平时作业怎么批、按什么标准打分？',o:['没想过','有个大概标准，没成文','已有固定作业模板和评分量规，学期中不改口径']},
+ {g:'g3',t:'全学期用哪份数据贯穿？',o:['没想过','想过用酒店公开数据','已选定一份贯穿数据，每次实训学生交同一套东西']},
+ {g:'g4',t:'第一节课的开场你准备怎么讲？',o:['还没想','想过开场问题，但没写下来','已写好开场提问与第一节课逐字讲稿']},
+ {g:'g4',t:'第一节实训用什么数据、学生要交什么？',o:['不知道','有数据，但学生操作没设计好','已备好数据、操作说明和当堂产出']},
+ {g:'g5',t:'学期结束你能拿出哪些可交接、可申报的东西？',o:['没想过','有课件和教案','有课表、考核方案、学生作品集和一份成果申报缺口表']}
+];
+const SCORE=[0,1,2];
+const box=document.getElementById('questions');
+Q.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML='<div class="t"><span class="layer">'+GATES[q.g].name+'</span>'+(i+1)+'. '+q.t+'</div><div class="opts">'+
+    q.o.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"><span>'+o+'</span></label>').join('')+'</div>';
+  box.appendChild(d);
+});
+function calc(){
+  const s={g1:0,g2:0,g3:0,g4:0,g5:0};let done=0;
+  Q.forEach((q,i)=>{
+    const v=document.querySelector('input[name="q'+i+'"]:checked');
+    if(v){done++;s[q.g]+=SCORE[Number(v.value)];}
+  });
+  if(done<Q.length){alert('还有 '+(Q.length-done)+' 题没答完');return null;}
+  return s;
+}
+const ORDER=['g1','g2','g3','g4','g5'];
+document.getElementById('submit').onclick=function(){
+  const s=calc();if(!s)return;
+  // 找出第一道未过闸门（得分最低且 < 4，即该关 2 题里有 1 题未达标）
+  let gate=null;
+  for(const k of ORDER){ if(s[k]<4){gate=k;break;} }
+  if(!gate) gate='g5';
+  const G=GATES[gate];
+  document.getElementById('mainTitle').textContent='你卡在第 '+(ORDER.indexOf(gate)+1)+' 道闸门：'+G.name;
+  document.getElementById('mainDesc').textContent=G.desc;
+  const idx=ORDER.indexOf(gate);
+  document.getElementById('track').innerHTML=ORDER.map((k,i)=>{
+    let cls='',st='';
+    if(i<idx){cls='passed';st='已过';}
+    else if(i===idx){cls='now';st='当前';}
+    else{st='未到';}
+    return '<div class="tr '+cls+'"><div class="n">'+(i+1)+'</div><div><b>'+GATES[k].name+'</b></div><div class="st">'+st+'</div></div>';
+  }).join('');
+  document.getElementById('actions').innerHTML=
+    '<div class="action"><h3>这一关该交什么文件</h3><ul>'+G.files.map(f=>'<li>'+f+'</li>').join('')+'</ul></div>'+
+    '<div class="action"><h3>这一关要问清的三件事</h3><p>'+G.ask+'</p></div>'+
+    '<div class="action"><h3>现成材料，接着往下走</h3><p><a href="lesson-builder.html">一句话备课 →</a>（选一章，自动拼出讲稿、案例、沙盘、随堂测与追问卡，可下载）</p><p style="margin-top:6px"><a href="quiz-battle.html">课堂对战答题 →</a>（课前热身、课后巩固，即时判分）</p><p style="margin-top:6px"><a href="class-insight.html">学情透镜 →</a>（把做过的判断汇成一页，看哪类判断最常出现、哪里值得重讲）</p><p style="margin-top:10px" class="hint">完整的 36 学时课程主线、开课申报包（课程标准、大纲模板、试卷、课件要点）需登录后查看，见「教学馆 · 教师开课」页。</p></div>';
+  document.getElementById('note').textContent='这份结果只定位"先补哪一关"，不代表你教得好不好。多数老师的问题不是能力，是流程——同一门课在不同学校，卡点位置完全不同，先把卡住的那一关走通，后面几关会顺很多。';
+  document.getElementById('result').classList.add('show');
+  try{localStorage.setItem('rmc_gate_result',JSON.stringify({s,gate,at:Date.now()}));}catch(e){}
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+};
+document.getElementById('reset').onclick=function(){
+  document.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);
+  document.getElementById('result').classList.remove('show');
+  try{localStorage.removeItem('rmc_gate_result');}catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+try{
+  const old=JSON.parse(localStorage.getItem('rmc_gate_result')||'null');
+  if(old&&old.gate&&GATES[old.gate]){
+    document.getElementById('mainTitle').textContent='上次结果：'+GATES[old.gate].name+'（点「重答」可更新）';
+  }
+}catch(e){}
+</script>
+<script src="assets/js/evidence-line.js"></script>
+</body>
+</html>
