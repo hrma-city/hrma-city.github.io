@@ -165,6 +165,10 @@ const Q=[
  {g:'g5',t:'学期结束你能拿出哪些可交接、可申报的东西？',o:['没想过','有课件和教案','有课表、考核方案、学生作品集和一份成果申报缺口表']}
 ];
 const SCORE=[0,1,2];
+// 判定规则：某一关只要有一题「完全做不到」（0 分），就说明这一关还没过；
+// 全关无 0 分才算过。取第一道含 0 分的关作为「当前闸门」。
+const GN={g1:0,g2:0,g3:0,g4:0,g5:0};
+Q.forEach(q=>GN[q.g]++);
 const box=document.getElementById('questions');
 Q.forEach((q,i)=>{
   const d=document.createElement('div');d.className='q';
@@ -173,20 +177,21 @@ Q.forEach((q,i)=>{
   box.appendChild(d);
 });
 function calc(){
-  const s={g1:0,g2:0,g3:0,g4:0,g5:0};let done=0;
+  const s={g1:0,g2:0,g3:0,g4:0,g5:0};const zero={g1:0,g2:0,g3:0,g4:0,g5:0};let done=0;
   Q.forEach((q,i)=>{
     const v=document.querySelector('input[name="q'+i+'"]:checked');
-    if(v){done++;s[q.g]+=SCORE[Number(v.value)];}
+    if(v){const n=Number(v.value);done++;s[q.g]+=SCORE[n];if(n===0)zero[q.g]++;}
   });
   if(done<Q.length){alert('还有 '+(Q.length-done)+' 题没答完');return null;}
-  return s;
+  return {s:s,zero:zero};
 }
 const ORDER=['g1','g2','g3','g4','g5'];
 document.getElementById('submit').onclick=function(){
-  const s=calc();if(!s)return;
-  // 找出第一道未过闸门（得分最低且 < 4，即该关 2 题里有 1 题未达标）
+  const r=calc();if(!r)return;
+  const s=r.s,zero=r.zero;
+  // 第一道含 0 分的关 = 当前闸门；全关无 0 分则停在最后一关（说明前面都过了）
   let gate=null;
-  for(const k of ORDER){ if(s[k]<4){gate=k;break;} }
+  for(const k of ORDER){ if(zero[k]>0){gate=k;break;} }
   if(!gate) gate='g5';
   const G=GATES[gate];
   document.getElementById('mainTitle').textContent='你卡在第 '+(ORDER.indexOf(gate)+1)+' 道闸门：'+G.name;
@@ -197,13 +202,14 @@ document.getElementById('submit').onclick=function(){
     if(i<idx){cls='passed';st='已过';}
     else if(i===idx){cls='now';st='当前';}
     else{st='未到';}
-    return '<div class="tr '+cls+'"><div class="n">'+(i+1)+'</div><div><b>'+GATES[k].name+'</b></div><div class="st">'+st+'</div></div>';
+    const n=GN[k];
+    return '<div class="tr '+cls+'"><div class="n">'+(i+1)+'</div><div><b>'+GATES[k].name+'</b></div><div class="st">'+st+' · '+s[k]+'/'+(n*2)+'</div></div>';
   }).join('');
   document.getElementById('actions').innerHTML=
     '<div class="action"><h3>这一关该交什么文件</h3><ul>'+G.files.map(f=>'<li>'+f+'</li>').join('')+'</ul></div>'+
     '<div class="action"><h3>这一关要问清的三件事</h3><p>'+G.ask+'</p></div>'+
     '<div class="action"><h3>现成材料，接着往下走</h3><p><a href="lesson-builder.html">一句话备课 →</a>（选一章，自动拼出讲稿、案例、沙盘、随堂测与追问卡，可下载）</p><p style="margin-top:6px"><a href="quiz-battle.html">课堂对战答题 →</a>（课前热身、课后巩固，即时判分）</p><p style="margin-top:6px"><a href="class-insight.html">学情透镜 →</a>（把做过的判断汇成一页，看哪类判断最常出现、哪里值得重讲）</p><p style="margin-top:10px" class="hint">完整的 36 学时课程主线、开课申报包（课程标准、大纲模板、试卷、课件要点）需登录后查看，见「教学馆 · 教师开课」页。</p></div>';
-  document.getElementById('note').textContent='这份结果只定位"先补哪一关"，不代表你教得好不好。多数老师的问题不是能力，是流程——同一门课在不同学校，卡点位置完全不同，先把卡住的那一关走通，后面几关会顺很多。';
+  document.getElementById('note').textContent='这份结果只定位"先补哪一关"，不代表你教得好不好。判定规则：某一关只要有一项完全做不到，就说明这关还没过。多数老师的问题不是能力，是流程——同一门课在不同学校，卡点位置完全不同，先把卡住的那一关走通，后面几关会顺很多。';
   document.getElementById('result').classList.add('show');
   try{localStorage.setItem('rmc_gate_result',JSON.stringify({s,gate,at:Date.now()}));}catch(e){}
   document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
