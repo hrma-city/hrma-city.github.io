@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判定表判断链 · RMC</title><script>window.HRMA_PREFIX="";</script>
+<script src="auth-config.js?v=gate20261013"></script>
+<script src="assets/js/access-gate.js?v=v12"></script>
+<script src="assets/js/site-nav.js?v=v24"></script>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><style>
+body{margin:0;background:#f6f8fa;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;line-height:1.75}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 24px 90px}
+h1{font-size:26px;margin:0 0 6px;color:#111827}h2{font-size:19px;margin:36px 0 12px;padding-left:12px;border-left:4px solid #0d9488}
+h3{font-size:15px;margin:22px 0 8px;color:#0f766e}.lead{color:#6b7280;font-size:13px;margin:0 0 22px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px 20px;margin:12px 0}
+.meta{font-size:12px;color:#6b7280;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;margin:10px 0}
+th{background:#f0fdfa;color:#115e59;text-align:left;padding:9px 10px;border:1px solid #d1fae5}
+td{padding:9px 10px;border:1px solid #e5e7eb;vertical-align:top}
+ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:4px 0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#ccfbf1;color:#115e59;margin-right:6px}
+.hard{background:#fef2f2;border-left:4px solid #dc2626;padding:10px 14px;margin:10px 0;font-size:13px}
+.tip{background:#f0fdfa;border-left:4px solid #0d9488;padding:10px 14px;margin:10px 0;font-size:13px}
+.script{background:#fffbeb;border-left:4px solid #d97706;padding:12px 16px;margin:10px 0;font-size:13px}
+.q{background:#f9fafb;border:1px dashed #9ca3af;padding:12px 14px;margin:10px 0}
+.back{font-size:13px;margin-bottom:18px}a{color:#0d9488}
+</style></head><body><div class="wrap">
+<div class="back"><a href="textbook/home.html">← 教材总览</a> · <a href="master-ledger.html">总台账</a></div>
+<h1>判定表判断链</h1><p class="lead">什么时候用哪张 / 怎么判 / 判完怎么反馈｜内部工具</p>
+<div class="tip"><b>判断链总原则：</b>先定规则，再谈 AI。规则不清时不得把判断交给 AI。一次只判一个场景；任一步缺字段或越红线，立刻停在该步，输出「缺什么、找谁、何时补」。</div>
+<h2>八步判断链</h2>
+<table><tr><th>步</th><th>问句</th><th>必交物</th><th>不通过怎么办</th></tr>
+<tr><td>1 场景归类</td><td>今天是开课/口径/调价/库存/超售/竞争/团队/渠道/异常中的哪一件？</td><td>场景一句话</td><td>多个场景拆成多条日志</td></tr>
+<tr><td>2 选表</td><td>归教材表还是法典表？表号？</td><td>表号+版本</td><td>不确定就不判，先查表映射</td></tr>
+<tr><td>3 验输入</td><td>字段齐全吗？预测签发了吗？分母剔 OOO 了吗？</td><td>字段清单</td><td>停在「需补数」</td></tr>
+<tr><td>4 走分支</td><td>从第一个判定条件顺序走，命中例外走例外</td><td>分支路径</td><td>不自行发明动作</td></tr>
+<tr><td>5 算结果</td><td>算式、单位、验算齐全吗？</td><td>算式与结果</td><td>只写结果＝未通过</td></tr>
+<tr><td>6 过红线</td><td>净贡献变坏？硬上限？异常日？已确认订单加价？</td><td>红线检查表</td><td>命中任一＝不得执行</td></tr>
+<tr><td>7 出动作</td><td>动作、审批人、生效时点、复盘时点？</td><td>动作单+13 字段日志</td><td>没审批人＝不生效</td></tr>
+<tr><td>8 给反馈</td><td>判定/依据/动作/下次，四段书面反馈</td><td>书面反馈</td><td>不写印象分</td></tr></table>
+<h2>选表速查</h2>
+<table><tr><th>场景</th><th>首选表</th><th>同时要查</th></tr>
+<tr><td>新教师开课/口径</td><td>教材表 M / C / D</td><td>零基础开课路径</td></tr>
+<tr><td>OCC/ADR/RevPAR</td><td>教材表 C / D</td><td>分母口径</td></tr>
+<tr><td>明天涨不涨价</td><td>法典表 A</td><td>表 I、表 M</td></tr>
+<tr><td>竞对突然降价</td><td>法典表 A + O</td><td>单期 vs 两期收益矩阵</td></tr>
+<tr><td>超售几间</td><td>法典表 E</td><td>两条硬上限、期望损失</td></tr>
+<tr><td>团队询价</td><td>法典表 G</td><td>机会成本</td></tr>
+<tr><td>渠道开关</td><td>法典表 H</td><td>净价、表 O</td></tr>
+<tr><td>展会/异常日</td><td>法典表 L</td><td>暂停自动，已确认订单不得加价</td></tr>
+<tr><td>多表冲突</td><td>法典表 O</td><td>冲突矩阵唯一裁决</td></tr></table>
+<h2>模拟判定表反馈（教学合成）</h2>
+<div class="card">
+<p><b>场景：</b>学生用表 E 算超售 8 间，实际算出 12 间。</p>
+<div class="script">【判定】按【法典】表 E · v2026.2 第 3 条 → 不得执行。结论：12 间超售被驳回。<br>
+【依据】可售房＝300−12（OOO）＝288；No-show 12% 为教学起点值，未用本店 90 天数据校准；期望损失校验不过。<br>
+【动作】今天改为超售 4 间，店长签字后生效；3 天后用真实 No-show 回填再算一次。<br>
+【下次】先写分母，再写修正系数；不要连乘两个修正系数；向下取整。</div>
+<p><b>逐字讲法：</b>「我们不讨论 8 间还是 12 间谁更勇敢。先把分母写出来，300 减 12 是多少？288。再看修正系数有没有连乘。最后看两条硬上限——这一条不过，前面算得再漂亮也不执行。」</p>
+</div>
+<h2>教师护栏四件套</h2>
+<p>① 判定表（条件、分支、例外、表号、版本）｜② 边界条款（不承诺收益、不承诺排课、异常日转人工）｜③ 书面反馈格式（判定/依据/动作/下次）｜④ 不承诺清单（不代替上课、不代写申报、不保证结果）。</p>
+
+</div></body></html>
