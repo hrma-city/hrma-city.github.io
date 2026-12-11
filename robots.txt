@@ -1,61 +1,70 @@
 # robots.txt - RMC收益管理社区
-# 策略（2026-10-18）：全站不公开，禁止所有搜索引擎与 AI 爬虫抓取与索引
+# 策略（2026-12-11 修订）：全站内容设门禁且一律 noindex。
+# 关键：robots.txt 的 Disallow 只阻止抓取，不会删除已在索引里的页面；
+#       搜索引擎必须能抓取到页面、看到 <meta name="robots" content="noindex">，才会把旧条目移除。
+# 因此：允许搜索引擎抓取 HTML（它们会被前端门禁挡住正文，并在 <head> 看到 noindex），
+#       禁止 AI 训练/生成式爬虫与后台、数据、个人目录。
 
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /_private_files/
+Disallow: /_headers
+Disallow: /admin
+Disallow: /admin-approve.html
+Disallow: /assets/data/
+Disallow: /*?cb=
+Disallow: /*?nocache=
+Disallow: /*?v=
 
-# OpenAI ChatGPT 爬虫
+# AI 训练与生成式爬虫：一律禁止
 User-agent: GPTBot
 Disallow: /
 
-# OpenAI 搜索爬虫
 User-agent: OAI-SearchBot
 Disallow: /
 
-# ChatGPT 用户访问
 User-agent: ChatGPT-User
 Disallow: /
 
-# Perplexity 爬虫
 User-agent: PerplexityBot
 Disallow: /
 
-# Perplexity 用户访问
 User-agent: Perplexity-User
 Disallow: /
 
-# Anthropic Claude 爬虫
 User-agent: ClaudeBot
 Disallow: /
 
-# Claude 用户访问
 User-agent: Claude-User
 Disallow: /
 
-# Google Gemini / AI 训练
 User-agent: Google-Extended
 Disallow: /
 
-# Apple AI
 User-agent: Applebot-Extended
 Disallow: /
 
-# Microsoft Bing
-User-agent: Bingbot
-Disallow: /
-
-# 字节跳动
 User-agent: Bytespider
 Disallow: /
 
-# 百度
-User-agent: Baiduspider
-Disallow: /
-
-# DuckDuckGo AI
-User-agent: DuckAssistBot
-Disallow: /
-
-# Common Crawl
 User-agent: CCBot
 Disallow: /
+
+# 传统搜索引擎：允许抓取以发现 noindex（Google 明确不支持 robots.txt 里的 noindex 指令）
+User-agent: Googlebot
+Allow: /
+Disallow: /_private_files/
+Disallow: /assets/data/
+Disallow: /admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /_private_files/
+Disallow: /assets/data/
+Disallow: /admin
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /_private_files/
+Disallow: /assets/data/
+Disallow: /admin
