@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="description" content="RMC 在线课堂：教师建班、发任务，学生输码做题，当场打分留痕。">
+<title>在线课堂 · RMC 收益管理教学</title>
+<style>
+:root{--ink:#1a1a1a;--ink2:#4a4a4a;--ink3:#7a7a7a;--line:#e4e1d9;--bg:#fbfaf7;--card:#fff;--ac:#8a5a2b;--ac2:#b8863f;--ok:#2f7d4f;--warn:#a3312a;--soft:#f6f2e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
+h1{font-size:26px;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--ink3);font-size:13.5px;margin:0}
+.hide{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 18px}
+h2{font-size:18px;margin:0 0 12px;font-weight:750}
+h3{font-size:15.5px;margin:18px 0 8px;font-weight:700;color:var(--ink2)}
+label{display:block;font-size:13px;color:var(--ink3);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #e6d3b3;border-color:var(--ac2)}
+textarea{min-height:64px;resize:vertical}
+button{cursor:pointer;font:inherit;font-size:15px;padding:10px 18px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;font-weight:650}
+button.ghost{background:#fff;color:var(--ac);border-color:var(--line)}
+button.sm{padding:6px 12px;font-size:13.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 160px}
+.code{font:700 30px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;color:var(--ac);background:var(--soft);border-radius:10px;padding:12px 18px;display:inline-block}
+.muted{color:var(--ink3);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #efece4;vertical-align:top}
+th{background:var(--soft);font-size:12.5px;color:#3a2c18;white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:var(--soft);color:var(--ink2)}
+.pill.ok{background:#e8f4ec;color:var(--ok)}
+.pill.bad{background:#fdecea;color:var(--warn)}
+.task{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px;background:#fff}
+.task b{display:block;font-size:15px;margin-bottom:6px}
+.tip{background:#fff8ec;border:1px solid #e8c98a;border-left:4px solid var(--ac2);border-radius:8px;padding:12px 14px;color:#5d4520;font-size:13.5px;margin:12px 0}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 14px}
+.stat div{background:var(--soft);border-radius:10px;padding:10px 14px;min-width:110px}
+.stat b{display:block;font-size:22px;color:var(--ac)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3)}
+@media(max-width:600px){.wrap{padding:18px 14px 60px}h1{font-size:21px}.code{font-size:24px}}
+</style>
+<script>window.HRMA_PREFIX="";</script>
+<script src="auth-config.js?v=gate20261013"></script>
+<script src="assets/js/access-gate.js?v=v12"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>在线课堂</h1>
+  <p class="sub">教师建班 · 学生输码做题 · 当场判分留痕　｜　数据只存本机，不上传</p>
+</header>
+
+<!-- 未登录 -->
+<div id="gateView" class="card hide">
+  <h2>请先登录教师账号</h2>
+  <p>在线课堂只对已开通教师账号的老师开放。登录后回到本页即可建班。</p>
+  <p class="row"><a href="signin.html"><button type="button">去登录</button></a></p>
+</div>
+
+<!-- 学生入口 -->
+<div id="joinView" class="card">
+  <h2>我是学生：输入课堂码</h2>
+  <div class="row">
+    <div><label>6 位课堂码</label><input id="joinCode" maxlength="6" placeholder="例如 7K2M9Q" autocomplete="off"></div>
+    <div><label>你的昵称（学号后 4 位）</label><input id="joinName" maxlength="8" placeholder="例如 1032" autocomplete="off"></div>
+    <div style="flex:0 0 auto"><button id="joinBtn" type="button">进入课堂</button></div>
+  </div>
+  <p class="muted" id="joinMsg"></p>
+</div>
+
+<!-- 教师控制台 -->
+<div id="teachView" class="hide">
+  <div class="card">
+    <h2>我的班级</h2>
+    <div class="row">
+      <div><label>班级名称</label><input id="clsName" placeholder="例如 酒店管理 2301"></div>
+      <div><label>学期</label><input id="clsTerm" placeholder="2026 秋"></div>
+      <div><label>人数</label><input id="clsSize" type="number" min="1" max="200" placeholder="40"></div>
+      <div style="flex:0 0 auto"><button id="newCls" type="button">建班并生成课堂码</button></div>
+    </div>
+    <div id="clsList"></div>
+  </div>
+
+  <div class="card hide" id="sessCard">
+    <h2>本节课</h2>
+    <div class="row">
+      <div><label>选一章</label><select id="chSel"></select></div>
+      <div style="flex:0 0 auto"><button id="startBtn" type="button">发任务</button></div>
+      <div style="flex:0 0 auto"><button id="csvBtn" class="ghost" type="button">导出记录</button></div>
+    </div>
+    <div id="sessHead" style="margin-top:14px"></div>
+    <div id="taskList"></div>
+    <div id="board"></div>
+  </div>
+</div>
+
+<footer>
+  在线课堂 v1.0 · 2026-12-13 · 数据存于本机浏览器；本页为试用版，同一浏览器内可完整演示教与学两端。
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="rmc_classes_v1";
+
+  var CHAPTERS=[
+    {n:1 ,t:"OCC／ADR／RevPAR：三个分母差在哪", tables:["A","B"], rows:2, q:"在手 120 间，可售 300 间，营收 5.2 万——先看哪个分母？"},
+    {n:2 ,t:"MPI／ARI／RGI：为什么必须除以 100", tables:["A","B"], rows:3, q:"你店 MPI=98、ARI=94，问题出在量还是价？"},
+    {n:3 ,t:"量价拆解：RevPAR 变了是谁贡献的", tables:["B","O"], rows:2, q:"RevPAR 涨 3%，OCC 跌 2%——先动价还是先动量？"},
+    {n:6 ,t:"定价：BAR 结构与价格倒挂", tables:["B"], rows:4, q:"BAR 展开八档出现倒挂，先关哪一档？"},
+    {n:7 ,t:"超售：不是多卖几间房", tables:["O"], rows:3, q:"No-show 历史 4.1%，超售上限放到几成？"},
+    {n:10,t:"团队与置换：该不该接", tables:["C"], rows:2, q:"团队价低于 BAR 30%，接不接？"}
+  ];
+
+  var ALLT="ABCDEFGHIJKLMNO".split("");
+  function $(id){return document.getElementById(id);}
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
+  function write(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  function code6(){
+    var s="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";
+    for(var i=0;i<6;i++)o+=s.charAt(Math.floor(Math.random()*s.length));
+    return o;
+  }
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
+  function logged(){
+    try{
+      var s=JSON.parse(localStorage.getItem("hrma_session_v2")||"null");
+      if(s&&s.email)return s;
+    }catch(e){}
+    return null;
+  }
+
+  /* ---------- 学生端 ---------- */
+  var stu={code:null,name:null};
+  function doJoin(){
+    var c=($("joinCode").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+    var n=($("joinName").value||"").trim();
+    if(c.length!==6){$("joinMsg").textContent="课堂码是 6 位，请再确认一下。";return;}
+    if(!n){$("joinMsg").textContent="请填一个昵称（学号后 4 位即可）。";return;}
+    var db=read(), cls=null;
+    for(var k in db){ if(db[k]&&db[k].code===c) cls=db[k]; }
+    if(!cls){$("joinMsg").textContent="没找到这个课堂码，请和老师确认。";return;}
+    stu.code=c; stu.name=n;
+    $("joinView").classList.add("hide");
+    renderStudent(cls);
+  }
+
+  function renderStudent(cls){
+    var host=document.createElement("div");
+    host.className="card"; host.id="stuCard";
+    var cur=cls.current;
+    var html='<h2>课堂 '+esc(cls.code)+' · '+esc(cls.name)+'</h2>';
+    if(!cur){html+='<p class="muted">老师还没有发任务，稍等。</p>';}
+    else{
+      var ch=CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
+      html+='<p class="pill">第 '+ch.n+' 章 · '+esc(ch.t)+'</p>';
+      html+='<div class="tip">写四样：表号 · 行号 · 动作 · 依据。老师只按这四样判分。</div>';
+      for(var i=0;i<cur.tasks.length;i++){
+        var t=cur.tasks[i];
+        html+='<div class="task"><b>任务 '+(i+1)+'：'+esc(t.q)+'</b>'+
+          '<div class="row">'+
+          '<div><label>表号（A–O 里选一张）</label><select id="tb'+i+'"><option value="">选</option>'+ALLT.map(function(x){return '<option>'+x+'</option>';}).join('')+'</select></div>'+
+          '<div><label>行号</label><input id="rw'+i+'" type="number" min="1" max="9" placeholder="1-9"></div>'+
+          '</div>'+
+          '<label>动作（一句话，能执行）</label><input id="ac'+i+'" placeholder="例如 关最低价档，保留中档">'+
+          '<label>依据（为什么这张表这一行）</label><input id="bs'+i+'" placeholder="例如 进度落后 8%，先保量再谈价">'+
+          '<p style="margin:10px 0 0"><button type="button" class="sm" onclick="RMC.submit('+i+')">提交任务 '+(i+1)+'</button> <span class="muted" id="fb'+i+'"></span></p>'+
+        '</div>';
+      }
+      html+='<p style="margin-top:6px"><button type="button" class="ghost sm" onclick="RMC.leave()">离开课堂</button></p>';
+    }
+    host.innerHTML=html;
+    var old=$("stuCard"); if(old)old.remove();
+    document.querySelector(".wrap").insertBefore(host,$("joinView").nextSibling);
+    window.RMC.stu=stu;
+  }
+
+  window.RMC={
+    stu:stu,
+    submit:function(i){
+      var t=stu.code, n=stu.name;
+      var db=read(), cls=null;
+      for(var k in db){ if(db[k]&&db[k].code===t) cls=db[k]; }
+      if(!cls)return;
+      var cur=cls.current;
+      var ans={table:$("tb"+i).value,row:parseInt($("rw"+i).value||"0",10),action:($("ac"+i).value||"").trim(),basis:($("bs"+i).value||"").trim()};
+      if(!ans.table||!ans.row||!ans.action||!ans.basis){
+        $("fb"+i).innerHTML='<span class="pill bad">四样都要填</span>'; return;
+      }
+      var ch=CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
+      var score=0;
+      if(ch.tables.indexOf(ans.table)>=0)score+=1;
+      if(ans.row>=1&&ans.row<=9)score+=1;
+      if(ans.action.length>=4)score+=1;
+      if(ans.basis.length>=6)score+=1;
+      var fb="表"+ans.table+" 第"+ans.row+"行";
+      fb+= (ch.tables.indexOf(ans.table)>=0? "，表选对了" : "，表选错了（本章请看 "+ch.tables.join("／")+"）");
+      fb+= (ans.basis.length>=6? "；依据已写清。" : "；依据太短，补一句“为什么”。");
+      cls.subs=cls.subs||[];
+      cls.subs.push({name:n,ch:cur.ch,idx:i,ans:ans,score:score,fb:fb,at:Date.now()});
+      write(db);
+      $("fb"+i).innerHTML='<span class="pill '+(score>=3?"ok":"")+'">'+score+'/4</span> '+esc(fb);
+    },
+    leave:function(){
+      var c=$("stuCard"); if(c)c.remove();
+      $("joinView").classList.remove("hide");
+    }
+  };
+
+  /* ---------- 教师端 ---------- */
+  function renderTeacher(){
+    $("gateView").classList.add("hide");
+    $("joinView").classList.add("hide");
+    $("teachView").classList.remove("hide");
+    var sel=$("chSel");
+    sel.innerHTML=CHAPTERS.map(function(c){return '<option value="'+c.n+'">第 '+c.n+' 章 · '+c.t+'</option>';}).join("");
+    paintClasses();
+  }
+
+  function paintClasses(){
+    var db=read(), h="";
+    var keys=Object.keys(db).filter(function(k){return db[k]&&db[k].code;});
+    if(!keys.length){$("clsList").innerHTML='<p class="muted" style="margin-top:12px">还没有班级。上面建一个，系统会生成 6 位课堂码。</p>';return;}
+    h+='<table style="margin-top:14px"><thead><tr><th>班级</th><th>学期</th><th>课堂码</th><th>提交</th><th></th></tr></thead><tbody>';
+    keys.forEach(function(k){
+      var c=db[k];
+      h+='<tr><td>'+esc(c.name)+'</td><td>'+esc(c.term||"—")+'</td><td><b style="letter-spacing:.12em">'+esc(c.code)+'</b></td><td>'+((c.subs||[]).length)+'</td>'+
+      '<td><button type="button" class="ghost sm" onclick="RMC.use(\''+k+'\')">进入</button></td></tr>';
+    });
+    h+='</tbody></table>';
+    $("clsList").innerHTML=h;
+  }
+
+  var activeKey=null;
+  window.RMC.use=function(k){
+    activeKey=k;
+    $("sessCard").classList.remove("hide");
+    var db=read(), c=db[k];
+    if(c.current){$("chSel").value=String(c.current.ch); paintSession();}
+    else{$("sessHead").innerHTML='<p class="muted">选一章，点“发任务”，学生输入课堂码就能看到题目。</p>';$("taskList").innerHTML="";$("board").innerHTML="";}
+    window.scrollTo({top:$("sessCard").offsetTop-20,behavior:"smooth"});
+  };
+
+  function paintSession(){
+    var db=read(), c=db[activeKey], cur=c.current;
+    var ch=CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
+    $("sessHead").innerHTML='<div class="stat"><div><b>'+esc(c.code)+'</b><span class="muted">课堂码</span></div>'+
+      '<div><b>'+ch.n+'</b><span class="muted">当前章</span></div>'+
+      '<div><b>'+(cur.tasks.length)+'</b><span class="muted">任务数</span></div>'+
+      '<div><b>'+((c.subs||[]).filter(function(s){return s.ch===ch.n;}).length)+'</b><span class="muted">本章提交</span></div></div>';
+    $("taskList").innerHTML=cur.tasks.map(function(t,i){
+      return '<div class="task"><b>任务 '+(i+1)+'</b>'+esc(t.q)+'<div class="muted" style="margin-top:6px">可查表：'+ch.tables.join("／")+'</div></div>';
+    }).join("");
+    paintBoard();
+  }
+
+  function paintBoard(){
+    var db=read(), c=db[activeKey], cur=c.current;
+    var subs=(c.subs||[]).filter(function(s){return s.ch===cur.ch;});
+    if(!subs.length){$("board").innerHTML='<p class="muted" style="margin-top:14px">还没有提交。把课堂码投屏给学生即可。</p>';return;}
+    var h='<h3>提交记录（'+subs.length+'）</h3><table><thead><tr><th>学生</th><th>任务</th><th>答案</th><th>分</th><th>反馈</th></tr></thead><tbody>';
+    subs.slice().reverse().forEach(function(s){
+      h+='<tr><td>'+esc(s.name)+'</td><td>T'+(s.idx+1)+'</td><td>表'+esc(s.ans.table)+' 第'+esc(s.ans.row)+'行 · '+esc(s.ans.action)+'<br><span class="muted">'+esc(s.ans.basis)+'</span></td>'+
+      '<td><span class="pill '+(s.score>=3?"ok":"bad")+'">'+s.score+'/4</span></td><td class="muted">'+esc(s.fb)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    $("board").innerHTML=h;
+  }
+
+  /* ---------- 绑定 ---------- */
+  $("joinBtn").addEventListener("click",doJoin);
+  $("joinCode").addEventListener("keydown",function(e){if(e.key==="Enter")doJoin();});
+
+  $("newCls").addEventListener("click",function(){
+    var n=($("clsName").value||"").trim();
+    if(!n){alert("请填班级名称");return;}
+    var db=read();
+    var id="cls_"+Date.now();
+    var code=code6();
+    while(Object.keys(db).some(function(k){return db[k]&&db[k].code===code;})) code=code6();
+    db[id]={name:n,term:($("clsTerm").value||"").trim(),size:parseInt($("clsSize").value||"0",10),code:code,subs:[],current:null,at:Date.now()};
+    write(db);
+    $("clsName").value="";$("clsTerm").value="";$("clsSize").value="";
+    paintClasses();
+  });
+
+  $("startBtn").addEventListener("click",function(){
+    if(!activeKey){alert("先在“我的班级”里点“进入”");return;}
+    var db=read(), c=db[activeKey], num=parseInt($("chSel").value,10);
+    var ch=CHAPTERS.filter(function(x){return x.n===num;})[0];
+    var tasks=[{q:ch.q}];
+    tasks.push({q:"写出这张表的行号，并说明为什么不是另一张表。"});
+    tasks.push({q:"如果这个数再差 5 个百分点，你的动作会怎么变？"});
+    c.current={ch:num,tasks:tasks,at:Date.now()};
+    write(db); paintSession();
+  });
+
+  $("csvBtn").addEventListener("click",function(){
+    if(!activeKey){alert("先进入一个班级");return;}
+    var db=read(), c=db[activeKey];
+    var rows=[["学生","章","任务","表","行","动作","依据","分","反馈"]];
+    (c.subs||[]).forEach(function(s){
+      rows.push([s.name,s.ch,"T"+(s.idx+1),s.ans.table,s.ans.row,s.ans.action,s.ans.basis,s.score,s.fb]);
+    });
+    var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+    var w=window.open("","_blank");
+    if(w){w.document.write("<pre style='white-space:pre-wrap;font:13px/1.6 monospace'>"+csv.replace(/[&<>]/g,function(ch){return({"&":"&amp;","<":"&lt;",">":"&gt;"})[ch];})+"</pre>");}
+    else{
+      navigator.clipboard&&navigator.clipboard.writeText(csv);
+      alert("已复制 CSV 到剪贴板");
+    }
+  });
+
+  /* ---------- 启动 ---------- */
+  (function boot(){
+    var qs=new URLSearchParams(location.search);
+    var uc=qs.get("code");
+    if(uc){$("joinCode").value=uc.toUpperCase();}
+    if(logged()){ renderTeacher(); }
+    else {
+      $("gateView").classList.remove("hide");
+      $("joinView").classList.remove("hide");
+    }
+  })();
+})();
+</script>
+</body>
+</html>
