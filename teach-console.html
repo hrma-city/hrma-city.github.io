@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="description" content="RMC 在线课堂：教师建班、发任务，学生输码做题，当场打分留痕。">
-<title>在线课堂 · RMC 收益管理教学</title>
+<title>在线课堂 · 教材 + 判定表式反馈 · RMC</title>
 <style>
 :root{--ink:#1a1a1a;--ink2:#4a4a4a;--ink3:#7a7a7a;--line:#e4e1d9;--bg:#fbfaf7;--card:#fff;--ac:#8a5a2b;--ac2:#b8863f;--ok:#2f7d4f;--warn:#a3312a;--soft:#f6f2e9}
 *{box-sizing:border-box}
@@ -92,15 +92,25 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
       <div><label>选一章</label><select id="chSel"></select></div>
       <div style="flex:0 0 auto"><button id="startBtn" type="button">发任务</button></div>
       <div style="flex:0 0 auto"><button id="csvBtn" class="ghost" type="button">导出记录</button></div>
+      <div style="flex:0 0 auto"><button id="openDeliver" class="ghost" type="button">四件套</button></div>
     </div>
     <div id="sessHead" style="margin-top:14px"></div>
     <div id="taskList"></div>
     <div id="board"></div>
   </div>
+
+  <div class="card hide" id="deliverCard">
+    <h2>18 周交付物 · 四件套</h2>
+    <p class="muted" style="margin:0 0 14px">教师照着教材上课，学生在这里做题；四件东西逐项打勾，结业可打印、可交接。数据存本机。</p>
+    <div id="deliverGrid"></div>
+    <p style="margin-top:16px"><button id="exportAll" type="button">导出四件套（CSV）</button>
+    <button id="printAll" class="ghost" type="button">打印验收单</button></p>
+    <p class="muted" id="deliverMsg"></p>
+  </div>
 </div>
 
 <footer>
-  在线课堂 v1.0 · 2026-12-13 · 数据存于本机浏览器；本页为试用版，同一浏览器内可完整演示教与学两端。
+  在线课堂 v1.1 · 2026-12-14 · 教材 v2026.12.2 主交付物 · 数据存于本机浏览器；本页为试用版，同一浏览器内可完整演示教与学两端。
 </footer>
 </div>
 
@@ -109,15 +119,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
   "use strict";
   var KEY="rmc_classes_v1";
 
-  var CHAPTERS=[
-    {n:1 ,t:"OCC／ADR／RevPAR：三个分母差在哪", tables:["A","B"], rows:2, q:"在手 120 间，可售 300 间，营收 5.2 万——先看哪个分母？"},
-    {n:2 ,t:"MPI／ARI／RGI：为什么必须除以 100", tables:["A","B"], rows:3, q:"你店 MPI=98、ARI=94，问题出在量还是价？"},
-    {n:3 ,t:"量价拆解：RevPAR 变了是谁贡献的", tables:["B","O"], rows:2, q:"RevPAR 涨 3%，OCC 跌 2%——先动价还是先动量？"},
-    {n:6 ,t:"定价：BAR 结构与价格倒挂", tables:["B"], rows:4, q:"BAR 展开八档出现倒挂，先关哪一档？"},
-    {n:7 ,t:"超售：不是多卖几间房", tables:["O"], rows:3, q:"No-show 历史 4.1%，超售上限放到几成？"},
-    {n:10,t:"团队与置换：该不该接", tables:["C"], rows:2, q:"团队价低于 BAR 30%，接不接？"}
-  ];
-
+window.CHAPTERS=[{"n": 1, "t": "收益管理是什么：一句话与底层逻辑", "tables": ["C"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 2, "t": "三个核心指标：OCC、ADR、RevPAR", "tables": ["C"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 3, "t": "竞争三件套：MPI、ARI、RGI", "tables": ["C"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 4, "t": "价格弹性：降多少价能换多少量", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 5, "t": "什么时候涨价", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 6, "t": "竞品降价：跟还是不跟", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 7, "t": "竞争博弈分析", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 8, "t": "折扣与促销：什么时候该让", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 9, "t": "套餐与锚定：让客人觉得划算", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 10, "t": "房型价差：差价定多少才合理", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 11, "t": "最短住期 MinLOS：用条件把客群分开", "tables": ["B"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 12, "t": "超额预订：卖出去的比有的多", "tables": ["B"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 13, "t": "库存分配与保护位：给谁留多少房", "tables": ["B"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 14, "t": "渠道净价：到手多少钱才算数", "tables": ["F"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 15, "t": "渠道组合战略", "tables": ["F"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 16, "t": "客源细分：把客人分成几堆来卖", "tables": ["G"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 17, "t": "客户终身价值", "tables": ["G"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 18, "t": "团队置换：这个团该不该接", "tables": ["G"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 19, "t": "直销与会员：把客人变成自己的", "tables": ["F"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 20, "t": "运营全景：从年到日的节奏", "tables": ["M"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 21, "t": "每日实操流程：一天具体做什么", "tables": ["M"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 22, "t": "执行标准与收益例会", "tables": ["M"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 23, "t": "预测与需求日历", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 24, "t": "需求创造", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 25, "t": "年度预算：把一年拆到每天", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 26, "t": "价格体系 BAR：所有价格的锚", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 27, "t": "报表体系：每天该看哪几张表", "tables": ["C"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 28, "t": "OTA 与点评：评分就是价格", "tables": ["F"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 29, "t": "岗位与组织：谁来干这件事", "tables": ["M"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 30, "t": "成本与利润：降价的底线在哪", "tables": ["C"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 31, "t": "系统与数据：工具能替您做什么", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 32, "t": "淡旺季与事件日：一年里最容易赚的钱", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 33, "t": "餐饮收益：RevPASH 与翻台", "tables": ["C"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 34, "t": "会议宴会：不只算房，算总贡献", "tables": ["G"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 35, "t": "其他业态与跨行业参数", "tables": ["C"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 36, "t": "常见误区：30 个坑，别再踩", "tables": ["C"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 37, "t": "中国渠道生态：平台、私域、买断与直播", "tables": ["F"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 38, "t": "连锁与中央预订：总部定价，门店做什么", "tables": ["F"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 39, "t": "AI 工具做收益分析", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 40, "t": "生成式 AI 与优化", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 41, "t": "危机与极端场景", "tables": ["M"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 42, "t": "收益岗位与职业发展", "tables": ["M"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 43, "t": "变革篇：收益管理正在发生的五件事", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 44, "t": "周期与不确定性下的收益管理", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 45, "t": "人工智能与收益管理（科普）", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}, {"n": 46, "t": "绿色收益管理与可持续", "tables": ["A"], "q": "本章情境：写下你店里的三个数（OCC／ADR／竞品同档公开价），判断该查哪张表、第几行。"}];
+  
   var ALLT="ABCDEFGHIJKLMNO".split("");
   function $(id){return document.getElementById(id);}
   function read(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}}
@@ -158,7 +161,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
     var html='<h2>课堂 '+esc(cls.code)+' · '+esc(cls.name)+'</h2>';
     if(!cur){html+='<p class="muted">老师还没有发任务，稍等。</p>';}
     else{
-      var ch=CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
+      var ch=window.CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
       html+='<p class="pill">第 '+ch.n+' 章 · '+esc(ch.t)+'</p>';
       html+='<div class="tip">写四样：表号 · 行号 · 动作 · 依据。老师只按这四样判分。</div>';
       for(var i=0;i<cur.tasks.length;i++){
@@ -193,7 +196,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
       if(!ans.table||!ans.row||!ans.action||!ans.basis){
         $("fb"+i).innerHTML='<span class="pill bad">四样都要填</span>'; return;
       }
-      var ch=CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
+      var ch=window.CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
       var score=0;
       if(ch.tables.indexOf(ans.table)>=0)score+=1;
       if(ans.row>=1&&ans.row<=9)score+=1;
@@ -219,7 +222,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
     $("joinView").classList.add("hide");
     $("teachView").classList.remove("hide");
     var sel=$("chSel");
-    sel.innerHTML=CHAPTERS.map(function(c){return '<option value="'+c.n+'">第 '+c.n+' 章 · '+c.t+'</option>';}).join("");
+    sel.innerHTML=window.CHAPTERS.map(function(c){return '<option value="'+c.n+'">第 '+c.n+' 章 · '+c.t+'</option>';}).join("");
     paintClasses();
   }
 
@@ -249,7 +252,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
 
   function paintSession(){
     var db=read(), c=db[activeKey], cur=c.current;
-    var ch=CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
+    var ch=window.CHAPTERS.filter(function(x){return x.n===cur.ch;})[0];
     $("sessHead").innerHTML='<div class="stat"><div><b>'+esc(c.code)+'</b><span class="muted">课堂码</span></div>'+
       '<div><b>'+ch.n+'</b><span class="muted">当前章</span></div>'+
       '<div><b>'+(cur.tasks.length)+'</b><span class="muted">任务数</span></div>'+
@@ -271,6 +274,48 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
     });
     h+='</tbody></table>';
     $("board").innerHTML=h;
+  }
+
+
+  /* ---------- 18 周四件套 ---------- */
+  var DKEY="rmc_deliver_v1";
+  var DELIVER=[
+    {id:'schedule',name:'① 学期课表',std:'18 周 × 3 学时 = 54 学时；技术课 22 学时'},
+    {id:'lesson',name:'② 教案 12 章',std:'每章 135′ 分段 + 2 处错判 + 1 道动手算'},
+    {id:'exam',name:'③ 考核方案',std:'动手算 + 一页诊断；量规 0–3；通过线 80%'},
+    {id:'works',name:'④ 学生作品',std:'每人 3 份一页诊断 + 判定表使用记录'}
+  ];
+  function dread(){try{return JSON.parse(localStorage.getItem(DKEY)||"{}");}catch(e){return {};}}
+  function dwrite(d){try{localStorage.setItem(DKEY,JSON.stringify(d));}catch(e){}}
+  function paintDeliver(){
+    var d=dread(), h='<table><thead><tr><th>交付物</th><th>验收标准</th><th>状态</th></tr></thead><tbody>';
+    DELIVER.forEach(function(x){
+      var v=d[x.id]||{done:false,at:''};
+      h+='<tr><td><b>'+x.name+'</b></td><td class="muted">'+x.std+'</td><td>'+
+        '<label style="margin:0;font-size:13px"><input type="checkbox" data-did="'+x.id+'" '+(v.done?'checked':'')+'> 已完成</label>'+
+        (v.at?'<div class="muted">'+new Date(v.at).toLocaleDateString()+'</div>':'')+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    $("deliverGrid").innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-did]'),function(cb){
+      cb.addEventListener('change',function(){
+        var d=dread(); d[cb.getAttribute('data-did')]={done:cb.checked,at:cb.checked?Date.now():0};
+        dwrite(d); paintDeliver();
+      });
+    });
+  }
+  function exportDeliver(){
+    var d=dread(), c=activeKey?read()[activeKey]:null;
+    var rows=[['交付物','验收标准','完成','完成日期']];
+    DELIVER.forEach(function(x){var v=d[x.id]||{};rows.push([x.name,x.std,v.done?'是':'否',v.at?new Date(v.at).toLocaleDateString():'']);});
+    rows.push([]); rows.push(['班级',c?c.name:'未选择','课堂码',c?c.code:'']);
+    rows.push(['提交数',c?(c.subs||[]).length:0,'本章',c&&c.current?c.current.ch:0]);
+    rows.push([]); rows.push(['学生','表号','行号','动作','依据','分数','反馈']);
+    if(c) (c.subs||[]).forEach(function(s){rows.push([s.name,s.ans.table,s.ans.row,s.ans.action,s.ans.basis,s.score,s.fb]);});
+    var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+    var w=window.open('','_blank');
+    if(w){w.document.write("<pre style='white-space:pre-wrap;font:13px/1.6 monospace'>"+csv.replace(/[&<>]/g,function(ch){return({"&":"&amp;","<":"&lt;",">":"&gt;"})[ch];})+"</pre>");}
+    else{ if(navigator.clipboard)navigator.clipboard.writeText(csv); $("deliverMsg").textContent="已复制到剪贴板"; }
   }
 
   /* ---------- 绑定 ---------- */
@@ -316,6 +361,14 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
       alert("已复制 CSV 到剪贴板");
     }
   });
+
+
+  $("openDeliver").addEventListener("click",function(){
+    $("deliverCard").classList.remove("hide"); paintDeliver();
+    window.scrollTo({top:$("deliverCard").offsetTop-20,behavior:"smooth"});
+  });
+  $("exportAll").addEventListener("click",exportDeliver);
+  $("printAll").addEventListener("click",function(){window.print();});
 
   /* ---------- 启动 ---------- */
   (function boot(){
