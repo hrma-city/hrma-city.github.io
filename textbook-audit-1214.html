@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>教材五视角审计 · 内部决策稿 2026-12-12</title>
+<style>
+:root{
+  --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b; --line:#e3e0d8; --line-2:#efece5;
+  --bg:#fbfaf7; --card:#ffffff; --accent:#8a5a2b; --accent-2:#b8863f;
+  --warn-bg:#fff8ec; --warn-line:#e8c98a;
+  --tag-bg:#f2ede3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16.5px; line-height:1.85; letter-spacing:.01em;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 96px;}
+header.hero{
+  border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+  padding:56px 0 34px; margin-bottom:34px;
+}
+.hero-inner{max-width:1180px;margin:0 auto;padding:0 24px;}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.badge{
+  display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;letter-spacing:.04em;
+  background:var(--tag-bg);color:var(--ink-2);border:1px solid var(--line);
+}
+.badge.red{background:#fdecea;border-color:#f3c2bd;color:#a3312a;font-weight:600}
+h1{
+  font-size:clamp(30px,4.4vw,46px);line-height:1.22;margin:0 0 14px;font-weight:800;letter-spacing:-.01em;
+}
+.sub{font-size:17px;color:var(--ink-2);margin:0 0 18px;max-width:900px}
+.meta{font-size:13.5px;color:var(--ink-3);line-height:1.9;border-left:2px solid var(--accent-2);padding-left:14px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+nav.toc{
+  position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;
+  font-size:13.5px;line-height:1.65;padding-right:6px;
+}
+nav.toc:before{content:"目录";display:block;font-size:12px;letter-spacing:.18em;color:var(--ink-3);margin-bottom:10px}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc ul ul{padding-left:12px;margin-top:4px}
+nav.toc li{margin:0 0 2px}
+nav.toc a{color:var(--ink-2);text-decoration:none;display:block;padding:3px 6px;border-radius:5px}
+nav.toc a:hover{background:var(--tag-bg);color:var(--accent)}
+main{min-width:0}
+h2{
+  font-size:clamp(21px,2.5vw,26px);margin:56px 0 16px;padding-top:22px;border-top:1px solid var(--line);
+  font-weight:750;letter-spacing:-.005em;
+}
+h2:first-child{margin-top:0;border-top:none;padding-top:0}
+h3{font-size:19px;margin:38px 0 12px;font-weight:700;color:#111}
+h4{font-size:16.5px;margin:26px 0 8px;font-weight:700;color:var(--ink-2)}
+p{margin:0 0 15px}
+strong{font-weight:700;color:#000}
+em{font-style:normal;background:linear-gradient(transparent 62%,#f6e3b8 62%);padding:0 1px}
+hr{border:none;border-top:1px solid var(--line-2);margin:34px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #dcc9ad}
+code{
+  background:#f3f0e9;padding:1.5px 5px;border-radius:4px;font-size:.88em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#5a3d20;
+}
+pre{
+  background:#f7f4ec;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto;
+  font-size:13.5px;line-height:1.7;
+}
+pre code{background:none;padding:0;color:var(--ink-2)}
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--warn-bg);border:1px solid var(--warn-line);
+  border-left:4px solid var(--accent-2);border-radius:8px;color:#5d4520;font-size:15px;
+}
+blockquote p:last-child{margin-bottom:0}
+.tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;line-height:1.6;min-width:560px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}
+th{background:#f6f2e9;font-weight:700;color:#3a2c18;font-size:13.4px;white-space:nowrap;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fcfaf4}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:0 0 7px}
+li>ul,li>ol{margin-top:7px}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);
+}
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr;gap:24px}
+  nav.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}
+  body{font-size:16px}
+}
+@media print{
+  nav.toc{display:none} .layout{grid-template-columns:1fr}
+  body{background:#fff;font-size:11.5pt} .tablewrap{overflow:visible}
+  h2{page-break-after:avoid} table{page-break-inside:auto} tr{page-break-inside:avoid}
+}
+</style>
+<script>window.HRMA_PREFIX="";</script>
+<script src="auth-config.js?v=gate20261013"></script>
+<script src="assets/js/access-gate.js?v=v12"></script>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+  <div class="badges">
+    <span class="badge red">内部决策稿 · 不面客</span>
+    <span class="badge">2026-12-12</span>
+    <span class="badge">材料：ima「灵感」最新 5 件</span>
+    <span class="badge">数据：站点 1,812 页实测</span>
+  </div>
+  <h1>教材五视角审计</h1>
+  <p class="sub">灵感知识库五篇 × RMC 全站最新数据　国内视角与全球视角对比　创业全链条建议（24 问逐条）</p>
+  <div class="meta">
+    口径：ima 知识库「灵感」2026-12-12 导出的最新 5 件（高琳 1120 / 霖子 1211 / 广州社区启动 / 卖 SOP / 旅游管理十五五）＋
+    <code>hrma-city.github.io</code> 1,812 个 HTML 实测 ＋ <code>RMC全站知识库_2026-11-30</code>（清单 3,023 行）＋ 12-08 商业闭环诊断。<br>
+    本文所有数字均给出核验入口；标注「待拍板」的条目在你确认前不得出现在面客页面。
+  </div>
+</div></header>
+<div class="wrap"><div class="layout">
+<nav class="toc"><div class="toc">
+<ul>
+<li><a href="#_1">〇 一句话结论</a></li>
+<li><a href="#_2">一 产教融合视角：从「案例」升级为「项目」</a></li>
+<li><a href="#_3">二 零经验教师视角：从「看得懂」到「明天能上」</a></li>
+<li><a href="#_4">三 十五五教材规划视角：从「参考资料」到「新形态教材」</a></li>
+<li><a href="#_5">四 教学创新视角：把「判断」变成可教、可练、可判</a></li>
+<li><a href="#ai">五 AI 教学视角：先装护栏，再上模型</a></li>
+<li><a href="#90">六 90 天改造路线（只加层，不改正文）</a></li>
+<li><a href="#5">七 五个视角的总优先级（我建议你先做这 5 件）</a></li>
+<li><a href="#_6">八 一句话</a></li>
+</ul>
+</div>
+</nav>
+<main>
+<p><strong>现行最新教材 · 产教融合 / 零经验开课 / 十五五规划 / 教学创新 / AI 教学</strong></p>
+<p>2026-12-14 · 内部 · <strong>不面客</strong></p>
+<p>口径：站点 <code>hrma-city.github.io</code> 与 <code>RMC全站知识库_2026-11-30</code> 实测（2026-12-14），不用初始文件。
+对照：十五五「建设旅游强国」与文旅部数智化要求；南昌大学「数字文旅/文化遗产/数字会展」三方向并列；浙江工商大学「1+1+1 三导师制」与 Python／大数据必修课；头部文旅企业招聘指标（AI/XR 实操 67.4%、数据分析 60.0%、项目经历 53.2%）；UNESCO/北师大「教师护栏」实验（无护栏组练习 +48%、正式考试 −17%；有护栏组无滑坡）；Reforge／eCornell／HSMAI 的教学法与认证结构；Top Hat／MindTap／Revel 的活态教材模型。</p>
+<hr />
+<h2 id="_1">〇 一句话结论</h2>
+<p><strong>这套教材的「知识层」已经很厚（46 章 × 3 版、402 处判定表、57 处案例导入、40 处思政），但「产教融合层」「零经验教师的课堂操作层」「AI 护栏层」几乎是空的。</strong></p>
+<p>五个视角的实测覆盖率：</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>实测</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五步 SOP 注入</td>
+<td><strong>46/46 章</strong></td>
+<td>✅ 12-12 已补齐，做得对</td>
+</tr>
+<tr>
+<td>思维导图 / 口诀 / 小结</td>
+<td>46 / 47 / 46</td>
+<td>✅ 七件套基本齐</td>
+</tr>
+<tr>
+<td>思政融入</td>
+<td>教师版 40 处</td>
+<td>⚠ 数量够，但要查是不是贴标签</td>
+</tr>
+<tr>
+<td>错判 + 正解</td>
+<td><strong>0/46 章</strong></td>
+<td>❌ 教学创新层空</td>
+</tr>
+<tr>
+<td>评分量规</td>
+<td>8/46 章（另 38 章待补，约 8–12 万点）</td>
+<td>❌ 大面积缺</td>
+</tr>
+<tr>
+<td>企业导师 / 行业导师</td>
+<td><strong>0/46 章</strong></td>
+<td>❌ 产教融合层空</td>
+</tr>
+<tr>
+<td>真实项目任务书</td>
+<td><strong>0/46 章</strong></td>
+<td>❌ 只有案例，没有项目</td>
+</tr>
+<tr>
+<td>AI 助教 / 数据看板（章内）</td>
+<td><strong>0/46 章</strong></td>
+<td>❌ 数智化只停留在概念页</td>
+</tr>
+<tr>
+<td>深度教师脚本</td>
+<td><strong>1–23 章</strong>（90 分钟/章）；24–46 缺</td>
+<td>❌ 覆盖一半</td>
+</tr>
+<tr>
+<td>动态教材样章</td>
+<td>1 章（第 8 章）</td>
+<td>⚠ 有范式，未铺开</td>
+</tr>
+<tr>
+<td>18 周活页</td>
+<td>18 周 × 3 学时 = 54 学时；作业 18/18</td>
+<td>✅ 骨架好</td>
+</tr>
+<tr>
+<td>口径冲突</td>
+<td>题库 466（总纲）vs 253（workbook-index）；案例 55（活页）vs 302（案例库）</td>
+<td>❌ 信任漏洞，先修</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>最重要的判断</strong>：现在的教材是「<strong>知识很好、上手很难、产业很薄、AI 很虚</strong>」。优化方向不是再写 46 章正文，而是<strong>在现有正文上加四层：项目层、错判层、量规层、护栏层</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="_2">一 产教融合视角：从「案例」升级为「项目」</h2>
+<h3 id="11">1.1 问题（实测）</h3>
+<p>46 章正文里「企业导师」「行业导师」「真实项目」<strong>全部为 0</strong>。活页教材里「项目」只出现在 2/18 周；案例 55 个（活页口径）／302 条（案例库口径）都是<strong>别人已经发生过的故事</strong>，学生读完能判断，但没有「用真实数据做一遍并交付」的动作。</p>
+<p>对照强校做法：
+- 南昌大学把数字文旅做成<strong>与文化遗产、数字会展并列的独立方向</strong>（不是选修点缀）；
+- 浙江工商大学智慧文旅创新班用<strong>「1 位资深教授 + 1 位行业资深专家 + 1 位青年教师」三导师制</strong>，产业项目进课堂；
+- 企业招聘把 <strong>AI/XR 实操 67.4%、数据分析 60.0%、文旅技术项目经历 53.2%</strong> 列为核心考核——<strong>项目经历是硬通货，案例阅读不是</strong>。</p>
+<h3 id="12">1.2 优化动作</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>做什么</th>
+<th>具体产出</th>
+<th>验收</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>把 10 个产教融合案例升级为 <strong>10 个项目任务书</strong></td>
+<td>每份含：数据授权确认 → 情境卡 → 学生任务 → 交付物（1 页诊断） → 企业导师评语位 → 验收单</td>
+<td>10/10 有企业导师签字位；学生做完能拿去面试</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>请 <strong>2 位行业导师</strong>（合作酒店收益总监）各做 15 分钟客座</td>
+<td>录播 + 1 页讲稿 + 1 道「我当年踩过的错」</td>
+<td>写进教材对应章的「行业视角」栏</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>出《产教融合接口说明》一页</td>
+<td>合作企业名单（可脱敏）、数据样本、学生作品样例、导师聘任书</td>
+<td>院系拿来就能写进申报材料</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>每章加「岗位能力对照」一行</td>
+<td>本章对应 L1/L2/L3 哪一证、哪个岗位动作</td>
+<td>46/46 有；对应企业 67.4/60/53.2 三项</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>建立「学生作品回流」机制</td>
+<td>每学期选 3 份学生诊断报告，脱敏进案例库</td>
+<td>案例库每年 +30 条</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不做</strong>：不要把 302 条案例全部改成项目（成本高、价值低）。<strong>只改 10 个</strong>，其余保留为阅读案例。</p>
+<hr />
+<h2 id="_3">二 零经验教师视角：从「看得懂」到「明天能上」</h2>
+<h3 id="21">2.1 问题（实测）</h3>
+<ul>
+<li>深度教师手册<strong>只写到第 23 章</strong>；24–46 章缺，但 18 周课表里 W16 是 AI、W17 是综合演练，正好落在缺口区。</li>
+<li>深度手册的脚本按 <strong>90 分钟</strong>设计，而活页是 <strong>18 周 × 3 学时 = 每周 135 分钟</strong>。<strong>颗粒不统一</strong>：老师拿手册上课会多出 45 分钟不知道干什么，这在零经验教师手里就是课堂崩盘。</li>
+<li>「错判 + 正解」<strong>0/46</strong>。教师手册里虽有「学生错在哪」（1–23 章），但教材正文没有，且没有形成可批量复制的固定栏。</li>
+<li>评分量规只有 <strong>8/46 章</strong>；18 周活页里「量规」<strong>0/18</strong>。零经验教师最怕的不是讲，是<strong>判</strong>——没有量规就不敢布置作业。</li>
+</ul>
+<p>全球对照：practice-based teacher education 与 lesson study 的核心都是「<strong>把课堂切成可观察的动作</strong>」；Jim Knight 的 instructional coaching 强调「反馈只针对具体行为，不评价人」。你的「判定表式反馈」方向完全正确，但只有写进教材才能复制。</p>
+<h3 id="22">2.2 优化动作</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>做什么</th>
+<th>具体产出</th>
+<th>验收</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>把 90 分钟脚本改成 <strong>135 分钟标准课时</strong></td>
+<td>10′ 导入 / 25′ 讲授 / 45′ 实训 / 30′ 互评 / 25′ 收口；每章一页</td>
+<td>18 周每周都有 135 分钟脚本</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>先补 <strong>W1–W12 对应 12 章</strong>的逐字稿（24–46 里优先 W16/W17）</td>
+<td>12 份脚本 + 板书提示 + 追问话术</td>
+<td>零经验教师照读能上完一节</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>每章加 <strong>2 个错判 + 正解</strong>（全书 92 个）</td>
+<td>固定栏：「学生最容易错的两处 / 为什么错 / 一句话纠偏」</td>
+<td>46/46 有；先做 18 周用到的章</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>量规从 8 章补到 <strong>18 章</strong>（按周补，不按章补）</td>
+<td>每章 3 道动手算 + 打勾式评分 + 参考答案</td>
+<td>18/18 周有量规</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>每章一页《开课卡》</td>
+<td>目标 / 表号 / 算例 / 2 错判 / 量规 / 作业 / 复盘句</td>
+<td>打印出来能直接上课</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不做</strong>：不要一次补 46 章量规（8–12 万点，会重演「内容越做越厚、成交还是 0」）。<strong>按 18 周补，够开课就行</strong>。</p>
+<hr />
+<h2 id="_4">三 十五五教材规划视角：从「参考资料」到「新形态教材」</h2>
+<h3 id="31">3.1 问题（实测）</h3>
+<p><code>textbook-digital-looseleaf.html</code> 自己写得很清楚：本册是<strong>教学参考资料 / 课程资源包，不是正式出版教材</strong>，按《学校教材管理办法》高校教材实行三级规划、由学校选用，正式出版须走出版社选题申报。这条合规边界写得好，必须保留。</p>
+<p>但问题在于：
+1. 方向叙事仍是「收益管理」单门课，<strong>没有对上十五五「建设旅游强国」与文旅部「数智化发展」的政策语言</strong>；
+2. 46 章正文中「十五五」「数智」「数据看板」「AI 助教」<strong>全部为 0</strong>，只有概念页在讲，正文没换底盘——这正是那篇公众号文章说的「<strong>贴标签</strong>」而不是「真模块」；
+3. 技术课占比没有写进课表（虽然我们设计过 22/54 ≈ 41%，但教材页上没标）；
+4. 版本记录只有第 8 章一个样章，不是全书制度。</p>
+<h3 id="32">3.2 优化动作</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>做什么</th>
+<th>具体产出</th>
+<th>验收</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>出一页《智慧收益管理方向说明》（给院系）</td>
+<td>方向定位 + 三条并列方向中的位置 + 技术课占比 22/54=41% + 产业接口 + 建设年限</td>
+<td>院系可原样写进培养方案</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>每章补「数智三件套」栏</td>
+<td>① 数据看板字段（3 指标 + 1 图）② AI 助教提问模板 ③ 项目产出</td>
+<td>46/46 有；先做 18 周对应章</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>18 周课表标出技术课占比</td>
+<td>数据看板 6 + AI 助教 4 + 项目制 12 = 22/54</td>
+<td>课表上用颜色标出</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>全 46 章版本记录</td>
+<td>版本号、日期、改了什么、为什么改；每年 2 月/8 月发变更清单</td>
+<td>不是 1 章样章，是全书制度</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>思政从「数量」改「落点」</td>
+<td>40 处里挑 8 处，落到真实伦理边界：超售合规、事件定价、价格歧视边界、数据留痕</td>
+<td>8 个专题，每个有案例 + 讨论题</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>明确定位为「活页式 + 工作手册式新形态教材」</td>
+<td>一页申报口径说明（不自称正式出版教材）</td>
+<td>用于校内申报，不用于自印销售</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不做</strong>：不自己印书卖（合规红线，页面已写对）；不宣称「国家标准教材」。</p>
+<hr />
+<h2 id="_5">四 教学创新视角：把「判断」变成可教、可练、可判</h2>
+<h3 id="41">4.1 问题（实测）</h3>
+<ul>
+<li>你设计的 <strong>五步改造教学法 v1.0</strong>（取境 → 定表 → 推演 → 设错 → 判分）和<strong>判定表式反馈</strong>目前只在运营手册里，<strong>教材正文一个字都没有</strong>。</li>
+<li>错判 0/46、量规 8/46 —— 教学创新的两个核心抓手都缺。</li>
+<li>没有 L1–L4 结果指标落点：柯氏四级的「行为层/结果层」完全没写进教材，导致客户无法衡量「学完到底改了什么动作」。</li>
+<li>18 周活页有作业 18/18，但批改标准只在 8 章样板里。</li>
+</ul>
+<p>全球对照：Reforge 的 cohort 之所以卖 $2,000，靠的不是讲义，是「<strong>作业 + 同伴互评 + 可复用的模板</strong>」；你的资产（判定表 + 案例 + 活页）完全够，只差把「怎么判」写进教材。</p>
+<h3 id="42">4.2 优化动作</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>做什么</th>
+<th>具体产出</th>
+<th>验收</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>把五步改造教学法写进教材总论</td>
+<td>8–12 页方法说明 + 引用格式 + 适用边界</td>
+<td>教材总论有固定章节</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>全书统一批改语言</td>
+<td>批语只写「第几张表 · 第几行 · 扣几分」；给 3 份样例</td>
+<td>教师手册与教材一致</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>每章标「结果可衡量」四点</td>
+<td>L1 反应 1 题 / L2 查表正确率 ≥80% / L3 用了几张表 / L4 申报或开课</td>
+<td>18/18 周有；这是教师拿去汇报的指标</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>学生能力护照</td>
+<td>5 格进度条：查表 → 算例 → 诊断 → 汇报 → 作品集</td>
+<td>教材附录一页，可打印</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>同伴互评脚本</td>
+<td>每章一句：「两人互问一句『依据在第几行』」</td>
+<td>18 周固定动作</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ai">五 AI 教学视角：先装护栏，再上模型</h2>
+<h3 id="51">5.1 问题（实测）</h3>
+<ul>
+<li>教师版正文里「AI」出现 85 次（概念层），但「AI 助教」「数据看板」在 46 章正文里 <strong>0/46</strong>。也就是：<strong>教材讲 AI，但 AI 没进课堂动作</strong>。</li>
+<li>没有护栏规则。UNESCO/北师大实验的结论很硬：<strong>无护栏的 AI 辅导，练习 +48% 但正式考试 −17%；有教师护栏的组没有滑坡</strong>。你如果直接上 AI 助教而不写护栏，很可能复制那个 −17%。</li>
+<li>没有真实卡点日志。黄昕给的顺序是「规则不清先定规则」；我 12-13 做的在线课堂（教师建班 → 学生输码做题 → 当场判分）就是收集器，但<strong>目前 0 条数据</strong>。</li>
+<li>教材总纲写「466 题题库」，实测 <code>workbook-index.json</code> 253 条——AI 如果基于错误数字训练/检索，会一本正经地胡说。</li>
+</ul>
+<h3 id="52">5.2 优化动作</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>做什么</th>
+<th>具体产出</th>
+<th>验收</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>先写 <strong>AI 助教护栏 12 条</strong></td>
+<td>只答「哪张表 / 第几行 / 依据」；无依据时答「缺数据，向谁要」；不答「该不该涨价」；每条引用带表号行号</td>
+<td>100 条测试 0 越界</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>用在线课堂收 <strong>30–50 条真实卡点日志</strong></td>
+<td>每天 1 条：原话 + 卡点 + 我的判断 + 下次先做什么</td>
+<td>达到 30 条才允许做垂直助教</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>AI 只做结构校验，不判开放题</td>
+<td>校验表号/行号是否匹配，依据由人工判</td>
+<td>不承诺自动批改</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>助教知识库绑教材版本</td>
+<td>v2026.12 → 助教知识库 v2026.12；2 月/8 月同步</td>
+<td>不出现教旧口径</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>先修数据口径（466/253、55/302）</td>
+<td>单一来源 JSON，教材、题库、助教同源</td>
+<td>全站搜「466 题」为 0</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>保持「导出即带走」</td>
+<td>AI 层生成的文件可导出，不锁平台</td>
+<td>与 Top Hat/MindTap 做差异化</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不做</strong>：不先做通用聊天机器人（黄昕三阶段的第一阶段，无差异化）；不先做「数字人老师」（没有护栏就是放大错误）。</p>
+<hr />
+<h2 id="90">六 90 天改造路线（只加层，不改正文）</h2>
+<table>
+<thead>
+<tr>
+<th>周</th>
+<th>只做这一件</th>
+<th>产出</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>修口径 + 出《智慧收益管理方向说明》</td>
+<td>数字单一来源 JSON + 一页方向说明（C1/E5）</td>
+<td>全站 0 处 466/253 并存</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>10 个项目任务书 + 2 位行业导师</td>
+<td>A1/A2/A3</td>
+<td>院系能直接写进申报</td>
+</tr>
+<tr>
+<td>W3–4</td>
+<td>18 周 135 分钟脚本 + 18 章量规</td>
+<td>B1/B4</td>
+<td>每周有脚本、有量规</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>每章 2 个错判（先 18 章）</td>
+<td>B3</td>
+<td>36 个错判 + 正解</td>
+</tr>
+<tr>
+<td>W6</td>
+<td>五步教学法入总论 + 统一批改语言</td>
+<td>D1/D2</td>
+<td>教材总论有方法论</td>
+</tr>
+<tr>
+<td>W7</td>
+<td>数智三件套入 18 周（看板字段/AI 提问/项目产出）</td>
+<td>C2/C3</td>
+<td>技术课 22/54 标出</td>
+</tr>
+<tr>
+<td>W8</td>
+<td>AI 护栏 12 条 + 在线课堂收卡点</td>
+<td>E1/E2</td>
+<td>100 条测试 0 越界</td>
+</tr>
+<tr>
+<td>W9–10</td>
+<td>学生能力护照 + 同伴互评脚本</td>
+<td>D4/D5</td>
+<td>可打印</td>
+</tr>
+<tr>
+<td>W11</td>
+<td>全 46 章版本记录 + 思政 8 专题</td>
+<td>C4/C5</td>
+<td>有制度不是样章</td>
+</tr>
+<tr>
+<td>W12</td>
+<td>打包成「新形态教材申报口径一页」</td>
+<td>C6</td>
+<td>给院系直接用</td>
+</tr>
+</tbody>
+</table>
+<p><strong>冻结项</strong>：46 章正文不再扩写；判定表口径不改（除非有真实门店数据）；不新增第 47 章。</p>
+<hr />
+<h2 id="5">七 五个视角的总优先级（我建议你先做这 5 件）</h2>
+<ol>
+<li><strong>C1 + A3 两张一页纸</strong>：《智慧收益管理方向说明》+《产教融合接口说明》——这是院校采购最快能用的东西，2 天能做完。</li>
+<li><strong>B3 每章 2 个错判</strong>（先 18 章）：这是「零经验教师」最缺、别人最难抄的东西，也是教学法能不能立住的关键。</li>
+<li><strong>B1 135 分钟脚本</strong>：课时颗粒不统一是课堂事故的直接来源。</li>
+<li><strong>E1 + E5 护栏与口径</strong>：AI 之前必须先修数字与写护栏，否则越智能越危险。</li>
+<li><strong>D3 结果可衡量四点</strong>：这是教师向院系汇报、你向客户交付的唯一共同语言。</li>
+</ol>
+<hr />
+<h2 id="_6">八 一句话</h2>
+<p><strong>教材现在缺的不是「更多内容」，是「让一个没干过收益管理的老师，明天拿着就能上、学生做完能交、院系看了能报、AI 用了不出错」的那四层。</strong> 这四层加起来不到正文十分之一的字数，但决定这套教材是「资料包」还是「新形态教材」。</p>
+<div class="footer">
+  内部决策稿 · 2026-12-12 · 不面客　｜　生成自 <code>RMC_灵感五篇_国内全球对比与创业全链条建议_2026-12-12.md</code>
+</div>
+</main>
+</div></div>
+<script>
+// 表格外包一层，便于横向滚动
+document.querySelectorAll('main table').forEach(function(t){
+  if(t.parentElement.classList.contains('tablewrap')) return;
+  var w=document.createElement('div'); w.className='tablewrap';
+  t.parentNode.insertBefore(w,t); w.appendChild(t);
+});
+</script>
+</body>
+</html>
