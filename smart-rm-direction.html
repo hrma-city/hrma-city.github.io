@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>智慧收益管理方向说明（给院系）</title>
+<style>
+:root{
+  --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b; --line:#e3e0d8; --line-2:#efece5;
+  --bg:#fbfaf7; --card:#ffffff; --accent:#8a5a2b; --accent-2:#b8863f;
+  --warn-bg:#fff8ec; --warn-line:#e8c98a;
+  --tag-bg:#f2ede3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16.5px; line-height:1.85; letter-spacing:.01em;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 96px;}
+header.hero{
+  border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+  padding:56px 0 34px; margin-bottom:34px;
+}
+.hero-inner{max-width:1180px;margin:0 auto;padding:0 24px;}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.badge{
+  display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;letter-spacing:.04em;
+  background:var(--tag-bg);color:var(--ink-2);border:1px solid var(--line);
+}
+.badge.red{background:#fdecea;border-color:#f3c2bd;color:#a3312a;font-weight:600}
+h1{
+  font-size:clamp(30px,4.4vw,46px);line-height:1.22;margin:0 0 14px;font-weight:800;letter-spacing:-.01em;
+}
+.sub{font-size:17px;color:var(--ink-2);margin:0 0 18px;max-width:900px}
+.meta{font-size:13.5px;color:var(--ink-3);line-height:1.9;border-left:2px solid var(--accent-2);padding-left:14px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+nav.toc{
+  position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;
+  font-size:13.5px;line-height:1.65;padding-right:6px;
+}
+nav.toc:before{content:"目录";display:block;font-size:12px;letter-spacing:.18em;color:var(--ink-3);margin-bottom:10px}
+nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc ul ul{padding-left:12px;margin-top:4px}
+nav.toc li{margin:0 0 2px}
+nav.toc a{color:var(--ink-2);text-decoration:none;display:block;padding:3px 6px;border-radius:5px}
+nav.toc a:hover{background:var(--tag-bg);color:var(--accent)}
+main{min-width:0}
+h2{
+  font-size:clamp(21px,2.5vw,26px);margin:56px 0 16px;padding-top:22px;border-top:1px solid var(--line);
+  font-weight:750;letter-spacing:-.005em;
+}
+h2:first-child{margin-top:0;border-top:none;padding-top:0}
+h3{font-size:19px;margin:38px 0 12px;font-weight:700;color:#111}
+h4{font-size:16.5px;margin:26px 0 8px;font-weight:700;color:var(--ink-2)}
+p{margin:0 0 15px}
+strong{font-weight:700;color:#000}
+em{font-style:normal;background:linear-gradient(transparent 62%,#f6e3b8 62%);padding:0 1px}
+hr{border:none;border-top:1px solid var(--line-2);margin:34px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #dcc9ad}
+code{
+  background:#f3f0e9;padding:1.5px 5px;border-radius:4px;font-size:.88em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#5a3d20;
+}
+pre{
+  background:#f7f4ec;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto;
+  font-size:13.5px;line-height:1.7;
+}
+pre code{background:none;padding:0;color:var(--ink-2)}
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--warn-bg);border:1px solid var(--warn-line);
+  border-left:4px solid var(--accent-2);border-radius:8px;color:#5d4520;font-size:15px;
+}
+blockquote p:last-child{margin-bottom:0}
+.tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;line-height:1.6;min-width:560px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}
+th{background:#f6f2e9;font-weight:700;color:#3a2c18;font-size:13.4px;white-space:nowrap;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fcfaf4}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:0 0 7px}
+li>ul,li>ol{margin-top:7px}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);
+}
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr;gap:24px}
+  nav.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}
+  body{font-size:16px}
+}
+@media print{
+  nav.toc{display:none} .layout{grid-template-columns:1fr}
+  body{background:#fff;font-size:11.5pt} .tablewrap{overflow:visible}
+  h2{page-break-after:avoid} table{page-break-inside:auto} tr{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+  <div class="badges">
+    <span class="badge red">RMC 文档</span>
+    <span class="badge">2026-12-12</span>
+    <span class="badge">材料：ima「灵感」最新 5 件</span>
+    <span class="badge">数据：站点 1,812 页实测</span>
+  </div>
+  <h1>智慧收益管理方向说明（给院系）</h1>
+  <p class="sub">灵感知识库五篇 × RMC 全站最新数据　国内视角与全球视角对比　创业全链条建议（24 问逐条）</p>
+  <div class="meta">
+    口径：ima 知识库「灵感」2026-12-12 导出的最新 5 件（高琳 1120 / 霖子 1211 / 广州社区启动 / 卖 SOP / 旅游管理十五五）＋
+    <code>hrma-city.github.io</code> 1,812 个 HTML 实测 ＋ <code>RMC全站知识库_2026-11-30</code>（清单 3,023 行）＋ 12-08 商业完整流程诊断。<br>
+    本文所有数字均给出核验入口；标注「待拍板」的条目在你确认前不得出现在面客页面。
+  </div>
+</div></header>
+<div class="wrap"><div class="layout">
+<nav class="toc"><div class="toc">
+<ul>
+<li><a href="#_1">一句话</a></li>
+<li><a href="#_2">四条硬指标对照（判断是不是"真模块"）</a></li>
+<li><a href="#_3">政策依据</a></li>
+<li><a href="#_4">学生出口</a></li>
+<li><a href="#_5">使用边界</a></li>
+</ul>
+</div>
+</nav>
+<main>
+<blockquote>
+<p>对客一页 · 2026-12-14 · 可直接放进培养方案讨论稿</p>
+</blockquote>
+<h2 id="_1">一句话</h2>
+<p>在旅游管理／酒店管理专业下，把「收益管理」作为<strong>与数字文旅、数字会展并列的独立方向</strong>开出，而不是在传统课程里加两节选修。</p>
+<h2 id="_2">四条硬指标对照（判断是不是"真模块"）</h2>
+<table>
+<thead>
+<tr>
+<th>硬指标</th>
+<th>本方案怎么做</th>
+<th>可核验的凭证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方向独立成模块</td>
+<td>18 周 54 学时独立课程，可延伸 3 门课（数据分析、渠道运营、收益实训）</td>
+<td>培养方案页 + 学期课表</td>
+</tr>
+<tr>
+<td>技术课必修（非概论）</td>
+<td>数据看板 6 学时 + AI 助教 4 学时 + 项目制 12 学时 = <strong>22/54 ≈ 41%</strong></td>
+<td>课表（技术课标色）</td>
+</tr>
+<tr>
+<td>有真实产业接口</td>
+<td>云璟主案例 + 4 家脱敏企业 + 10 个项目任务书 + 行业导师客座</td>
+<td>《产教融合接口说明》一页</td>
+</tr>
+<tr>
+<td>有建设积累</td>
+<td>46 章教材 ×3 版、15 张判定表、302 条案例，版本 v2026.12</td>
+<td>教材总览 + 版本记录表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">政策依据</h2>
+<ul>
+<li>「十五五」规划纲要首次将<strong>建设旅游强国</strong>写入国家五年规划。</li>
+<li>文旅部要求<strong>充分发挥科技引领作用，推进数智化发展</strong>。</li>
+<li>头部文旅企业招聘核心考核：AI/XR 实操 <strong>67.4%</strong>、数据分析与决策 <strong>60.0%</strong>、文旅技术项目经历 <strong>53.2%</strong>。</li>
+</ul>
+<h2 id="_4">学生出口</h2>
+<p>OTA 平台运营 · 酒店收益岗 · 文旅科技企业数据分析 · 目的地数字化项目。</p>
+<h2 id="_5">使用边界</h2>
+<p>本套材料为<strong>教学参考资料／课程资源包</strong>，不是正式出版教材；正式出版须走出版社选题申报与审核。判定表阈值为教学起点值，须用本校／本店数据校准并留记录。不承诺一定开成课、不承诺收入提升。</p>
+<div class="footer">
+  RMC 文档　｜　生成自 <code>RMC_灵感五篇_国内全球对比与创业全链条建议_2026-12-12.md</code>
+</div>
+</main>
+</div></div>
+<script>
+// 表格外包一层，便于横向滚动
+document.querySelectorAll('main table').forEach(function(t){
+  if(t.parentElement.classList.contains('tablewrap')) return;
+  var w=document.createElement('div'); w.className='tablewrap';
+  t.parentNode.insertBefore(w,t); w.appendChild(t);
+});
+</script>
+<script src="auth-config.js?v=gate20261013"></script>
+<script src="assets/js/access-gate-public.js"></script>
+</body>
+</html>
