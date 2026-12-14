@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>window.HRMA_PREFIX="";</script>
+<meta charset="utf-8">
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>场景化锻炼 · 超售决策（练判断）</title>
+<style>
+  :root{--navy:#0f2a4a;--navy2:#12365c;--gold:#e8b84b;--gold2:#c99a3f;--ink:#1d2433;--mut:#8a94a6;--line:#e3e8f0;--ok:#1f9d6b;--bad:#d8503e;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef2f7;color:var(--ink);line-height:1.7;}
+  .top{background:var(--navy);color:#fff;padding:22px 24px;}
+  .top h1{margin:0;font-size:20px;}
+  .top p{margin:6px 0 0;color:#cdd9e8;font-size:13px;}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 10px rgba(15,42,74,.05);}
+  .tag{display:inline-block;background:var(--gold);color:#3a2c08;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:10px;}
+  h2{font-size:17px;margin:0 0 10px;color:var(--navy2);}
+  .data{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;}
+  .cell{background:#f4f7fb;border:1px solid var(--line);border-radius:8px;padding:10px 12px;}
+  .cell b{display:block;font-size:18px;color:var(--navy);}
+  .cell span{font-size:12px;color:var(--mut);}
+  .opts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
+  button.opt{appearance:none;border:1px solid var(--navy2);background:#fff;color:var(--navy2);font-size:15px;font-weight:600;padding:12px 18px;border-radius:10px;cursor:pointer;transition:.15s;flex:1;min-width:120px;}
+  button.opt:hover{background:var(--navy2);color:#fff;}
+  button.opt:disabled{opacity:.5;cursor:not-allowed;}
+  .result{display:none;margin-top:8px;}
+  .verdict{border-left:4px solid var(--navy2);background:#f7faff;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px;}
+  .verdict.ok{border-color:var(--ok);background:#f1faf5;}
+  .verdict.warn{border-color:var(--gold2);background:#fdfaf0;}
+  .verdict.bad{border-color:var(--bad);background:#fdf1ef;}
+  .formula{background:#0f2a4a;color:#e8eef7;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:12px 16px;border-radius:8px;overflow-x:auto;white-space:pre;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:center;}
+  th{background:#f4f7fb;color:var(--navy2);}
+  .reveal{font-size:14px;}
+  .btn2{appearance:none;border:none;background:var(--gold);color:#3a2c08;font-weight:700;padding:10px 20px;border-radius:10px;cursor:pointer;font-size:14px;}
+  .note{font-size:12px;color:var(--mut);margin-top:10px;}
+  a.back{color:var(--navy2);font-size:13px;text-decoration:none;}
+  a.back:hover{text-decoration:underline;}
+  @media print{.lab-actions{display:none!important}#labTable{display:table!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RMC 收益管理社区","alternateName":["RMC即RMCity（即Revenue Management Community收益管理社区）","CRMC","中国酒店收益管理社区"],"url":"https://hrma-city.github.io/","description":"中国酒店收益管理专业社区。以酒店收益管理为核心，餐饮、航空、景区、娱乐等业态作参照补充，提供知识体系教学、情境游戏、行业交流、三级课程结业证明与书籍出版。","email":"rm-community@qq.com","knowsAbout":["收益管理","Revenue Management","动态定价","需求预测","库存控制","渠道管理","超售管理","RevPAR","RevPASH","RASK","酒店收益管理","航空收益管理","餐饮收益管理","景区收益管理"],"areaServed":{"@type":"Country","name":"中国"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"RMC 收益管理社区","url":"https://hrma-city.github.io/","description":"酒店收益管理专业学习与认证社区","inLanguage":"zh-CN","potentialAction":{"@type":"SearchAction","target":"https://hrma-city.github.io/codex.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hrma-city.github.io/"},{"@type":"ListItem","position":2,"name":"open-course","item":"https://hrma-city.github.io/game-oversell.html"},{"@type":"ListItem","position":3,"name":"game-oversell","item":"https://hrma-city.github.io/game-oversell.html"}]}</script>
+
+
+
+
+
+
+</head>
+<body><div style="background:#f6f2e9;color:#8a5a2b;font:13px/1.6 sans-serif;padding:8px 14px;text-align:center">本地离线版 · 双击即玩 · 超售决策 · 第12章 超售：No-show 与 upgrades 的平衡</div>
+<div class="top">
+  <h1>场景化锻炼 · 超售决策</h1>
+  <p>纯浏览器运行 · 不联网 · 不装系统 · 适配课堂投屏 ｜ 数据取自「杭州滨江云璟酒店」脱敏数据集 2025-10-02（国庆次日）</p>
+</div>
+<div class="wrap">
+
+  <div class="card">
+    <span class="tag">场景</span>
+    <h2 id="toc-1">国庆次日，前厅打来电话：“今天订满了，还能不能再接几间？”</h2>
+    <p>您是收益课上的“当日收益官”。桌上没有 RMS 系统，只有一张日报和一张判定表（表 E）。请基于以下信息做决策：</p>
+    <div class="data">
+      <div class="cell"><b>300</b><span>可售房量（间）</span></div>
+      <div class="cell"><b>308</b><span>当前已确认预订（间）</span></div>
+      <div class="cell"><b>11%</b><span>历史 No-show 率（今日预期）</span></div>
+      <div class="cell"><b>¥680</b><span>每间空置的机会成本（房费贡献）</span></div>
+      <div class="cell"><b>¥1,200</b><span>每间 walk（拒住）成本（升级+补偿）</span></div>
+    </div>
+    <p class="reveal" id="actual"></p>
+    <h2 id="toc-2" style="margin-top:18px;">第一步：您决定超售多少间？</h2>
+    <div class="opts" id="opts">
+      <button class="opt" data-n="0">不超售（0 间）</button>
+      <button class="opt" data-n="8">保守超售（8 间）</button>
+      <button class="opt" data-n="20">激进超售（20 间）</button>
+      <button class="opt" data-n="50">极端超售（50 间）</button>
+    </div>
+  </div>
+
+  <div class="card result" id="result">
+    <h2 id="toc-3">决策结果核算</h2>
+    <div class="formula" id="calc"></div>
+    <div id="verdicts"></div>
+    <h2 id="toc-4" style="margin-top:18px;">对照 · 表 E 三步法</h2>
+    <div class="verdict"><b>① 算可超售数：</b>可超售上限 ≈ 预期 No-show 数。今日预期 No-show = 308 × 11% ≈ <b>34 间</b>。超过这个数，就开始承担 walk 风险。</div>
+    <div class="verdict"><b>② 设安全边界：</b>No-show 有波动（历史 8%–14%），不能顶满 34。留缓冲，通常取预期值的 60%–90%。</div>
+    <div class="verdict"><b>③ 触发处置：</b>一旦实际到店超过可售房，立即启动升级/补偿/walk 流程，并记入《调价台账》，让本次经验变成下次的可查资产。</div>
+    <p class="note">这节课要学生明白的只有一句话：<b>超售不是“多接几间”的胆量，而是“空置损失 vs 拒绝入住成本”的量化权衡。</b>系统只是把这个结果自动执行；判断本身，用一张表和四个数就能练。</p>
+    <div style="margin-top:16px;"><button class="btn2" onclick="location.reload()">再来一次</button>
+    <a class="back" style="margin-left:16px;" href="why-no-system.html">← 返回专题页</a></div>
+  </div>
+
+  <div class="card">
+    <span class="tag">模拟实验室</span>
+    <h2 id="toc-5">第二步（加深）：跑 200 晚，看平均账</h2>
+    <p>上面一晚是"揭晓答案"式的单次决策；这里把同一个决定放跑 <b>200 晚</b>——每晚 No-show 在历史区间 8%–14% 内随机波动，看哪个超售量<b>平均</b>最赚、walk 多久出一次。单次靠运气，两百晚靠期望，这才是超售该有的算法。</p>
+    <div class="data">
+      <div class="cell"><b>300</b><span>每晚可售房量（间）</span></div>
+      <div class="cell"><b>308</b><span>每晚已确认预订（间）</span></div>
+      <div class="cell"><b>8%–14%</b><span>No-show 率波动区间</span></div>
+      <div class="cell"><b>¥680 / ¥1,200</b><span>空置成本 / walk 成本</span></div>
+    </div>
+    <div class="lab-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px">
+      <label style="font-size:14px;font-weight:600;color:var(--navy2)">超售量（间）</label>
+      <input id="labN" type="number" value="20" min="0" max="120" style="width:80px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px">
+      <button class="btn2" onclick="runLabOne()">模拟 200 晚</button>
+      <button class="btn2" style="background:var(--navy2);color:#fff" onclick="runLabAll()">五档全跑一遍</button>
+      <button class="btn2" style="background:#fff;color:var(--navy2);border:1px solid var(--navy2)" onclick="reseed()">重掷骰子</button>
+    </div>
+    <div class="formula" id="labOut" style="margin-top:14px">选一个超售量，点「模拟 200 晚」。默认随机种子固定，课堂上每人结果一致、可复现；想换一批运气，点「重掷骰子」。</div>
+    <table id="labTable" style="display:none">
+      <thead><tr><th>超售量</th><th>平均净贡献/晚</th><th>出现 walk 的晚数</th><th>最好一晚</th><th>最差一晚</th><th>解读</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">口径：每晚 No-show 数 = round(308 × 均匀随机[8%,14%])；净贡献 = min(300, 到店)×680 − max(0, 到店−300)×1200；到店 = 308 + 超售量 − No-show。期望思维：不看单晚盈亏，看 200 晚平均与 walk 频率。</p>
+  </div>
+
+  <div class="card">
+    <h2 id="toc-6">讲师出题提示（来自数据集 10 个异常点之一）</h2>
+    <p>该日期在脱敏数据集里被标记为 <b>“超售风险”</b>：国庆次日 OCC 96%，但 No-show 率异常升至 11%。把它和 2025-07-09 台风“海棠”（48h Pickup 落后 45%，考表 L 需求暴跌）、2025-08-21 竞对恶意降价（考表 C 不盲目跟价）串起来，就是一整套“异常日决策”场景库——全部脱敏、可复现、不依赖任何系统。</p>
+  </div>
+</div>
+
+<script>
+  // 固定实际 No-show = 34 间（= 308×11%，取整），保证课堂可复现、可讲解
+  var NO_SHOW = 34;
+  document.getElementById('actual').innerHTML = '<b>本期实际 No-show 揭晓：' + NO_SHOW + ' 间</b>（系统揭晓前，学生应先用预期值 34 估上限）。';
+  var ROOMS = 300, BOOKED = 308, EMPTY_COST = 680, WALK_COST = 1200;
+
+  function choose(n){
+    var opts = document.querySelectorAll('#opts .opt');
+    opts.forEach(function(b){ b.disabled = true; });
+    var accepted = BOOKED + n;            // 接受预订总数
+    var showUp = accepted - NO_SHOW;      // 实际到店
+    var sold = Math.min(ROOMS, showUp);   // 实际售出（封顶 300）
+    var empty = Math.max(0, ROOMS - showUp);
+    var walk = Math.max(0, showUp - ROOMS);
+    var revenue = sold * EMPTY_COST;      // 房费贡献
+    var walkLoss = walk * WALK_COST;
+    var net = revenue - walkLoss;
+    // 参照系：不超售(n=0) 的净收益
+    var baseSold = Math.min(ROOMS, BOOKED - NO_SHOW); // 274
+    var baseNet = baseSold * EMPTY_COST;
+
+    var calc =
+      '接受预订   = 308 + ' + n + ' = ' + accepted + ' 间\n' +
+      '实际到店   = ' + accepted + ' − 34(No-show) = ' + showUp + ' 间\n' +
+      '实际售出   = min(300, ' + showUp + ') = ' + sold + ' 间\n' +
+      '空置房     = ' + empty + ' 间  × ¥680 = ¥' + (empty*EMPTY_COST).toLocaleString() + '\n' +
+      '拒住(walk) = ' + walk + ' 间  × ¥1,200 = ¥' + (walk*WALK_COST).toLocaleString() + '\n' +
+      '净贡献     = ' + sold + '×680 − ' + walk + '×1200 = ¥' + net.toLocaleString();
+    document.getElementById('calc').textContent = calc;
+
+    var v = [];
+    if(n === 0){
+      v.push(['warn','偏保守','不超售 → 今日至少空置 ' + empty + ' 间，白白损失约 ¥' + (empty*EMPTY_COST).toLocaleString() + '。账面上“零风险”，但空置本身就是成本。这正是多数新手的第一反应，要让他们看见“不决策也是决策”。']);
+    } else if(n <= 34){
+      v.push(['ok','落在安全区','超售 ' + n + ' 间 ≤ 预期 No-show 34，且留有缓冲，净贡献 ¥' + net.toLocaleString() + '，比不超售多赚 ¥' + (net-baseNet).toLocaleString() + '。表 E 第②步“安全边界”执行到位。']);
+    } else {
+      v.push(['bad','触发 walk 风险','超售 ' + n + ' 间 > 预期 No-show 34，出现 ' + walk + ' 间拒住，单 walk 成本 ¥' + (walk*WALK_COST).toLocaleString() + '。净贡献反而比安全区低。对应表 E 第③步：此刻必须启动升级/补偿流程并记入台账。']);
+    }
+    if(n === 50){
+      v.push(['bad','典型误判','“能接就接”是系统思维的反面。极端超售把风险敞口完全暴露，正是要让学生亲手算疼的一次。']);
+    }
+
+    var coach = '';
+    if(n === 0){
+      coach = '您选了不超售——今天白空 ' + empty + ' 间，扔掉约 ¥' + (empty*EMPTY_COST).toLocaleString() + '。账面上零风险，但空置本身就是成本。我不判您错，我判您没算账：不决策也是一种决策，而且往往是最贵的那种。';
+    } else if(n <= 34){
+      coach = '您落在安全区：超售 ' + n + ' 间没顶满 34，留了缓冲，比不超售多赚 ¥' + (net-baseNet).toLocaleString() + '。这一步就是收益官和赌徒的分界线——您守住了表 E 第②步的安全边界。';
+    } else {
+      coach = '您踩过线了：超售 ' + n + ' 间超过预期 No-show 34，出现 ' + walk + ' 间拒住。我不罚您分，我要您按表 E 第③步立刻启动升级/补偿，并把它记进《调价台账》——疼一次，下次就有得查。';
+    }
+
+    var html = '';
+    html += '<div class="verdict" style="border-left:4px solid #e8b84b;background:#fffdf5"><b>AI 教练 · 判您这一步：</b>' + coach + '</div>';
+    v.forEach(function(x){
+      html += '<div class="verdict '+x[0]+'"><b>'+x[1]+'：</b>'+x[2]+'</div>';
+    });
+    html += '<div class="verdict"><b>对照基准：</b>不超售净贡献 ¥' + baseNet.toLocaleString() + '；您这版的净贡献 ¥' + net.toLocaleString() + '（' + (net>=baseNet?('多 '+ (net-baseNet).toLocaleString()):('少 '+ (baseNet-net).toLocaleString()) ) + '）。</div>';
+    document.getElementById('verdicts').innerHTML = html;
+    document.getElementById('result').style.display = 'block';
+    var res = document.getElementById('result');
+    if(res.scrollIntoView) res.scrollIntoView({behavior:'smooth'});
+  }
+
+  document.querySelectorAll('#opts .opt').forEach(function(b){
+    b.addEventListener('click', function(){ choose(parseInt(b.getAttribute('data-n'),10)); });
+  });
+
+  /* ===== 模拟实验室：同一决定跑 200 晚（种子固定，课堂可复现） ===== */
+  var LAB_SEED = 20261018;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function simNights(n, seed){
+    var rnd = mulberry32(seed), sum=0, walkNights=0, best=-1e15, worst=1e15;
+    for(var i=0;i<200;i++){
+      var ns = Math.round(BOOKED * (0.08 + rnd()*0.06));   // No-show 8%–14% 均匀波动
+      var showUp = BOOKED + n - ns;
+      var sold = Math.min(ROOMS, showUp), walk = Math.max(0, showUp-ROOMS);
+      var net = sold*EMPTY_COST - walk*WALK_COST;
+      sum += net; if(walk>0) walkNights++;
+      if(net>best) best=net; if(net<worst) worst=net;
+    }
+    return {n:n, avg:sum/200, walkRate:walkNights/200, best:best, worst:worst};
+  }
+  function labRow(r, isBase){
+    var read;
+    if(r.walkRate >= 0.10) read = 'walk 偏频（≥10% 的晚出事），风险敞口太大';
+    else if(r.walkRate === 0) read = '200 晚零 walk，纯赚空置回填';
+    else read = 'walk 偶发（' + Math.round(r.walkRate*200) + ' 晚），期望仍为正';
+    return '<tr'+(isBase?' style="background:#fdfaf0"':'')+'><td><b>'+r.n+'</b> 间</td><td>¥'+Math.round(r.avg).toLocaleString()+'</td>'
+      +'<td>'+Math.round(r.walkRate*200)+' / 200 晚</td><td>¥'+Math.round(r.best).toLocaleString()+'</td>'
+      +'<td>¥'+Math.round(r.worst).toLocaleString()+'</td><td style="text-align:left">'+read+'</td></tr>';
+  }
+  function runLabOne(){
+    var n = parseInt(document.getElementById('labN').value, 10);
+    if(isNaN(n) || n<0){ document.getElementById('labOut').textContent = '超售量要填 0 以上的整数。'; return; }
+    var r = simNights(n, LAB_SEED), b = simNights(0, LAB_SEED);
+    var diff = r.avg - b.avg;
+    document.getElementById('labOut').textContent =
+      '超售 ' + n + ' 间 × 200 晚（种子 ' + LAB_SEED + '，可复现）\n' +
+      '平均净贡献/晚 = ¥' + Math.round(r.avg).toLocaleString() + '（不超售基线 ¥' + Math.round(b.avg).toLocaleString() + '，' + (diff>=0?'多 ':'少 ') + '¥' + Math.abs(Math.round(diff)).toLocaleString() + '/晚）\n' +
+      '出现 walk 的晚数 = ' + Math.round(r.walkRate*200) + ' / 200（' + Math.round(r.walkRate*100) + '%）\n' +
+      '最好一晚 ¥' + Math.round(r.best).toLocaleString() + ' ｜ 最差一晚 ¥' + Math.round(r.worst).toLocaleString();
+  }
+  function runLabAll(){
+    var levels = [0, 8, 20, 34, 50], rows = '', best = null;
+    levels.forEach(function(lv){
+      var r = simNights(lv, LAB_SEED);
+      if(!best || r.avg > best.avg) best = r;
+      rows += labRow(r, lv===0);
+    });
+    var tb = document.querySelector('#labTable tbody');
+    tb.innerHTML = rows;
+    document.getElementById('labTable').style.display = 'table';
+    document.getElementById('labOut').textContent =
+      '五档全跑完（每种 200 晚，同一种子 ' + LAB_SEED + '）：平均最好的是超售 ' + best.n + ' 间（¥' + Math.round(best.avg).toLocaleString() + '/晚）。\n' +
+      '注意：不是超售越多越好——34 间以上 walk 开始频繁，单晚可能亏到 ¥' + Math.round(simNights(50,LAB_SEED).worst).toLocaleString() + '。期望思维：看 200 晚平均，不赌单晚。';
+  }
+  function reseed(){
+    LAB_SEED = Math.floor(Math.random()*90000) + 10000;
+    document.getElementById('labOut').textContent = '已换新种子 ' + LAB_SEED + '，再点「模拟 200 晚」或「五档全跑一遍」。';
+  }
+</script>
+
+
+
+
+
+
+
+
+
+<style>
+/* tguide */
+.tguide{max-width:920px;margin:26px auto 10px;padding:0 16px;font-size:13.5px}
+.tguide summary{cursor:pointer;font-weight:700;color:#2b4f7a;background:#eef4fb;border:1px solid #cddcf0;border-radius:8px;padding:10px 14px;list-style:none}
+.tguide summary::-webkit-details-marker{display:none}
+.tguide summary::before{content:'▸ ';}
+.tguide[open] summary::before{content:'▾ ';}
+.tguide .tg{border:1px solid #cddcf0;border-top:0;border-radius:0 0 8px 8px;padding:14px 18px;background:#fff;line-height:1.8}
+.tguide h4{margin:12px 0 6px;color:#2b4f7a;font-size:13.8px}
+.tguide .tg h4:first-of-type{margin-top:2px}
+.tguide ol,.tguide ul{margin:4px 0 8px;padding-left:20px}
+.tguide li{margin:5px 0}
+.tguide .tg-pos{background:#f6f9fd;border-left:3px solid #2b4f7a;padding:8px 12px;margin:2px 0 10px;border-radius:0 6px 6px 0}
+@media print{.tguide{display:none}}
+</style>
+<details class="tguide"><summary>教师引导页 · 这局怎么带（导入流程 / 讨论题 / 卡点话术）</summary>
+<div class="tg">
+<p class="tg-pos"><b>定位：</b>练超售决策的完整判断。适合讲完超额预订后练，数据取自国庆次日真实形态：超售档位定多高，赌的是 No-show 与赔付的期望账，依据表 C/E/L 三张。</p>
+<h4>怎么带（课堂流程）</h4><ol>
+<li><b>导入（2 分钟）</b>：给背景：满房夜，历史 No-show 15%。问：超售 0 间安全但亏空置，超售 10 间赚满但可能有人没房睡——你的档位是多少？</li>
+<li><b>进行（5 分钟）</b>：学生作答。要求每个人报数同时报出「赌的是什么」：赌 No-show 率、赌取消时间、还是赌运气。</li>
+<li><b>复盘（5 分钟）</b>：爆仓情景演练：第 41 位客人到了没房，Walk 一个客人成本多少（房差+打车+礼遇+口碑）？回到期望值公式重算档位。</li>
+</ol><h4>讨论什么</h4><ol>
+<li>超售档位的期望值怎么算？（No-show 概率×空置损失 vs 超售过头×赔付成本）你的档位在哪一点上期望最大？</li>
+<li>No-show 15% 是平均值——协议客和 OTA 散客的 No-show 率一样吗？分客源算档位差在哪？</li>
+<li>爆仓 Walk 人时，先 Walk 谁？（挑最便宜渠道、非会员、有赔付预算的）这个顺序本身公道吗？</li>
+<li>竞品（表 C）明天有活动会吸走你的客人，今天的超售档位要调高还是调低？</li>
+</ol><h4>常见卡点与引导话术</h4><ul>
+<li><b>卡点：</b>学生拍脑袋报档位，说不出赌的是什么。<br><b>话术：</b>请他用公式说话：超 1 间的期望收益 − 爆仓 1 间的期望损失>0 才值得超。报数不报据的答案全班不讨论。</li>
+<li><b>卡点：</b>学生超售爆仓后只会赔钱走人，没想过 Walk 的选择顺序。<br><b>话术：</b>追问：Walk 谁损失最小？赔付多少能把口碑伤害封住？爆仓预案本身就是决策的一部分。</li>
+</ul><h4>课后衔接</h4><p>课后衔接：对照超售判定表（表 E）与渠道/竞品两表联用；进阶玩「sim 经营模拟 30 天」连续超售看长期口碑账；理论对应超额预订一章。</p>
+</div></details>
+
+
+
+
+</body>
+</html>
