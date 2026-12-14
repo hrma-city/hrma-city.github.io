@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="robots" content="index,follow">
 <meta name="description" content="RMC 在线课堂：教师建班、发任务，学生输码做题，当场打分留痕。">
 <title>在线课堂 · 教材 + 判定表式反馈 · RMC</title>
 <style>
@@ -46,7 +46,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
 </style>
 <script>window.HRMA_PREFIX="";</script>
 <script src="auth-config.js?v=gate20261013"></script>
-<script src="assets/js/access-gate.js?v=v12"></script>
+<script src="assets/js/access-gate-public.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -57,9 +57,9 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
 
 <!-- 未登录 -->
 <div id="gateView" class="card hide">
-  <h2>请先登录教师账号</h2>
-  <p>在线课堂只对已开通教师账号的老师开放。登录后回到本页即可建班。</p>
-  <p class="row"><a href="signin.html"><button type="button">去登录</button></a></p>
+  <h2>两种进入方式</h2>
+  <p><b>老师</b>：登录后可建班、选章、发任务、看板判分。 <a href="signin.html?next=teach-console.html">去登录 →</a></p>
+  <p><b>学生</b>：不用登录，直接输入老师给的 6 位课堂码，即可做题、看反馈。</p>
 </div>
 
 <!-- 学生入口 -->
@@ -93,6 +93,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
       <div style="flex:0 0 auto"><button id="startBtn" type="button">发任务</button></div>
       <div style="flex:0 0 auto"><button id="csvBtn" class="ghost" type="button">导出记录</button></div>
       <div style="flex:0 0 auto"><button id="openDeliver" class="ghost" type="button">四件套</button></div>
+      <div style="flex:0 0 auto"><button id="openGap" class="ghost" type="button">卡点日志</button></div>
     </div>
     <div id="sessHead" style="margin-top:14px"></div>
     <div id="taskList"></div>
@@ -107,10 +108,18 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;font-si
     <button id="printAll" class="ghost" type="button">打印验收单</button></p>
     <p class="muted" id="deliverMsg"></p>
   </div>
+
+  <div class="card hide" id="gapCard">
+    <h2>卡点日志 · 学生真实错判</h2>
+    <p class="muted" style="margin:0 0 12px">学生每次答错，系统自动记一条：哪章、选错哪张表、依据哪里不足。这是教材最值钱的"现实微调语料"——攒够 30 条，就知道该补哪一章。数据存本机。</p>
+    <div id="gapList"></div>
+    <p style="margin-top:14px"><button id="exportGap" type="button">导出卡点日志（CSV）</button>
+    <button id="clearGap" class="ghost" type="button">清空</button></p>
+  </div>
 </div>
 
 <footer>
-  在线课堂 v1.1 · 2026-12-14 · 教材 v2026.12.2 主交付物 · 数据存于本机浏览器；本页为试用版，同一浏览器内可完整演示教与学两端。
+  在线课堂 v1.2 · 2026-12-14 · 免登录可用 · 卡点日志自动收集 · 数据存于本机浏览器；本页为试用版，同一浏览器内可完整演示教与学两端。
 </footer>
 </div>
 
@@ -208,6 +217,16 @@ window.CHAPTERS=[{"n": 1, "t": "收益管理是什么：一句话与底层逻辑
       cls.subs=cls.subs||[];
       cls.subs.push({name:n,ch:cur.ch,idx:i,ans:ans,score:score,fb:fb,at:Date.now()});
       write(db);
+      /* 卡点日志：答错自动沉淀（现实微调语料） */
+      if(score<4){
+        try{
+          var lg=JSON.parse(localStorage.getItem("rmc_gaplog_v1")||"[]");
+          lg.push({at:Date.now(),cls:cls.name,code:t,name:n,ch:cur.ch,chTitle:ch.t||"",table:ans.table,row:ans.row,
+            rightTables:ch.tables,action:ans.action,basis:ans.basis,score:score,fb:fb,
+            type:(ch.tables.indexOf(ans.table)<0?"选错表":(ans.basis.length<6?"依据不足":"细节偏差"))});
+          localStorage.setItem("rmc_gaplog_v1",JSON.stringify(lg));
+        }catch(e){}
+      }
       $("fb"+i).innerHTML='<span class="pill '+(score>=3?"ok":"")+'">'+score+'/4</span> '+esc(fb);
     },
     leave:function(){
@@ -318,6 +337,33 @@ window.CHAPTERS=[{"n": 1, "t": "收益管理是什么：一句话与底层逻辑
     else{ if(navigator.clipboard)navigator.clipboard.writeText(csv); $("deliverMsg").textContent="已复制到剪贴板"; }
   }
 
+
+  /* ---------- 卡点日志 ---------- */
+  function gapRead(){try{return JSON.parse(localStorage.getItem("rmc_gaplog_v1")||"[]");}catch(e){return [];}}
+  function paintGap(){
+    var lg=gapRead(), box=$("gapList");
+    if(!lg.length){box.innerHTML='<p class="muted">还没有卡点。学生答错时会自动出现在这里。</p>';return;}
+    var byCh={};
+    lg.forEach(function(x){var k="第"+x.ch+"章";byCh[k]=(byCh[k]||0)+1;});
+    var h='<p><b>共 '+lg.length+' 条</b>　'+Object.keys(byCh).map(function(k){return k+' '+byCh[k]+' 条';}).join('　')+'</p>';
+    h+='<table><thead><tr><th>时间</th><th>章</th><th>学生</th><th>类型</th><th>选表</th><th>分</th></tr></thead><tbody>';
+    lg.slice().reverse().slice(0,50).forEach(function(x){
+      h+='<tr><td class="muted">'+new Date(x.at).toLocaleDateString()+'</td><td>第'+x.ch+'章</td><td>'+esc(x.name)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.table)+' 第'+x.row+'行</td><td>'+x.score+'/4</td></tr>';
+    });
+    h+='</tbody></table>';
+    box.innerHTML=h;
+  }
+  function exportGap(){
+    var lg=gapRead();
+    if(!lg.length){alert("还没有卡点记录");return;}
+    var rows=[['时间','班级','课堂码','学生','章','章名','类型','学生选表','行号','本章应选表','动作','依据','得分','反馈']];
+    lg.forEach(function(x){rows.push([new Date(x.at).toLocaleString(),x.cls,x.code,x.name,x.ch,x.chTitle,x.type,x.table,x.row,(x.rightTables||[]).join('/'),x.action,x.basis,x.score+'/4',x.fb]);});
+    var csv=rows.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+    var w=window.open('','_blank');
+    if(w){w.document.write("<pre style='white-space:pre-wrap;font:12px/1.6 monospace'>"+csv.replace(/[&<>]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;"})[c];})+"</pre>");}
+    else{ if(navigator.clipboard)navigator.clipboard.writeText(csv); alert("已复制 CSV"); }
+  }
+
   /* ---------- 绑定 ---------- */
   $("joinBtn").addEventListener("click",doJoin);
   $("joinCode").addEventListener("keydown",function(e){if(e.key==="Enter")doJoin();});
@@ -369,6 +415,16 @@ window.CHAPTERS=[{"n": 1, "t": "收益管理是什么：一句话与底层逻辑
   });
   $("exportAll").addEventListener("click",exportDeliver);
   $("printAll").addEventListener("click",function(){window.print();});
+
+
+  $("openGap").addEventListener("click",function(){
+    $("gapCard").classList.remove("hide"); paintGap();
+    window.scrollTo({top:$("gapCard").offsetTop-20,behavior:"smooth"});
+  });
+  $("exportGap").addEventListener("click",exportGap);
+  $("clearGap").addEventListener("click",function(){
+    if(confirm("确认清空全部卡点日志？此操作不可撤销。")){localStorage.removeItem("rmc_gaplog_v1");paintGap();}
+  });
 
   /* ---------- 启动 ---------- */
   (function boot(){
