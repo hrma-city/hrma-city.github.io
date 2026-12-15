@@ -476,7 +476,16 @@ function matchQuiz(t){
   });
 }
 function quizByTopic(t){
-  const hits=matchQuiz(t.k);
+  var hits=matchQuiz(t.k);
+  // 专题名匹配不到 → 用专题所在章节号直接筛题库
+  if(!hits.length){
+    var cm=(t.ch||'').match(/第(\d+)章/);
+    if(cm){
+      var cn=String(cm[1]).replace(/^0+/,'');
+      hits=quizAll.filter(function(o){var q=o.q||o;return String(q.ch||'').replace(/^0+/,'')===cn;});
+      if(hits.length)t.k='第'+cn+'章';
+    }
+  }
   if(!hits.length){say('题库里暂时没有匹配「'+esc(t.k)+'」的题，换个关键词试试。');return}
   let h='<b>'+esc(t.k)+'</b> 命中 <b>'+hits.length+'</b> 道（点开看答案与解析）：<ol>';
   hits.slice(0,20).forEach(o=>{const q=o.q||o;const cl=q.ch?('第'+String(q.ch).replace(/^0/,'')+'章'):'';h+='<li><a href="javascript:void(0)" onclick="showQuiz('+o.i+')">'+esc((q.stem||'').slice(0,42))+'</a> <span class="muted">'+esc(cl)+'</span></li>'});
@@ -493,6 +502,30 @@ function showQuiz(i){
   if(q.know)h+='<br><br><span class="muted">涉及知识点：'+esc(q.know)+'</span>';
   say(h);
 }
+// ---- 意图识别：不让教师先选模式，直接按问题内容判断 ----
+const TEACH_HINT=/(怎么讲|怎么教|讲什么|怎么带|如何讲|学生|课堂|讲这节|这节怎么|第.章.*讲)/;
+const QUIZ_HINT=/(为什么选|正确答案|答案是什么|这道题|这题|解析|选[abcd]|选项)/;
+const TABLE_HINT=/(查哪张|哪张表|该查|依据哪|用哪张|哪条判据|对应哪)/;
+function intent(s){
+  // 讲法意图优先级最高：出现"怎么讲/课堂/学生"就是备课问法
+  if(TEACH_HINT.test(s)) return 'teach';
+  if(QUIZ_HINT.test(s)) return 'quiz';
+  if(TABLE_HINT.test(s)) return 'table';
+  const act=/(降价|涨价|调价|超售|满房|竞品|团队|协议|询价|渠道|会员|升级|应急|预订窗口|冲突|仲裁)/.test(s);
+  const ask=/(该不该|要不要|怎么|如何|怎么办|该不该跟|该跟|该查|要看)/.test(s);
+  if(act&&ask) return 'table';
+  return state.mode;
+}
+// 从提问里提取用于检索题库的关键词
+const STOP_KW=['的','了','是','这','那','什么','怎么','为什么','哪','个','吗','呢','我','你','它','有','和','与','在','对','不','要','会','能','可以','一下'];
+function quizKeyword(s){
+  let k=s.replace(/这道题|这题|为什么选|正确答案|答案是什么|解析|第?\s*\d+\s*章|选项/g,'')
+         .replace(/[，,。？?！!、：:；;]/g,' ').trim();
+  k=k.replace(/[A-Da-d]\b/g,'').trim();
+  // 去掉无意义短词
+  k=k.split(/\s+/).filter(x=>x.length>=2 && STOP_KW.indexOf(x)<0).join(' ');
+  return k;
+}
 function answer(q){
   const s=q.trim();if(!s)return;
   if(leftQuota()<=0){
@@ -501,7 +534,7 @@ function answer(q){
   }
   setQuota(getQuota()+1);renderQuota();
   userSay(s);
-  const mode=state.mode;
+  const mode=intent(s);
   if(mode==='table'){
     const rec=pickTable(s);
     if(rec){showTable(rec);return}
@@ -509,22 +542,40 @@ function answer(q){
     return;
   }
   if(mode==='quiz'){
-    const hits=matchQuiz(s);
-    if(hits.length){quizByTopic({k:s});return}
-    const chm=s.match(/第?\s*(\d+)\s*章?/);
+    const kw=quizKeyword(s);
+    const chm=s.match(/第?\s*(\d+)\s*章/);
+    let hits=kw?matchQuiz(kw):[];
+    if(chm&&hits.length>0){
+      // 提问带了章节号 → 优先只看该章
+      const cn=String(chm[1]).replace(/^0+/,'');
+      const inCh=hits.filter(o=>String((o.q||o).ch||'').replace(/^0+/,'')===cn);
+      if(inCh.length)hits=inCh;
+    }
+    if(!hits.length&&kw){
+      const parts=kw.split(/\s+/).filter(x=>x.length>=2).sort((a,b)=>b.length-a.length);
+      for(const p of parts){const h=matchQuiz(p);if(h.length){hits=h;break}}
+    }
+    if(!hits.length){const c2=matchQuiz(s);if(c2.length)hits=c2;}
+    if(hits.length){quizByTopic({k:kw||s});return}
+    const chm2=s.match(/第?\s*(\d+)\s*章?/);
     let t=null;
-    if(chm){const cn=String(chm[1]).replace(/^0+/,'');t=TEACH.find(x=>x.ch.indexOf('第'+cn+'章')===0)}
+    if(chm2){const cn2=String(chm2[1]).replace(/^0+/,'');t=TEACH.find(x=>x.ch.indexOf('第'+cn2+'章')===0)}
     if(!t)t=TEACH.find(x=>s.includes(x.k));
     if(t){quizByTopic(t);return}
-    say('题库里没匹配到「'+esc(s)+'」。可以换个关键词（如：超售、Pickup、ADR），或输入章节号（第7章）。');
+    say('题库里没匹配到「'+esc(s)+'」。可以换个关键词（如：超售、Pickup、ADR），或输入章节号（第12章）。');
     return;
   }
-  let t=TEACH.find(x=>s.includes(x.k));
-  if(!t){const chm=s.match(/第?\s*(\d+)\s*章?/);if(chm){const cn=String(chm[1]).replace(/^0+/,'');t=TEACH.find(x=>x.ch.indexOf('第'+cn+'章')===0)}}
-  if(!t){const rec=pickTable(s);t=TEACH.find(x=>(x.rel||[]).some(r=>r.indexOf(rec.code)>=0))}
-  if(t){showTeach(t);return}
+  let t=null;
+  if(TEACH_HINT.test(s)){
+    t=TEACH.find(x=>s.includes(x.k));
+    if(!t){const chm2=s.match(/第?\s*(\d+)\s*章?/);if(chm2){const cn2=String(chm2[1]).replace(/^0+/,'');t=TEACH.find(x=>x.ch.indexOf('第'+cn2+'章')===0)}}
+    if(!t){const rec=pickTable(s);t=TEACH.find(x=>(x.rel||[]).some(r=>r.indexOf(rec.code)>=0))}
+    if(t){showTeach(t);return}
+  }
   const rec=pickTable(s);
   if(rec){showTable(rec);return}
+  t=TEACH.find(x=>s.includes(x.k));
+  if(t){showTeach(t);return}
   say('这个问题我暂时答不上来。<br><br>可以换个更具体的说法（比如带上「超售」「ARI」「调价」「渠道」这类关键词），或者直接点下面的专题。<br><br><span class="muted">没答上的问题点「记下来」，会进我的更新清单，答上来我补进下一版。</span>',TEACH.slice(0,8).map((x,i)=>({label:x.k,v:'@teach:'+i})));
 }
 document.getElementById('send').onclick=()=>{const v=inp.value;inp.value='';answer(v)};
