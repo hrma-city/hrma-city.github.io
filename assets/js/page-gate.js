@@ -19,7 +19,8 @@
     'ai-verifier.html',
     'jt-engine.html',
     'jt-checker.html',
-    'ai-avatar-coach.html'
+    'ai-avatar-coach.html',
+    'jt-portable.html'
   ];
   var file = (location.pathname.split('/').pop() || '').toLowerCase();
   if (PUBLIC.indexOf(file) !== -1) {
