@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>引用总表与解析器 · RMC 教学标准</title>
+<meta name="description" content="RMC 教学标准引用码总表：判定表、教材章、题库题、错判、课包、课程标准，逐码解析是什么/出自哪/哪个版本。">
+<script src="assets/js/site-nav.js?v=v24"></script>
+<script src="assets/js/page-gate.js?v=p1"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=v2">
+<link rel="stylesheet" href="assets/css/notify.css">
+<style>
+:root{--ink:#1f2a37;--ink2:#4b5b6e;--ink3:#7a8899;--line:#e2e8f0;--bg:#f4f6f9;--card:#fff;
+ --brand:#1d4e7e;--brand2:#155b8f;--gold:#c8952b;--green:#2f7d5c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ background:var(--bg);color:var(--ink);line-height:1.8;font-size:15px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px 90px}
+.hero{background:linear-gradient(150deg,#12304b,#1d4e7e 60%,#2b6a4e);color:#fff;padding:36px 0 32px;margin-bottom:30px}
+.hero .wrap{padding-bottom:0}
+.hero .kick{font-size:12.5px;letter-spacing:.14em;color:#c5dcee;margin-bottom:9px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero .sub{font-size:14px;color:#d6e6f0;max-width:780px}
+h2{font-size:19px;margin:34px 0 12px;color:var(--brand);padding-left:11px;border-left:4px solid var(--gold)}
+p{margin:9px 0}a{color:var(--brand2)}
+code{background:#eef2f6;padding:1.5px 6px;border-radius:4px;font-size:13.5px;font-family:ui-monospace,Menlo,monospace;color:#3c5a78}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 8px 8px 0;
+ padding:13px 17px;margin:14px 0;font-size:14px;color:var(--ink2)}
+.note.legal{border-left-color:#a33;background:#fdf7f7;font-size:13px}
+.note b{color:var(--ink)}
+
+/* 解析框 */
+.resolve{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+.resolve .lbl{font-size:13px;color:var(--ink3);margin-bottom:8px}
+.resolve .row{display:flex;gap:9px;flex-wrap:wrap}
+.resolve input{flex:1;min-width:260px;border:1px solid #cbd7e3;border-radius:7px;padding:10px 13px;
+ font-size:15px;font-family:ui-monospace,Menlo,monospace;color:var(--ink)}
+.resolve button{background:var(--brand);color:#fff;border:0;border-radius:7px;padding:10px 20px;
+ font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.resolve button:hover{background:var(--brand2)}
+.resolve .hint{font-size:12.5px;color:var(--ink3);margin-top:8px}
+.resolve .hint code{cursor:pointer}
+
+/* 结果卡 */
+.result{display:none;margin:18px 0;border:1px solid #bcd3e6;border-radius:12px;overflow:hidden;background:#fff}
+.result.on{display:block}
+.result .rh{background:#f2f7fb;border-bottom:1px solid var(--line);padding:15px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.result .rh .code{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:15px;color:var(--brand)}
+.result .rh .badge{background:var(--brand);color:#fff;font-size:12px;border-radius:4px;padding:2px 9px}
+.result .rb{padding:18px 20px}
+.fact{display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:14.5px;margin-bottom:14px}
+.fact dt{color:var(--ink3);font-size:13px;padding-top:2px}
+.fact dd{color:var(--ink)}
+.result .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;background:var(--brand);color:#fff;border:0;border-radius:7px;
+ padding:8px 15px;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.err{background:#fdf3f3;border:1px solid #e8c0c0;color:#8a2f2f;border-radius:9px;padding:14px 18px;margin:16px 0;font-size:14px}
+
+/* 总表 */
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}
+.toolbar input,.toolbar select{border:1px solid #cbd7e3;border-radius:7px;padding:9px 12px;font-size:14px;font-family:inherit;color:var(--ink)}
+.toolbar input{flex:1;min-width:220px}
+.toolbar .cnt{font-size:13px;color:var(--ink3);margin-left:auto}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:#eef3f8;text-align:left;padding:9px 12px;color:#33465c;border-bottom:2px solid var(--line);position:sticky;top:0}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:#f6f9fc}
+tbody tr:last-child td{border-bottom:0}
+.codemono{font-family:ui-monospace,Menlo,monospace;color:var(--brand);font-weight:700;cursor:pointer;white-space:nowrap}
+.foot{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.foot a{color:var(--brand)}
+@media(max-width:640px){.hero h1{font-size:21px}.fact{grid-template-columns:1fr;gap:1px}.fact dd{margin-bottom:7px}}
+@media print{.hero{background:#12304b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar,.resolve{display:none}}
+</style>
+</head><body>
+<header class="hero"><div class="wrap">
+<p class="kick">RMC 教学标准 · 引用体系</p>
+<h1>引用总表与解析器</h1>
+<p class="sub">每个码解析出三件事：<b>是什么</b>、<b>出自哪</b>、<b>哪个版本</b>。
+判定表、教材章、题库题、错判、课包、课程标准，逐码可查。</p>
+</div></header>
+<div class="wrap">
+
+<div class="note">
+<b>怎么用：</b>在教案、课件、申报材料里写引用码，例如 <code>RMC-JT-E</code> 或 <code>RMC-TB-12</code>。
+别人拿到这段文本，把码粘进下面就能查到出处与版本。
+</div>
+
+<div class="note legal">
+<b>边界：</b>引用码是<b>教学标准的引用标识</b>，不构成职业资格、行业标准或从业准入；
+引用时须写明版本。判定表阈值是教学脚手架，须用本店真实数据回填校准。
+</div>
+
+<h2>解析一个引用码</h2>
+<div class="resolve">
+  <div class="lbl">输入引用码（支持精确码，如 RMC-JT-A@R3C2）</div>
+  <div class="row">
+    <input id="codeInput" placeholder="RMC-JT-A" autocomplete="off" spellcheck="false">
+    <button id="btnResolve">解析</button>
+  </div>
+  <div class="hint">试试：
+    <code data-code="RMC-JT-A">RMC-JT-A</code>
+    <code data-code="RMC-TB-12">RMC-TB-12</code>
+    <code data-code="RMC-QT-001">RMC-QT-001</code>
+    <code data-code="RMC-ER-02-02">RMC-ER-02-02</code>
+    <code data-code="RMC-CS-v2026.12">RMC-CS-v2026.12</code>
+  </div>
+</div>
+<div class="err" id="errBox" style="display:none"></div>
+<div class="result" id="result"></div>
+
+<h2>全部引用码</h2>
+<div class="toolbar">
+  <input id="fText" placeholder="搜索码、名称、说明…">
+  <select id="fType"><option value="">全部类型</option></select>
+  <span class="cnt" id="cnt"></span>
+</div>
+<div class="tw">
+<table>
+<thead><tr><th style="width:150px">引用码</th><th style="width:64px">类型</th><th>名称 / 是什么</th><th style="width:96px">版本</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="foot">
+<b>真源</b>：<code>assets/data/ref-index.json</code>（由 <code>build_ref_index.py</code> 从判定表真源、教材目录、题库、错判库抽取生成）。
+改口径请改真源后重跑生成器，勿手改。<br>
+<b>相关</b>：<a href="jt-portable.html">判定表可携带版</a> ·
+<a href="codex.html">操作法典</a> ·
+<a href="course-standard.html">课程标准</a>
+</div>
+</div>
+
+<script src="assets/js/notify.js"></script>
+<script>
+(function(){
+'use strict';
+var DATA=null, TYPES={};
+fetch('assets/data/ref-index.json')
+ .then(function(r){return r.json();})
+ .then(function(d){DATA=d;TYPES=d.types||{};boot();})
+ .catch(function(e){document.getElementById('tbody').innerHTML=
+   '<tr><td colspan="4">读取引用索引失败：'+e.message+'</td></tr>';});
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function boot(){
+  var sel=document.getElementById('fType');
+  Object.keys(TYPES).forEach(function(k){
+    var o=document.createElement('option');o.value=k;o.textContent=TYPES[k];sel.appendChild(o);
+  });
+  render();
+  document.getElementById('fText').addEventListener('input',render);
+  sel.addEventListener('change',render);
+
+  document.getElementById('btnResolve').addEventListener('click',doResolve);
+  document.getElementById('codeInput').addEventListener('keydown',function(e){
+    if(e.key==='Enter')doResolve();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.hint code'),function(c){
+    c.addEventListener('click',function(){
+      document.getElementById('codeInput').value=c.getAttribute('data-code');
+      doResolve();
+    });
+  });
+
+  // 支持 URL 参数 ?code=
+  var code=new URLSearchParams(location.search).get('code');
+  if(code){document.getElementById('codeInput').value=code;doResolve();}
+}
+
+function filtered(){
+  var q=(document.getElementById('fText').value||'').trim().toLowerCase();
+  var t=document.getElementById('fType').value;
+  return DATA.items.filter(function(x){
+    if(t && x.type!==t) return false;
+    if(!q) return true;
+    return (x.code+' '+x.name+' '+(x.what||'')).toLowerCase().indexOf(q)>-1;
+  });
+}
+
+function render(){
+  var list=filtered();
+  document.getElementById('tbody').innerHTML=list.map(function(x){
+    return '<tr><td><span class="codemono" data-code="'+esc(x.code)+'">'+esc(x.code)+'</span></td>'+
+      '<td>'+esc(TYPES[x.type]||x.type)+'</td>'+
+      '<td><b>'+esc(x.name)+'</b><br><span style="color:#7a8899;font-size:12.5px">'+esc((x.what||'').slice(0,110))+'</span></td>'+
+      '<td>'+esc(x.version)+'</td></tr>';
+  }).join('');
+  document.getElementById('cnt').textContent='显示 '+list.length+' / '+DATA.items.length+' 个码';
+  Array.prototype.forEach.call(document.querySelectorAll('.codemono'),function(s){
+    s.addEventListener('click',function(){
+      document.getElementById('codeInput').value=s.getAttribute('data-code');
+      doResolve();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+}
+
+function resolveCode(raw){
+  var v=(raw||'').trim();
+  if(!v) return null;
+  // 去定位后缀 @...
+  var base=v.split('@')[0].toUpperCase();
+  var loc=v.indexOf('@')>-1 ? v.slice(v.indexOf('@')+1) : '';
+  var items=DATA.items;
+  for(var i=0;i<items.length;i++){
+    if(items[i].code.toUpperCase()===base) return {item:items[i],loc:loc};
+  }
+  // 兼容旧题库 id（q011 等，可能重复，取第一条）
+  if(/^Q\d{3}$/.test(base)){
+    for(var j=0;j<items.length;j++){
+      if(items[j].legacyId && items[j].legacyId.toLowerCase()===base.toLowerCase())
+        return {item:items[j],loc:loc,dup:true};
+    }
+  }
+  return null;
+}
+
+function doResolve(){
+  var box=document.getElementById('result');
+  var err=document.getElementById('errBox');
+  var r=resolveCode(document.getElementById('codeInput').value);
+  if(!r){
+    err.style.display='block';
+    err.textContent='未找到该引用码。请检查格式，例如 RMC-JT-A、RMC-TB-12、RMC-QT-001。';
+    box.className='result'; box.innerHTML='';
+    return;
+  }
+  err.style.display='none';
+  var x=r.item;
+  var versionLine=x.version+(x.review?' ｜ 复审 '+x.review:'')+(x.effective&&x.effective!==x.version?' ｜ 生效 '+x.effective:'');
+  box.className='result on';
+  box.innerHTML=
+   '<div class="rh"><span class="badge">'+esc(TYPES[x.type]||x.type)+'</span>'+
+     '<span class="code">'+esc(x.code)+(r.loc?'@'+esc(r.loc):'')+'</span>'+
+     '<span style="color:#7a8899;font-size:13px">'+(r.dup?'（旧题库 id，可能对应多题，取首条）':'')+'</span></div>'+
+   '<div class="rb"><dl class="fact">'+
+     '<dt>是什么</dt><dd>'+esc(x.what||x.name)+'</dd>'+
+     '<dt>出自哪</dt><dd><a href="'+esc(x.url)+'" target="_blank">'+esc(x.url)+'</a>'+
+       (x.portable?' ｜ <a href="'+esc(x.portable)+'" target="_blank">可携带版</a>':'')+
+       (x.slides?' ｜ <a href="'+esc(x.slides)+'" target="_blank">投屏课件</a>':'')+
+       (x.declare?' ｜ <a href="'+esc(x.declare)+'" target="_blank">申报包</a>':'')+'</dd>'+
+     '<dt>哪个版本</dt><dd>'+esc(versionLine)+'</dd>'+
+     (x.cells?'<dt>内容量</dt><dd>'+x.cells+' 个判定格 ｜ '+x.notes+' 条约束</dd>':'')+
+     (x.row?'<dt>对应行位</dt><dd>'+esc(x.row)+'</dd>':'')+
+     (x.why?'<dt>为什么错</dt><dd>'+esc(x.why)+'</dd>':'')+
+     (x.right?'<dt>怎么改</dt><dd>'+esc(x.right)+'</dd>':'')+
+     (x.explanation?'<dt>题目解析</dt><dd>'+esc(x.explanation)+'</dd>':'')+
+     (x.supersedes?'<dt>版本关系</dt><dd>'+esc(x.supersedes)+'</dd>':'')+
+     (x.coverage?'<dt>覆盖情况</dt><dd>'+esc(x.coverage)+'</dd>':'')+
+   '</dl>'+
+   '<div class="actions"><a class="btn" href="'+esc(x.url)+'" target="_blank">打开原文</a>'+
+     '<button class="btn ghost" id="btnCopyCite">复制引用文本</button></div></div>';
+  document.getElementById('btnCopyCite').addEventListener('click',function(){
+    var t=x.code+'（'+TYPES[x.type]+'，'+x.version+'）— '+x.name+'\n出处：'+x.url;
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(function(){notify('引用文本已复制','ok');});
+    else notify('请用浏览器复制：'+t,'ok');
+  });
+}
+})();
+</script>
+</body></html>

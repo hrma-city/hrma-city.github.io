@@ -20,7 +20,14 @@
     'jt-engine.html',
     'jt-checker.html',
     'ai-avatar-coach.html',
-    'jt-portable.html'
+    'jt-portable.html',
+    'standards.html',
+    'resolve.html',
+    'selfcheck.html',
+    'adoption-proof.html',
+    'teacher-levels.html',
+    'course-badge.html',
+    'teaching-standards.html'
   ];
   var file = (location.pathname.split('/').pop() || '').toLowerCase();
   if (PUBLIC.indexOf(file) !== -1) {
