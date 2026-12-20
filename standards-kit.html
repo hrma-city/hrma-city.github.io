@@ -195,6 +195,14 @@ function packText(p){
   }
   L.push('');L.push('■ 课堂追问卡');
   p.probes.forEach(function(x){L.push('  · '+x);});
+  if(p.replace_slots&&p.replace_slots.length){
+    L.push('');
+    L.push('■ 需要你替换的地方（这份课包要变成"你的课"，改这 4 处）');
+    p.replace_slots.forEach(function(r,i){
+      L.push('  '+(i+1)+'. ['+r.where+'] '+r.what);
+      L.push('     怎么改：'+r.how);
+    });
+  }
   L.push('');
   L.push('——');
   L.push('本课包为教学标准配套件，阈值为教学起点值，须用本校与本地数据校准。');
@@ -258,6 +266,11 @@ function showPack(ch){
     (errHtml?'<h4>学生最容易错的两处</h4>'+errHtml:'')+
     exHtml+ rubHtml+
     '<h4>课堂追问卡</h4><ul style="margin:6px 0;padding-left:20px">'+p.probes.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+    (p.replace_slots&&p.replace_slots.length?
+      '<h4>需要你替换的地方（这 4 处改成你学校的，课包才是你的）</h4>'+
+      '<div class="tw"><table><thead><tr><th style="width:120px">位置</th><th>要换成什么</th><th>怎么改</th></tr></thead><tbody>'+
+      p.replace_slots.map(function(r){return '<tr><td><b>'+esc(r.where)+'</b></td><td>'+esc(r.what)+'</td><td>'+esc(r.how)+'</td></tr>';}).join('')+
+      '</tbody></table></div>':'')+
     '<h4>复制这份课包（含引用码与版本）</h4>'+
     '<div class="pre-wrap"><pre id="packTxt">'+esc(txt)+'</pre></div>'+
     '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px">'+
