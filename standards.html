@@ -28,6 +28,12 @@ code{background:#eef2f6;padding:1.5px 6px;border-radius:4px;font-size:13.5px;fon
 .note b{color:var(--ink)}
 
 /* 解析框 */
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.stat{background:#fff;border:1px solid #cbd7e3;border-radius:9px;padding:11px 16px;min-width:132px}
+.stat b{display:block;font-size:23px;line-height:1.25;color:#12304b;font-weight:700}
+.stat span{font-size:12.5px;color:var(--ink3)}
+.stat.upd{background:#fdf6e6;border-color:#e6d3a3}
+.stat.upd b{font-size:14px;color:#7a5b12;line-height:1.5}
 .resolve{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
 .resolve .lbl{font-size:13px;color:var(--ink3);margin-bottom:8px}
 .resolve .row{display:flex;gap:9px;flex-wrap:wrap}
@@ -92,6 +98,16 @@ tbody tr:last-child td{border-bottom:0}
 </div>
 
 <h2>解析一个引用码</h2>
+<div class="stats" id="stats">
+  <div class="stat"><b id="stCodes">–</b><span>个可引用件</span></div>
+  <div class="stat"><b id="stRes">–</b><span>次引用码解析</span></div>
+  <div class="stat"><b id="stAdopt">–</b><span>份已核实采用记录</span></div>
+  <div class="stat upd"><b id="stUpd">–</b><span>统计截至</span></div>
+</div>
+<p style="font-size:12.5px;color:var(--ink3);margin:6px 0 0">
+统计口径：<b>可引用件</b>＝本索引收录的引用码总数；<b>引用码解析</b>＝引用码被查询的次数（含本页与短入口 <code>resolve.html</code>）；
+<b>采用记录</b>＝已提交并核实的采用/标章凭据份数，可凭编号在<a href="adoption-proof.html">署名证明页</a>核对。
+数字为实际统计，不是预估；统计随核实进度更新。</p>
 <div class="resolve">
   <div class="lbl">输入引用码（支持精确码，如 RMC-JT-A@R3C2）</div>
   <div class="row">
@@ -145,11 +161,32 @@ fetch('assets/data/ref-index.json')
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
+/* ---- 使用统计：可引用件数来自索引；解析次数来自本机累计 + 服务端汇总；采用数来自已核实记录 ---- */
+var LSKEY='rmc_resolve_count';
+function localCount(){
+  try{return parseInt(localStorage.getItem(LSKEY)||'0',10)||0;}catch(e){return 0;}
+}
+function bumpLocal(){try{localStorage.setItem(LSKEY,String(localCount()+1));}catch(e){}}
+function loadStats(){
+  var el=function(id){return document.getElementById(id);};
+  el('stCodes').textContent=DATA&&DATA.items?DATA.items.length:'–';
+  fetch('assets/data/usage-stats.json').then(function(r){return r.json();}).then(function(u){
+    el('stRes').textContent=(u.resolutions||0)+localCount();
+    el('stAdopt').textContent=(u.adopters||[]).length;
+    el('stUpd').textContent=u.updatedAt||'–';
+  }).catch(function(){
+    el('stRes').textContent=localCount();
+    el('stAdopt').textContent='–';
+    el('stUpd').textContent='–';
+  });
+}
+
 function boot(){
   var sel=document.getElementById('fType');
   Object.keys(TYPES).forEach(function(k){
     var o=document.createElement('option');o.value=k;o.textContent=TYPES[k];sel.appendChild(o);
   });
+  loadStats();
   render();
   document.getElementById('fText').addEventListener('input',render);
   sel.addEventListener('change',render);
@@ -229,6 +266,7 @@ function doResolve(){
     return;
   }
   err.style.display='none';
+  bumpLocal();
   var x=r.item;
   var versionLine=x.version+(x.review?' ｜ 复审 '+x.review:'')+(x.effective&&x.effective!==x.version?' ｜ 生效 '+x.effective:'');
   box.className='result on';
