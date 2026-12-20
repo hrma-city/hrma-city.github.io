@@ -13,6 +13,14 @@
    ========================================================================== */
 (function () {
   'use strict';
+  /* ⚠️ 维护须知（2026-12-20 修正）
+     ────────────────────────────────────────────
+     1. 公开页有两条通路，页面自带声明优先：
+          ① 页面 <html> 标签带 data-rmc-public="1"  ← 推荐，加新页只改这一页
+          ② 下方 PUBLIC 名单兜底（给没加属性的旧页）
+     2. 本文件改动后，必须把各页引用的 ?v=pN 同步提升一位
+        （否则浏览器用缓存的旧 JS，新页会被弹到登录页）。
+     3. 严禁在本文件里加入任何门禁逻辑改动 —— 全站 access-gate.js 不动。 */
   var PUBLIC = [
     'ai-coach-product.html',
     'ai-coach-teacher.html',
@@ -27,10 +35,12 @@
     'adoption-proof.html',
     'teacher-levels.html',
     'course-badge.html',
-    'teaching-standards.html'
+    'teaching-standards.html',
+    'standards-kit.html'
   ];
   var file = (location.pathname.split('/').pop() || '').toLowerCase();
-  if (PUBLIC.indexOf(file) !== -1) {
+  var declared = document.documentElement.getAttribute('data-rmc-public') === '1';
+  if (declared || PUBLIC.indexOf(file) !== -1) {
     window.__RMC_PUBLIC_ACCESS__ = true;
     document.documentElement.setAttribute('data-rmc-public', '1');
     return;

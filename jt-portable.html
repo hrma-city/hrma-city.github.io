@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang="zh-CN"><head>
+<!DOCTYPE html><html lang="zh-CN" data-rmc-public="1"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>判定表可携带版（15 张 · 可复制可下载）· RMC 收益管理社区</title>
 <meta name="description" content="15 张收益管理判定表的可携带版本：每张表可复制纯文本、可单表下载、可按引用码引用。判定表版本 v2026.2。">
 <script src="assets/js/site-nav.js?v=v24"></script>
 <script src="auth-config.js?v=gate20261013"></script>
-<script src="assets/js/page-gate.js?v=p1"></script>
+<script src="assets/js/page-gate.js?v=p2"></script>
 <link rel="stylesheet" href="assets/css/main.css?v=v2">
 <link rel="stylesheet" href="assets/css/notify.css">
 <style>
@@ -131,6 +131,8 @@ td.dn{color:#2f7d5c;font-weight:600}
 <b>怎么用（三步）：</b>① 点卡片看细则 →② 点「复制这张表」得到纯文本，粘进 Word / PPT / 教案；
 ③ 想在材料里写出处，就写引用码（例如 <code>RMC-JT-E</code>）和版本号。
 <b>表格与红线请以本页为准</b>——本页是操作法典（v1.0）与修正版（v2026.2）的现行版。
+<br><b>复制出去的每份都带出处：</b>文本末尾会自动附上「本表来自 RMC 教学标准（引用码 RMC-JT-X）」与解析入口。
+你把它贴进教案、讲义、申报材料，读者就能查到这是哪一版、依据是什么——<b>这行署名不是广告，是让标准能被追溯的唯一办法</b>。
 </div>
 
 <div class="note legal">
@@ -272,6 +274,9 @@ function buildText(t){
   L.push('——');
   L.push('本表为教学脚手架，不是行业标准；阈值须用本店真实数据回填校准。');
   L.push('引用请写明版本号与引用码（'+t.code+' / '+DATA.version+'）。');
+  L.push('');
+  L.push('本表来自 RMC 教学标准（引用码 '+t.code+'）');
+  L.push('RMC 收益管理社区 ｜ https://hrma-city.github.io/standards.html');
   return L.join('\n');
 }
 
@@ -315,7 +320,7 @@ function show(id){
     var blob=new Blob(['﻿'+txt],{type:'text/plain;charset=utf-8'});
     var a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download='RMC-JT-'+t.letter+'_'+DATA.version+'.txt';
+    a.download='RMC-JT-'+t.letter+'_'+DATA.version+'_RMC教学标准.txt';
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
     notify('已下载 '+a.download,'ok');
