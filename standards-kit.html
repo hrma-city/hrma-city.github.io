@@ -2,7 +2,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>标准件中心 · 错判 · 量规 · 课包 · RMC 教学标准</title>
-<meta name="description" content="RMC 教学标准件：121 条错判、18 章评分量规、46 份章级课包，可复制可下载，每件带引用码与版本号。">
+<meta name="description" content="RMC 教学标准件：121 条错判、46 章评分量规（18 章 18 周推荐子集）、46 份章级课包，可复制可下载，每件带引用码与版本号。">
 <script src="assets/js/site-nav.js?v=v24"></script>
 <script src="assets/js/page-gate.js?v=p2"></script>
 <link rel="stylesheet" href="assets/css/main.css?v=v2">
@@ -135,9 +135,14 @@ td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
   <div class="note">
     <b>量规怎么用：</b>每章 3 道动手算作业，<b>打勾式评分、每条独立计分</b>，不给印象分。
     题目全部是「把数字换成你学校的」型，不是选择题——选择题学生能蒙对，教师判不出能力。
-    选章依据 18 周教学进度，优先补齐最能开课的核心章。
+    <b>全集 46 章、138 道作业</b>；其中 <b>18 章标「18 周推荐」</b>，是按 18 周教学进度挑出的开课首选子集。
+    需要整门课覆盖用全集，按 18 周排课用推荐子集——两者同源，不会打架。
   </div>
-  <div class="toolbar"><span class="cnt" id="cRub"></span></div>
+  <div class="toolbar">
+    <button class="pk on" id="rubAll">全部 46 章</button>
+    <button class="pk" id="rubRec">18 周推荐子集</button>
+    <span class="cnt" id="cRub"></span>
+  </div>
   <div class="grid" id="gRubs"></div>
   <div class="detail" id="dRub"></div>
 </section>
@@ -381,21 +386,37 @@ function showErr(code){
 }
 
 /* ---------- 量规 ---------- */
+var RUBONLYREC=false;
 function renderRubs(){
-  document.getElementById('gRubs').innerHTML=RUBS.map(function(r){
+  var list=RUBONLYREC?RUBS.filter(function(r){return r.recommended_week;}):RUBS;
+  document.getElementById('gRubs').innerHTML=list.map(function(r){
     var n=r.tasks.reduce(function(a,t){return a+t.total;},0);
     return '<article class="card" id="rub'+String(r.ch).padStart(2,'0')+'" data-ch="'+r.ch+'">'+
       '<span class="ch">第 '+r.ch+' 章</span>'+
       '<div class="ttl">'+esc(r.title)+'</div>'+
-      '<div class="cd">'+esc(r.week+' ｜ '+r.topic+' ｜ 主用 '+r.tables)+'</div>'+
+      '<div class="cd">'+esc(r.judge||'')+'</div>'+
       '<div class="ft"><span class="tag">'+r.code+'</span><span class="tag g">'+r.tasks.length+' 道动手算</span>'+
-      '<span class="tag v">共 '+n+' 分</span></div></article>';
+      '<span class="tag v">共 '+n+' 分</span>'+
+      (r.recommended_week?'<span class="tag b">18 周推荐</span>':'')+'</div></article>';
   }).join('');
-  document.getElementById('cRub').textContent='共 '+RUBS.length+' 章量规 · 每章 3 道动手算 · 打勾式评分 · 每条独立计分';
+  document.getElementById('cRub').textContent='显示 '+list.length+' / '+RUBS.length+' 章量规 · 共 '+
+    list.reduce(function(a,r){return a+r.tasks.length;},0)+' 道作业 · 打勾式评分 · 每条独立计分';
   Array.prototype.forEach.call(document.querySelectorAll('#gRubs .card'),function(c){
     c.addEventListener('click',function(){showRub(+c.getAttribute('data-ch'));});
   });
 }
+document.getElementById('rubAll').addEventListener('click',function(){
+  RUBONLYREC=false;
+  document.getElementById('rubAll').classList.add('on');
+  document.getElementById('rubRec').classList.remove('on');
+  renderRubs();
+});
+document.getElementById('rubRec').addEventListener('click',function(){
+  RUBONLYREC=true;
+  document.getElementById('rubRec').classList.add('on');
+  document.getElementById('rubAll').classList.remove('on');
+  renderRubs();
+});
 function showRub(ch){
   var r=null;for(var i=0;i<RUBS.length;i++)if(RUBS[i].ch===ch)r=RUBS[i];
   if(!r)return;
