@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-CN" data-rmc-public="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交付五步可查流水线 · 选码 → 引用 → 声明 → 核验 → 复审 · RMC</title>
+<meta name="description" content="RMC 交付五步可查流水线：选码、引用、声明、核验、复审。每一步都留下可查的编号或链接，交付是一条可核查的链条。">
+<script src="assets/js/site-nav.js?v=v24"></script>
+<script src="assets/js/page-gate.js?v=p2"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=v2">
+<style>
+:root{--ink:#1f2a37;--ink2:#4b5b6e;--ink3:#7a8899;--line:#e2e8f0;--bg:#f4f6f9;--card:#fff;
+ --brand:#1d4e7e;--brand2:#1a5f8a;--gold:#c8952b;--green:#2f7d5c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:15px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px 90px}
+.hero{background:linear-gradient(150deg,#12304b,#1d4e7e 58%,#2b6a4e);color:#fff;padding:42px 0 36px;margin-bottom:30px}
+.hero .wrap{padding-bottom:0}
+.hero .kick{font-size:12.5px;letter-spacing:.15em;color:#c5dcee;margin-bottom:10px}
+.hero h1{font-size:29px;line-height:1.35;margin:0 0 12px;max-width:840px}
+.hero .sub{font-size:15px;color:#d6e6f0;max-width:800px}
+.hero .quote{display:inline-block;margin-top:18px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);
+ border-radius:8px;padding:9px 17px;font-size:14px}
+h2{font-size:20px;margin:36px 0 13px;color:var(--brand);padding-left:12px;border-left:4px solid var(--gold)}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:9px 0}a{color:var(--brand2)}
+code{background:#eef2f6;padding:1.5px 6px;border-radius:4px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 8px 8px 0;padding:13px 17px;margin:14px 0;font-size:14px;color:var(--ink2)}
+.note.legal{border-left-color:#a33;background:#fdf7f7;font-size:13px}
+.note b{color:var(--ink)}
+.chain{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:18px 0}
+.chain .step{display:grid;grid-template-columns:38px 1fr;gap:12px;margin:14px 0;align-items:start}
+.chain .n{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.chain .t{font-weight:700;color:var(--ink);font-size:15.5px}
+.chain .d{font-size:13.5px;color:var(--ink2);margin-top:2px}
+.chain .d b{color:var(--ink)}
+.chain .arrow{text-align:center;color:#b9c6d4;font-size:13px;margin:-8px 0 -8px 14px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:#eef3f8;text-align:left;padding:9px 12px;color:#33465c;border-bottom:2px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:16px 0}
+.mini{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.mini .k{font-size:12px;color:var(--ink3);letter-spacing:.05em}
+.mini .v{font-weight:700;font-size:15px;color:var(--brand);font-family:ui-monospace,Menlo,monospace;margin:3px 0 4px}
+.mini p{font-size:13px;color:var(--ink2);margin:0}
+.foot{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.foot a{color:var(--brand)}
+@media(max-width:640px){.hero h1{font-size:22px}}
+</style>
+</head><body>
+<header class="hero"><div class="wrap">
+<p class="kick">RMC · 交付 · 可核查</p>
+<h1>交付五步可查流水线</h1>
+<p class="sub">选码 → 引用 → 声明 → 核验 → 复审。每一步都留下一个可查的编号或链接：交付不是「发一批文件」，而是一条谁都能核查的链条。</p>
+<div class="quote">没有编号的交付叫文件，有编号的交付叫凭据。</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="chain">
+<div class="step"><div class="n">1</div><div><div class="t">选码 — 先找到你要用的那一条</div>
+<div class="d">在 <a href="standards.html">引用总表</a> 里按类型找：判定表 <code>RMC-JT-A~O</code> / 教材章 <code>TB-01~46</code> / 题库 <code>QT-xxx</code> / 错判 <code>ER-xxx</code> / 课包 <code>CP-xx</code> / 量规 <code>RG-xx</code> / 术语 <code>TM-xx</code> / 标准 <code>RMC-TS-001</code>。<br>也可直接用短入口：<code>resolve.html?code=RMC-JT-A</code>。</div></div></div>
+<div class="arrow">↓</div>
+<div class="step"><div class="n">2</div><div><div class="t">引用 — 照格式抄，带上署名行</div>
+<div class="d">复制文本末尾自动带：<b>「本件来自 RMC 教学标准（引用码 XXX）」</b>。写进教案 / 教材标注 / 人才培养方案 / 申报材料时，写成 <code>（引用码 RMC-JT-A）</code> 或 <code>（RMC-TS-001 §4.2）</code>。<br>署名行是唯一能规模化的传播，也是被引用的起点。</div></div></div>
+<div class="arrow">↓</div>
+<div class="step"><div class="n">3</div><div><div class="t">声明 — 用上了就登记（申报即产生采用记录）</div>
+<div class="d">填 <a href="adoption-proof.html">采用证明</a> / 申报包里附「采用声明」：院校、课程、用到的引用码。登记后生成<b>采用证明编号</b>（可公开核查）。<br>教师个人可申请 <a href="teacher-levels.html">T1–T3</a>；院校可申请 <a href="course-badge.html">课程符合性标章</a>（院校署名 · 年度复审）。</div></div></div>
+<div class="arrow">↓</div>
+<div class="step"><div class="n">4</div><div><div class="t">核验 — 任何第三方都能查</div>
+<div class="d"><a href="resolve.html">resolve</a> 解析引用码（是什么 / 出自哪 / 哪个版本，支持精引 <code>@R3C2</code>）；<br><a href="adoption-proof.html">采用证明</a> 按编号查；<a href="course-badge.html">标章</a> 按编号查有效期与复审日期；<br>公开统计看 <a href="standards.html">引用总表</a> 顶部（adopters 只登记已核实记录，当前如实为 0）。</div></div></div>
+<div class="arrow">↓</div>
+<div class="step"><div class="n">5</div><div><div class="t">复审 — 年度回到这条链上</div>
+<div class="d"><b>院校授权</b>：标章年度复审 + 标准/题库年度更新 + 采用记录持续可核查（续费三张证明见 <a href="campus-procurement-kit.html">采购一页包</a> §7）。<br><b>教师</b>：一年 4 件事（3 月自检 / 6 月答疑录播 / 9 月案例署名 / 12 月年度更新）。<br>不续：标章失效、采用记录标注过期。</div></div></div>
+</div>
+
+<h2>五步一览</h2>
+<div class="tw"><table>
+<thead><tr><th>步骤</th><th>你做什么</th><th>产出</th><th>可查链接 / 编号</th><th>谁做</th></tr></thead>
+<tbody>
+<tr><td><b>1 选码</b></td><td>按类型/场景查表，拿引用码</td><td>引用码</td><td><a href="standards.html">standards.html</a> · <code>resolve.html?code=…</code></td><td>教师 / 院系</td></tr>
+<tr><td><b>2 引用</b></td><td>照格式抄，带署名行</td><td>带码文本</td><td>「本件来自 RMC 教学标准（引用码 XXX）」</td><td>教师 / 院系</td></tr>
+<tr><td><b>3 声明</b></td><td>登记采用 / 申请凭据</td><td>采用证明编号 · T 级 · 标章编号</td><td><a href="adoption-proof.html">adoption-proof</a> · <a href="teacher-levels.html">teacher-levels</a> · <a href="course-badge.html">course-badge</a></td><td>教师 / 院系</td></tr>
+<tr><td><b>4 核验</b></td><td>第三方按编号查</td><td>核验结果</td><td><a href="resolve.html">resolve</a> · 编号查询 · 公开统计</td><td>任何人 / 评审方</td></tr>
+<tr><td><b>5 复审</b></td><td>年度复审与更新</td><td>复审记录 · 更新清单</td><td>标章复审页 · 年度更新公告</td><td>RMC + 院校</td></tr>
+</tbody></table></div>
+
+<h2>三类对象各走哪几步</h2>
+<div class="cards">
+<div class="mini"><div class="k">教材读者（只看不用）</div><div class="v">0 步</div><p>读教材、下载标准内核都免登录、不需要登记。标准内核永久免费。</p></div>
+<div class="mini"><div class="k">教师个人</div><div class="v">1 → 2 → 4</div><p>选码 → 引用 → 可核验；想留凭据加第 3 步（采用证明 / T1–T3）。</p></div>
+<div class="mini"><div class="k">院系 / 院校</div><div class="v">1 → 2 → 3 → 4 → 5</div><p>全套五步：引用、登记采用、申请标章、可公开核查、年度复审。</p></div>
+</div>
+
+<h2>可查凭证一览</h2>
+<div class="tw"><table>
+<thead><tr><th>凭证</th><th>形态</th><th>怎么查</th><th>谁发</th></tr></thead>
+<tbody>
+<tr><td><b>引用码</b></td><td><code>RMC-JT-A</code> / <code>TB-01</code> / <code>QT-001</code> …（807 个）</td><td><a href="standards.html">引用总表</a> / <a href="resolve.html">resolve</a></td><td>公开·免登录</td></tr>
+<tr><td><b>采用证明编号</b></td><td>编号 + 采用记录</td><td><a href="adoption-proof.html">adoption-proof</a> 按编号查</td><td>登记即生成</td></tr>
+<tr><td><b>课程符合性标章</b></td><td>院校署名 · 年度编号</td><td><a href="course-badge.html">course-badge</a> 按编号查（含有效期）</td><td>院校授权</td></tr>
+<tr><td><b>教师 T1–T3</b></td><td>等级 + 署名</td><td><a href="teacher-levels.html">teacher-levels</a></td><td>教师社区</td></tr>
+</tbody></table></div>
+
+<div class="note"><b>公开统计（如实口径）：</b>采用记录只登记<b>已核实</b>的条目，当前 adopters = 0、resolutions = 0——是真实起点，不是估算。数字随登记自动增长，可在 <a href="standards.html">引用总表</a> 顶部与 <a href="adoption-proof.html">采用证明</a> 页查看。</div>
+
+<div class="note legal"><b>边界：</b>本流水线是「课程标准引用与采用」的核查记录，<b>不是认证流程</b>，不颁发职业资格、不作准入依据。</div>
+
+<div class="foot">
+<b>相关：</b><a href="standard-alignment.html">标准对齐层</a> · <a href="campus-procurement-kit.html">院校采购与报销一页包</a> · <a href="standard-pricing.html">定价页</a> · <a href="teaching-standards.html">教学标准门面</a> · <a href="course-teaching-standard.html">RMC-TS-001</a><br>
+RMC 教学标准 · 课程级教学标准，不是从业资格，不是行业标准，不构成准入依据。
+</div>
+</div>
+</body></html>
