@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定价重构：按授权范围分档，不做重服务 · RMC 内部稿</title>
+<script src="assets/js/site-nav.js?v=v24"></script>
+<script src="auth-config.js?v=gate20261013"></script>
+<script src="assets/js/access-gate.js?v=v12"></script>
+<style>
+:root{--bg:#f7f6f3;--ink:#232019;--ink2:#5b5349;--ink3:#8b8377;--line:#e5e0d7;--brand:#14507d;--gold:#b8860b;--green:#1d6b4a;--codebg:#f1efe9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.85;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15.5px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px 80px}
+header.top{background:linear-gradient(155deg,#0f3d61,#14507d 60%,#1d6b4a);color:#fff;padding:40px 0 32px;margin-bottom:26px}
+.badge{display:inline-block;background:#7d3b3b;color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:4px;margin-bottom:10px}
+header.top h1{font-size:26px;margin:0 0 8px}header.top .sub{font-size:14px;color:#d3e4f0}
+h1{font-size:23px;margin:36px 0 12px}h2{font-size:19px;margin:32px 0 12px;padding-left:10px;border-left:4px solid var(--gold);color:#26364a}
+h3{font-size:16.5px;margin:22px 0 8px}p{margin:10px 0}strong{font-weight:700;color:#1a1a1a}
+code{background:var(--codebg);padding:1.5px 6px;border-radius:4px;font-size:13px;font-family:Menlo,monospace;color:#4a4034}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff6e8;border-left:4px solid var(--gold);color:#6b5220;border-radius:0 6px 6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.tw{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff;border-radius:8px;overflow:hidden}
+th{background:#eaf0f6;text-align:left;padding:9px 11px;font-weight:700;color:#26364a;border-bottom:2px solid var(--line);font-size:13px}
+td{padding:8px 11px;border-bottom:1px solid #eeeae3;vertical-align:top}tbody tr:nth-child(even){background:#faf9f7}
+ul,ol{margin:10px 0;padding-left:24px}li{margin:5px 0}a{color:var(--brand)}
+.foot{margin-top:36px;padding-top:16px;border-top:2px solid var(--line);font-size:12.5px;color:var(--ink3)}
+@media(max-width:600px){table{font-size:12.5px}}
+</style></head><body>
+<div style="background:#7d3b3b;color:#fff;font-size:12px;font-weight:700;padding:5px 14px;text-align:center">内部稿 · 不面客 · 门内可查</div>
+<header class="top"><div class="wrap"><div class="badge">内部稿 · 不面客 · 2026-12-24</div>
+<h1>定价重构：按授权范围分档，不做重服务</h1><p class="sub">价差来自「范围与身份」，不来自「我多做几份材料」</p></div></header>
+<div class="wrap"><h1>定价重构：按授权范围分档，不做费力不讨好的重服务</h1>
+<blockquote>内部稿 · 不面客 · 2026-12-24</blockquote>
+<blockquote>依据：用户判断「便宜的服务起来轻松，服务分量重的价格配得上；价差不大不如都做轻松的」+ 新定位（交付物是文件不是时间、不含陪跑驻场、OPC 精力 ≤80h/年）+ 院校授权定价与续费方案</blockquote>
+<h2>一、用户点破的问题</h2>
+<p>上一版院校定价是四档：¥19,800 / ¥58,000 / ¥98,000 / ¥128,000+，每档差 3–4 万。</p>
+<p><strong>三个毛病同时存在：</strong></p>
+<ol><li><strong>便宜档不够轻</strong>：¥19,800 还绑着符合性标章、采用记录、题库、仲裁、年度复审——对单专业试水院校来说，启动门槛不低。</li><li><strong>加价逻辑错了</strong>：5.8万→9.8万→12.8万，靠的是&quot;多一份申报材料、多一份命题包&quot;——<strong>按&quot;我多做多少份文件&quot;加价</strong>，而这恰恰是边际成本最高、最耗我时间的部分。</li><li><strong>贵档配不上价，也不该做</strong>：定制教研材料（申报书、命题、评卷、人培修订）是重服务，要么收 3–4 万不划算（费力不讨好），要么收到 10 万+ 才配得上但那就成了陪跑、违背定位。</li></ol>
+<p><strong>用户的结论一针见血</strong>：价差拉不开，不如都做轻的，何必做费力不讨好、回报又低的档。</p>
+<h2>二、定价第一性原理：价差必须来自「范围」，不来自「工时」</h2>
+<p>在 OPC + 文件交付的定位下，<strong>我每多干一小时都在亏</strong>（精力是唯一稀缺资源，且不能随规模复制）。所以：</p>
+<blockquote><strong>每一档都必须是零边际成本的文件与凭据；档与档之间的价差，只能来自「授权范围与身份等级」，绝不能来自「我额外制作多少材料」。</strong></blockquote>
+<p>这样：</p>
+<ul><li>便宜档：一套标准件 + 单专业授权 → <strong>起来轻松</strong>，我零负担，客户上手也快。</li><li>贵档：不是我更累，而是<strong>组织级权利更重</strong>（全校多专业、标准共建署名、修订提案权、优先仲裁）→ 分量配得上高价，我依然零边际成本。</li><li>重活（定制材料、磨课、申报陪跑）：<strong>从年费阶梯彻底拿掉</strong>，不进常规产品。</li></ul>
+<h2>三、重构后的定价（收敛到极简）</h2>
+<h3>教师端（个人）</h3>
+<div class="tw"><table><thead><tr><th>档</th><th>价格</th><th>性质</th></tr></thead><tbody><tr><td>公开内核</td><td>¥0 永久免费</td><td>标准本身，不收费</td></tr><tr><td><strong>教师年费社区</strong></td><td><strong>¥999/人/年</strong></td><td>异步产出型：AI 教练不限次答疑 + 卡点回流 + 年度答疑录播 + 共建署名 + 采纳名录；标准件与教材入会即带</td></tr><tr><td>只买教材</td><td>¥298/年</td><td>页尾入口，不占主档</td></tr></tbody></table></div>
+<h3>院校端（组织）—— 从四档砍到两档，价差 5 倍</h3>
+<div class="tw"><table><thead><tr><th>档</th><th>价格</th><th>授权范围</th><th>交付（全零边际文件/凭据）</th></tr></thead><tbody><tr><td><strong>标准授权</strong></td><td><strong>¥19,800/校/年</strong></td><td>单专业 / 单院系</td><td>全套标准件 + 符合性标章（院校署名·年度复审）+ 可核查采用记录 + 466 题库 + 标准仲裁 + 年度更新</td></tr><tr><td><strong>共建授权</strong></td><td><strong>¥98,000/校/年</strong></td><td>全校 / 多专业 / 集团校</td><td>标准授权全部 + 全校多专业授权 + <strong>标准共建署名（版本页留名、修订提案权）</strong> + 教师 T 级评审推荐 + 优先仲裁</td></tr></tbody></table></div>
+<p><strong>为什么是这两档、差 5 倍：</strong></p>
+<ul><li><strong>¥19,800 标准授权</strong>：把&quot;起来轻松&quot;做到极致——一套标准化文件 + 一张可核查标章，不改一个字就能交付，单专业开课即用。院校试水门槛低，我零人力。</li><li><strong>¥98,000 共建授权</strong>：价差 5 倍（不是 3–4 万的小步加价），但<strong>贵得有理由且不费力</strong>——买的是「全校范围 + 成为标准共建者、版本页留名、参与修订」。这是身份与权利，不是我多做几份材料。它也是&quot;让教学标准成为事实标准&quot;的组织级抓手：共建院校越多，标准越站得住。</li><li><strong>砍掉的 5.8 万 / 12.8 万 / 教研材料年包</strong>：全部不进常规档位。理由见下。</li></ul>
+<h2>四、重服务怎么处理（决定不做什么，比做什么更重要）</h2>
+<div class="tw"><table><thead><tr><th>重服务</th><th>决定</th><th>理由</th></tr></thead><tbody><tr><td>定制申报书 / 一流课程 / 专业评估材料</td><td><strong>不做</strong></td><td>一校一议、耗我时间、无法复制，收 3–4 万不划算，收高了变陪跑</td></tr><tr><td>命题 / 评卷 / 作品集双评</td><td><strong>不做</strong></td><td>同上；标准件里已有题库与量规，院校老师自己套用即可</td></tr><tr><td>磨课 / 听课评课 / 教学比赛陪跑</td><td><strong>不做</strong></td><td>纯时间交付，与&quot;不含一对一陪跑/线下培训&quot;直接冲突</td></tr><tr><td>人才培养方案修订咨询</td><td><strong>不做</strong></td><td>咨询性质，不是文件交付</td></tr></tbody></table></div>
+<p><strong>唯一保留的口子</strong>：若院校确有能<strong>完全文件化、模板化</strong>的增量需求，按项目单独议价、且价高到配得上（基准 ≥3 万/项），<strong>不进年费阶梯、不承诺陪跑</strong>，接不接由我按精力余量决定。默认不主动推。</p>
+<h2>五、续费怎么设计（两档都能自然续）</h2>
+<ul><li><strong>标准授权续费</strong>：次年续的是「标章年度复审 + 标准/题库年度更新 + 采用记录持续可核查」；不续则标章失效、记录标注过期。续年价 80–90%，次年报价不重复列&quot;文件包&quot;。</li><li><strong>共建授权续费</strong>：在标准授权续费基础上，加「版本页持续留名 + 年度修订提案权 + 共建名录身份」；院校要持续保持&quot;标准共建者&quot;身份，就必须续。</li><li><strong>升级通道</strong>：标准授权院校用成熟后，可升级共建授权（补差价）——这是从&quot;用标准&quot;到&quot;共建标准&quot;的自然路径，也给年费一个向上的增长空间。</li></ul>
+<h2>六、一句话总结</h2>
+<blockquote><strong>不做&quot;越贵越费力&quot;的阶梯，做&quot;越贵权利越重、但我零额外工时&quot;的阶梯。</strong></blockquote>
+<blockquote>便宜的（¥999 教师社区 / ¥19,800 单专业授权）轻到能秒交付；贵的（¥98,000 共建授权）靠全校范围与共建身份配得上 5 倍价差；所有耗时间的重服务一律不做。</blockquote>
+<p>这样既回应了&quot;价差要明显、轻松的要真轻松、重的要配得上&quot;，又守住了 OPC 精力红线与&quot;交付物是文件不是时间&quot;的定位。</p>
+<div class="foot">本稿为内部策略稿，不面客；已入知识库与<a href="master-ledger.html">产出台账</a>。</div></div>
+</body></html>
