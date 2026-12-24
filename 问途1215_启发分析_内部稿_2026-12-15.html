@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>问途1215 启发分析 · 内部稿</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1a2230; --sub:#5a6675; --line:#e4e8ee;
+    --blue:#2563eb; --blue-bg:#eff5ff; --green:#0f9d68; --green-bg:#eafaf3;
+    --amber:#b45309; --amber-bg:#fff5e6; --red:#c0392b; --red-bg:#fdecea;
+    --purple:#6d28d9; --purple-bg:#f3edff; --shadow:0 1px 3px rgba(20,30,50,.06),0 8px 24px rgba(20,30,50,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.3px}
+  .t-in{background:var(--red-bg);color:var(--red)}
+  .t-known{background:#eef1f5;color:#5a6675}
+  .t-new{background:var(--green-bg);color:var(--green)}
+  .t-do{background:var(--amber-bg);color:var(--amber)}
+  header{background:linear-gradient(135deg,#16233b,#24406e);color:#fff;border-radius:18px;padding:32px 34px;box-shadow:var(--shadow)}
+  header .tag{background:rgba(255,255,255,.15);color:#fff}
+  header h1{font-size:27px;margin:14px 0 8px;line-height:1.4}
+  header p{margin:0;color:#c9d7ee;font-size:14px}
+  .lead{background:var(--card);border-radius:16px;padding:26px 30px;margin:22px 0;box-shadow:var(--shadow);border-left:5px solid var(--blue)}
+  .lead h2{font-size:15px;color:var(--blue);margin:0 0 10px;letter-spacing:.5px}
+  .lead p{font-size:17px;margin:0;font-weight:600;line-height:1.85}
+  .lead .hl{color:var(--red);font-weight:800}
+  section{background:var(--card);border-radius:16px;padding:28px 30px;margin:20px 0;box-shadow:var(--shadow)}
+  section h2{font-size:21px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;background:var(--ink);color:#fff;border-radius:9px;font-size:15px;flex:none}
+  .sec-desc{color:var(--sub);font-size:14px;margin:0 0 20px}
+  .row{display:grid;grid-template-columns:1fr;gap:14px}
+  .item{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fcfdff}
+  .item h3{margin:0 0 8px;font-size:16px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .item p{margin:6px 0;font-size:14.5px;color:#33404f}
+  .item .u{color:var(--blue);font-weight:700}
+  .item .why{background:var(--blue-bg);border-radius:8px;padding:9px 13px;font-size:13.5px;color:#1e40af;margin:10px 0 0}
+  .item .act{background:var(--amber-bg);border-radius:8px;padding:9px 13px;font-size:13.5px;color:#92400e;margin:8px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+  th{background:#f3f5f9;font-size:13px;color:var(--sub);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .chk{color:var(--green);font-weight:700}
+  .xmark{color:var(--red);font-weight:700}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{position:relative;padding:14px 16px 14px 54px;border:1px solid var(--line);border-radius:11px;margin-bottom:10px;background:#fcfdff}
+  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .steps b{font-size:15px}
+  .steps p{margin:4px 0 0;font-size:13.5px;color:var(--sub)}
+  .redline{background:var(--red-bg);border-radius:10px;padding:14px 18px;margin:10px 0;font-size:14px}
+  .redline b{color:var(--red)}
+  footer{text-align:center;color:#94a0b0;font-size:12px;margin-top:34px;line-height:1.9}
+  .note{font-size:12.5px;color:var(--sub);background:#f3f5f9;border-radius:8px;padding:10px 14px;margin-top:16px}
+  @media(max-width:640px){.wrap{padding:20px 14px 60px}header,section,.lead{padding:20px}header h1{font-size:22px}}
+</style>
+<script src="assets/js/site-nav.js?v=v24"></script>
+<script src="auth-config.js?v=gate20261013"></script>
+<script src="assets/js/access-gate.js?v=v12"></script>
+</head>
+<body>
+<div style="background:#7d3b3b;color:#fff;font-size:12px;font-weight:700;padding:5px 14px;text-align:center;letter-spacing:.05em">内部稿 · 不面客 · 门内可查</div>
+<div class="wrap">
+
+<header>
+  <span class="tag">内部稿 · 不面客 · 仅内部存档</span>
+  <h1>问途 1215 直播：对你的创业、产品、教材的启发</h1>
+  <p>来源：ima 笔记《问途 1215》｜对照：你已有的问途对标/合作方案 + 五年商业模式内部稿｜2026-12-15</p>
+</header>
+
+<div class="lead">
+  <h2>一句话结论</h2>
+  <p>1215 把问途真正的护城河——<span class="hl">"教老师零代码造 AI 教学工具"的方法论</span>——公开拆成了五步法。它证明：<span class="hl">工具和教法正在变白菜价，稀缺的是判据和真实业务场景</span>。这恰好是你押注的纵深。但窗口在收窄：问途正在教会成千上万老师"用 AI 做课件"，却没人教他们"做收益决策的判据"——这块地还是空的，而你已经挖了 46 章 + 判定表。</p>
+</div>
+
+<section>
+  <h2><span class="num">1</span>先定位：1215 到底带来了什么新东西</h2>
+  <p class="sec-desc">你早在 9–10 月就做过一整套问途对标，很多结论已经成立。下面严格区分"你已知的"和"1215 才出现的新增量"，避免重复劳动。</p>
+
+  <h3 style="font-size:15px;margin:4px 0 12px"><span class="tag t-known">你已知道 · 不必重做</span></h3>
+  <table>
+    <tr><th>既有结论</th><th>出处</th></tr>
+    <tr><td>收益管理是问途产品线的空档（他们有营销/前厅/财务/数字化，唯独没有收益管理）</td><td>对标问途-课程优化方案</td></tr>
+    <tr><td>不拼平台、不争团标、不做从业认证；你的护城河是纵深与方法，不是重资产</td><td>对标问途-课程优化方案</td></tr>
+    <tr><td>政策风口要用"AI + 教育"口径接，落到"AI 辅助的收益管理决策"，不去做 AI 通识课</td><td>问途对标-RMC产品链方案</td></tr>
+    <tr><td>师资培训是复制能力；授权不是服务、非独家、判定表不得删改</td><td>对标/合作条款清单</td></tr>
+    <tr><td>第一张 domino 还没倒：没跑过一个真实班级，5 个硬指标全 0</td><td>五年商业模式内部稿</td></tr>
+  </table>
+
+  <h3 style="font-size:15px;margin:22px 0 12px"><span class="tag t-new">1215 新增量 · 之前没有具体形态</span></h3>
+  <table>
+    <tr><th style="width:32%">新增信息</th><th>为什么这次才有用</th></tr>
+    <tr><td><b>教师"AI 创造者"五步法被公开</b><br>定义需求→梳理方案→迭代开发(上百轮)→试用验收→持续迭代；"不要许愿式编程"</td><td>马潇（文科、不写代码）用 AI 做出 3 个教学项目。师资培训从黑箱变成可复制方法论—— barrier 降了，但也说明<b>工具和方法不再是壁垒</b>，反证你的判据押注对了。</td></tr>
+    <tr><td><b>完整课堂闭环模板</b><br>知识库→专家/智能体→情景对练→Skill 核查→量表评分→互动网页二维码</td><td>第一次看到一套可直接照抄到收益管理课堂的落地流程，且成本极低（全场演示约 150 积分，每月基础 500 积分）。</td></tr>
+    <tr><td><b>合规红线封装成 Skill</b><br>不能写"第一/唯一"、无疗效宣传、须有 AI 标识，AI 逐条核查学生产出</td><td>你的判定表本质上就是一套判据，可以用同样方式封装成 AI 可调用的核查规则——这正是"AI 能算，判据是我的"的最强产品形态。</td></tr>
+    <tr><td><b>前厅 3D 模拟复刻 PMS</b><br>AI 扮演客人，接知识库语料 + 评分标准给教练点评</td><td>给了你"收益沙盘/游戏化教具"的实现路径：AI 复刻 RMS 后台、扮演竞对/客人/OTA，学生做调价控房演练。</td></tr>
+    <tr><td><b>AI 幻觉实测演示法</b><br>同一问询对比豆包/元宝/秘塔，编造价格、开放时间、"疗愈"表述</td><td>这是把 AI 热点接进教材、又不脱离收益管理本体的现成切口（AI 编造竞对价格/政策的幻觉核查）。</td></tr>
+    <tr><td><b>RAG vs 智能体的差别</b><br>固定检索一次 vs 自主决定查不查、多次查</td><td>给你的 AI 分身架构选择提供依据：判据查表场景更适合"智能体多次查 + 带出处"，而非一次性 RAG。</td></tr>
+  </table>
+  <div class="note">一句话记法：1208 讲"AI 不能全信、要建规则"；1215 讲"老师怎么亲手把规则变成课堂工具"。你缺的从来不是"怎么建工具"，而是"建什么判据"——那正是你有的。</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>对创业的启发</h2>
+  <p class="sec-desc">核心：不要被带着去抢"教老师用 AI"，你的位置是给这场运动提供收益管理域的判据内核。</p>
+  <div class="row">
+
+    <div class="item">
+      <h3><span class="tag t-new">新增判断</span> 师资培训大众化 = 双刃剑，但你站在有利的一侧</h3>
+      <p>问途把"零代码造 AI 教具"教给所有老师，意味着<span class="u">会做工具的人会激增</span>。但工具做出来的东西，内核仍是空的——老师没有收益管理的判据，做出的 AI 课件只能教"点哪里"，教不了"这个团该不该接、保护位留多少"。</p>
+      <div class="why">底层逻辑：当方法普及，稀缺性就从"会做工具"转移到"有可教的真判据"。这和你 12-12 内部稿的判断一致——不规模化的是教练关系与判据判断，可规模化的是分发渠道。</div>
+      <div class="act">你的动作：不研发"AI 教具开发课"。对外只说一句——"AI 是工具课，收益管理是吃饭的本事；工具能搭，判据在我这"。</div>
+    </div>
+
+    <div class="item">
+      <h3><span class="tag t-new">新增判断</span> 从"被对标"转向"被集成"：做问途方法论的判据内核</h3>
+      <p>问途的五步法（定义需求→梳理方案→迭代开发→验收→迭代）里，"梳理方案"这一步在收益管理域就是<span class="u">查判定表、定判据</span>。你不必抢他们的方法论，而是让老师的 AI 工具里跑的是你的判定表。</p>
+      <div class="why">这与你既定的"授权、非独家、判定表不得删改"完全兼容——本质是授权判据内核，而不是交出判据去换渠道。</div>
+      <div class="act">谈判新筹码：不只授权教材/判定表，还可授权"收益管理判据包"（判定表 + 核查 Skill + 场景语料），让合作方的 AI 工具调用它。底线仍是判据不删改、署名归属你、数据回流给你。</div>
+    </div>
+
+    <div class="item">
+      <h3><span class="tag t-do">最紧急</span> 用 150 积分把"第一张 domino"推倒</h3>
+      <p>你内部稿反复强调：第一张 domino 还没倒，没跑过真实班级。1215 证明现在做一次验收<span class="u">几乎零成本</span>——不需要平台、不需要开发，用现成的判定表 + AI 分身 + 一张扫码互动网页就能上一节真实的课。</p>
+      <div class="act">本周就做：找一个真实班级/一次试讲，走一遍"情景对练→学生查表决策→AI 按判定表核查→量表评分"，收集第一批卡点日志和学生作品。这是所有收入模型的地基，比再优化任何方案都重要。</div>
+    </div>
+
+    <div class="item">
+      <h3><span class="tag t-known">已确认</span> 政策风口解法更具体了</h3>
+      <p>你缺"政策风口"的判断不变，但 1215 给了更具体的产品形态去接这个口径：<span class="u">"AI 辅助的收益管理决策"</span>——知识库带出处 + 判定表核查 + 互动课堂，正好逐条对应"AI+教育"三层次里的交叉融合与就业能力。</p>
+      <div class="act">院校沟通口径统一为："我们不是教 AI 课，是把 AI 用在收益管理决策实训上，让决策有判据、可核查、带出处。"</div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>对产品设计的启发</h2>
+  <p class="sec-desc">四件事，都能复用你已有资产（AI 分身 23 条判定引擎、判定表实战台、知识库），不必推倒重来。</p>
+  <div class="row">
+
+    <div class="item">
+      <h3><span class="tag t-new">升级</span> AI 分身：从"课后答疑工具"→"课堂实训载体"</h3>
+      <p>你已有 23 条判定引擎，但定位偏答疑。1215 给了完整用法：AI 扮演客人/竞对，学生扮演收益经理，先自己查表填写，再让 AI 逐条核查，AI 辅助评分、教师签字生效。</p>
+      <div class="why">这正好把你内部稿里 Kraft 研究的有效机制产品化——差异化（针对这一节）、反馈闭环（观察→反馈→再试）、问责（卡点日志）、情境绑定（针对这张判定表）。</div>
+      <div class="act">产品动作：给 AI 分身加三种模式——教学引导 / 简化版 / 主动开口（对标马潇的前厅 3D 三模式），并让每次判定引用"第 X 章判定表第 Y 条"，做到带出处、可核查。</div>
+    </div>
+
+    <div class="item">
+      <h3><span class="tag t-new">新增</span> 把判定表封装成"核查 Skill"</h3>
+      <p>问途把内容合规红线做成 Skill 让 AI 逐条查；你可以把<span class="u">判据合规</span>做成 Skill：学生做完调价/接团/控房决策后，AI 按判定表逐条检查——漏没漏看竞对？保护位留够没？依据可溯源吗？有没有"想当然"的幻觉？</p>
+      <div class="why">这是"AI 能算，判据是我的"从口号变成可运行的代码。也是授权教练时最难被偷师的一层（Skill + 判据绑定）。</div>
+      <div class="act">先做一个最小 Skill：选 3 张高频判定表（如调价、超售、竞对降价）做成自动核查，跑一次课看 AI 评分与教师评分的一致率。</div>
+    </div>
+
+    <div class="item">
+      <h3><span class="tag t-new">新增</span> 一键生成判定表互动网页 + 二维码</h3>
+      <p>1215 现场从知识库生成"路线配对问答"网页，学生扫码在手机上练。你的判定表实战台已经是独立部署页，缺的是<span class="u">"老师按自己班级一键生成"的分发能力</span>。</p>
+      <div class="act">把实战台改造成模板：老师选章节 → 生成该班专属练习网页 + 二维码 → 学生扫码做题 → 结果回流到你的系统（同时强化"学员归属"这条防偷师机制）。</div>
+    </div>
+
+    <div class="item">
+      <h3><span class="tag t-new">新增</span> 收益沙盘：AI 复刻 RMS、扮演竞对与客人</h3>
+      <p>马潇用 DeepSeek 复刻了 PMS 做前厅实训。你的全套游戏化教具里，正缺一块"收益决策沙盘"：AI 扮演 OTA/竞对/客人，动态给需求信号，学生用判定表做调价控房，系统按 RevPAR 与判据双重评分。</p>
+      <div class="why">这块正好落在问途完全没碰的域，也是"AI 能算、判据是我的"最有说服力的展示物。</div>
+      <div class="act">先做单机版（不做 3D）：一个对话式沙盘，AI 报数 → 学生查表决策 → 判定表核查 → 出 RevPAR 结果，作为试讲的压轴演示。</div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>对教材的启发</h2>
+  <p class="sec-desc">三个方向：知识库化、任务单化、双清单化。都不改你的五篇结构，只补形态。</p>
+  <div class="row">
+
+    <div class="item">
+      <h3><span class="tag t-new">底座</span> 教材知识库化：让每一条都能被 RAG 检索、带出处</h3>
+      <p>1215 的做法是把景点资料按八项结构写准、上传知识库，AI 回答带绿色出处编号。你的 46 章教材 + 判定表也应按<span class="u">统一结构条目化</span>（判据编号 / 适用情境 / 输入数据 / 判定步骤 / 依据 / 常见误判），让 AI 的每次判定都能引用到具体章节条目。</p>
+      <div class="why">这既是教材数字化，也是你"活水机制/年度更新"的技术底座——更新知识库条目，就等于更新了 AI 的判据来源。</div>
+    </div>
+
+    <div class="item">
+      <h3><span class="tag t-new">形态</span> 每章配一份"项目制任务单"</h3>
+      <p>问途教材是"三篇七章四个实验"，以"做出来"为落点。你已有五篇结构，可对齐补一层：每章一个真实收益管理项目的任务单——选题（真实酒店数据）→ 拆任务 → 情景对练 → 判据核查 → 量表评价。</p>
+      <div class="act">先做 3 个样板章（调价 / 超售 / 团队询价），每个含任务单 + 情景脚本 + 核查规则 + 评分量规，作为试讲和样章包的核心物料。</div>
+    </div>
+
+    <div class="item">
+      <h3><span class="tag t-new">切口</span> 新增两类清单：AI 幻觉核查 + 双合规红线</h3>
+      <p>问途用豆包/元宝/秘塔实测演示 AI 幻觉。你可用同一招做"AI 给的收益建议不可全信"：编造竞对价格、编造政策、把"应该涨"说成"一定涨"。再并置两类红线——<span class="u">AI 生成内容合规</span>（无绝对化用语、有 AI 标识）+ <span class="u">收益决策合规</span>（按判定表、有依据）。</p>
+      <div class="why">这是把 AI 热点接进教材、又不脱离收益管理本体的最佳切口，同时强化了你"决策必须有判据"的核心主张。</div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>本周最该做的三件事（按优先级）</h2>
+  <ol class="steps">
+    <li><b>跑一次真实课堂验收，推倒第一张 domino</b><p>找 1 个班级/试讲，用"情景对练 → 查表决策 → AI 核查 → 量表评分"走完一节课，拿到第一批卡点日志 + 学生作品。没有这一步，其余全是纸面模型。</p></li>
+    <li><b>做 3 张判定表的核查 Skill 最小版</b><p>调价、超售、竞对降价，做成自动核查并跑通一次，记录 AI 评分与教师评分的一致率。这是产品差异化的内核，也是授权时最难被偷的资产。</p></li>
+    <li><b>把 AI 分身升级为"课堂实训载体"的一页式设计</b><p>加三种模式 + "引用第 X 章判定表第 Y 条"的带出处输出，作为试讲演示和院校沟通的统一说法。</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">6</span>边界与红线（不做什么）</h2>
+  <div class="redline"><b>不要抢"教老师做 AI 教具"这条赛道。</b> 问途已经在做、且正在把方法免费普及。你进去就是用自己最弱的地方打别人最强的地方。守住"判据 + 收益决策纵深"。</div>
+  <div class="redline"><b>不要因为 1215 热闹就动摇"不做平台、不争团标、不做从业认证"三条底线。</b> 这三条是你 9–10 月反复论证过的结论，1215 没有推翻它，反而（因方法普及）进一步支持了它。</div>
+  <div class="redline"><b>不要把这套分析当成"又一轮方案优化"而拖着不落地。</b> 你内部稿的原始警告仍然成立：五个硬指标全 0。1215 唯一真正的价值，是让"跑一次真实课堂"这件事变得几乎零成本——所以别再等完美方案。</div>
+  <div class="note">证据出处：① ima 笔记《问途 1215》note_id 7538581753038233；② /Users/abc/WorkBuddy/2026-09-03-08-48-09/outputs/ 下《对标问途-课程优化方案》《问途对标-RMC产品链方案》《与问途合作-策略姿态与条款清单》；③ /Users/abc/WorkBuddy/2026-12-12-21-15-27/outputs/RMC_五年一亿商业模式与徒弟防偷师_内部稿_2026-12-15.md。</div>
+</section>
+
+<footer>
+  内部分析稿 · 不面客 · 仅内部存档<br>
+  本稿为经营判断与行动建议，不构成对外承诺；对外沟通口径以你拍板版本为准。
+</footer>
+
+</div>
+</body>
+</html>
