@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    用途：store.html 的唯一商品数据源。集中管理名称/分类/价格/预览/上手时间/下一步。
    原则：① 每件商品的"链接/预览"都指向站点真实存在的文件（已核实）；
-        ② 价格按 2026-11-22 公开标价，书与数字产品买断制；
+        ② 2026-12-25 口径：电子版教材免费赠送铺路；教师进年费社区 ¥999、院校标准授权 ¥19,800 / 共建 ¥98,000；门店包与旧价页已下线；
         ③ 用户视角文案——只写"你能用它做什么"，不写"引流/转化/高客单"。
    维护：新增商品只改本文件，不动 store.html。
    ========================================================================== */
@@ -116,8 +116,8 @@
     /* ---------- 书系 · 4 件 + 上岗工具包（2026-11-22 新增） ---------- */
     {
       id: 'book-full', cat: 'book', name: '《收益管理教材全本》· 数字版',
-      value: '46 章讲清「为什么」：七件套体例、章末练习、判定表与解析，一次买断。',
-      price: '¥79', priceType: 'paid',
+      value: '46 章讲清「为什么」：七件套体例、章末练习、判定表与解析。电子版免费赠送，用于铺路、建立教学标准身份。',
+      price: '电子版免费赠送', priceType: 'free',
       link: 'book-46-editions.html', preview: 'v2026-10-textbook-full.html', minutes: 20,
       next: '读完配《操作指南》把方法落到值班室',
       tags: ['46 章', '数字版']
@@ -166,17 +166,9 @@
       tags: ['三级授权', '含合同模板']
     },
     {
-      id: 'store-standard', cat: 'license', name: '单店收益标准包',
-      value: '按门店 + 房量档分三档：一页纸上岗路径、判定表应用卡与一次真实数据复核；与按人、按机构授权不是同一套。',
-      price: '¥3,000 / ¥6,000 / ¥12,000 每年', priceType: 'paid',
-      link: 'pricing.html#toc-store', preview: 'pricing.html#toc-store', minutes: 10,
-      next: '先确认本店房量档 → 看交付清单 → 邮件确认',
-      tags: ['按店计价', '房量三档', '不承诺提升幅度']
-    },
-    {
       id: 'yingli-course', cat: 'course', name: '收益管理实战课 · 10 模块自学版',
       value: '10 个模块、每周交数出招复盘，结业带走一套数字都是自己店的决策卡；不是训练营。',
-      price: '社区年费含', priceType: 'sample',
+      price: '已含在 ¥999 教师年费社区', priceType: 'sample',
       link: 'product-yingli-course.html', preview: 'products/course/camp-design.html', minutes: 60,
       next: '先看课程设计 → 用四周作业循环做一次判断',
       tags: ['课程', '10 模块', '自学']
@@ -184,7 +176,7 @@
     {
       id: 'yingli-ppt', cat: 'slide', name: '案例库与决策卡 PPT',
       value: '20 卡切片 19 页、55 案例精选 13 页、全量 74 页图片版与可编辑版，按可信度分色。',
-      price: '社区年费含', priceType: 'sample',
+      price: '已含在 ¥999 教师年费社区', priceType: 'sample',
       link: 'product-yingli-ppt.html', preview: 'products/ppt/case-library-74p-web.html', minutes: 10,
       next: '先看 13 页精选 → 需要逐条讲再取全量版',
       tags: ['PPT', '可编辑', '案例分色']
@@ -192,7 +184,7 @@
     {
       id: 'yingli-excel', cat: 'sheet', name: '案例对照表 + 作业模板',
       value: '43 条逐卡对照、55 个案例库、五年份与城市换算；作业模板 5 表 156 公式，填数出结果。',
-      price: '社区年费含', priceType: 'sample',
+      price: '已含在 ¥999 教师年费社区', priceType: 'sample',
       link: 'product-yingli-excel.html', preview: 'products/excel/homework-template.xlsx', minutes: 15,
       next: '先填价格日历 → 周五复盘看判断差多少',
       tags: ['Excel', '156 公式', '三档可信度']
@@ -200,7 +192,7 @@
     {
       id: 'yingli-cards', cat: 'card', name: '20 张决策卡 · 教学切片',
       value: '诊断、定价、渠道、库存与落地四类动作卡；是教材与判定表的切片，不是第三套标准。',
-      price: '社区年费含', priceType: 'sample',
+      price: '已含在 ¥999 教师年费社区', priceType: 'sample',
       link: 'product-yingli-cards.html', preview: 'decision-cards-mindmap.html', minutes: 5,
       next: '看图 → 追章号与表号 → 做四周样题',
       tags: ['卡片', '教学切片', '可打印']
@@ -208,7 +200,7 @@
     {
       id: 'yingli-images', cat: 'image', name: '案例图包与决策导图',
       value: '算账示意图、课程配图与 20 卡导图；图上标明示意，不是案例实测数据。',
-      price: '社区年费含', priceType: 'sample',
+      price: '已含在 ¥999 教师年费社区', priceType: 'sample',
       link: 'product-yingli-images.html', preview: 'products/cards/decision-cards-mindmap.png', minutes: 3,
       next: '放进讲义前 → 换成自己店的数字',
       tags: ['图片', '示意图', '导图']

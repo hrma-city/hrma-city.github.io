@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="zh-CN" data-rmc-public="1"><head>
+<!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>课程标准符合性标章 · RMC</title>
 <meta name="description" content="面向整门课按 RMC 标准开设的院校：标章版式、编号规则与年度复审流程。证明教学规格一致，不证明质量优劣，不构成资质。">
 <script src="assets/js/site-nav.js?v=v24"></script>
-<script src="assets/js/page-gate.js?v=p2"></script>
+<script src="assets/js/page-gate.js?v=p3"></script>
 <link rel="stylesheet" href="assets/css/main.css?v=v2">
 <style>
 :root{--ink:#1f2a37;--ink2:#4b5b6e;--ink3:#7a8899;--line:#e2e8f0;--bg:#f4f6f9;--card:#fff;--brand:#1d4e7e;--gold:#c8952b}
@@ -53,6 +53,7 @@ tbody tr:last-child td{border-bottom:0}
 </div></header>
 <div class="wrap">
 
+<div class="note"><b>签发与核验：</b>本页仅预览版式，<b>不自助生成编号</b>。提交课程大纲、教学进度表、考核方案与至少 1 学期教学记录后，由 RMC 教学标准工作组人工核对，通过后签发唯一编号（<code>RMC-STD-年份-序号</code>）并登记入公示名单；凭编号在 <a href="credential-verify.html">凭据核验页</a> 查询状态与复审日期。未登记编号无效。</div>
 <div class="note legal">
 <b>合规边界（必读）：</b>本标章证明该门课程的教学目标、内容、实施与考核规格与 RMC《酒店收益管理》课程标准一致。
 它<b>不是</b>职业资格证书、<b>不是</b>职业技能等级认定、<b>不是</b>行业或官方资质，
@@ -82,7 +83,7 @@ tbody tr:last-child td{border-bottom:0}
   <div class="row"><label>学时</label><input id="fHours" value="48 学时"></div>
   <div class="row"><label>实施学年</label><input id="fYear" placeholder="2026–2027 学年"></div>
   <div class="bar">
-    <button class="btn" id="btnGen">生成标章</button>
+    <button class="btn" id="btnGen">预览版式</button>
     <button class="btn ghost" id="btnPrint">打印 / 存 PDF</button>
   </div>
 </div>
@@ -98,7 +99,7 @@ tbody tr:last-child td{border-bottom:0}
   <div class="legal">
     本标章仅证明教学规格与上述标准一致，不证明教学质量或师资力量，不构成职业资格、职业技能等级、行业或官方资质。
   </div>
-  <div class="no" id="bNo">RMC-STD-2026-000 ｜ 复审日期：2027-09</div>
+  <div class="no" id="bNo">编号待签发 ｜ 复审日期按签发学年确定</div>
 </div>
 
 <div class="foot">
@@ -109,14 +110,14 @@ tbody tr:last-child td{border-bottom:0}
 </div>
 </div>
 <script>
-(function(){function $(i){return document.getElementById(i);}var seq=0;
+(function(){function $(i){return document.getElementById(i);}
 function gen(){
- var y=new Date().getFullYear();seq++;
+ var y=new Date().getFullYear();
  $('bSchool').textContent=$('fSchool').value.trim()||'×× 院校';
  $('bCourse').textContent=$('fCourse').value.trim()||'酒店收益管理';
  $('bHours').textContent=$('fHours').value.trim()||'48 学时';
  $('bYear').textContent=$('fYear').value.trim()||'2026–2027 学年';
- $('bNo').textContent='RMC-STD-'+y+'-'+String(seq).padStart(3,'0')+' ｜ 复审日期：'+(y+1)+'-09';
+ $('bNo').textContent='编号待签发 ｜ 复审日期按签发学年确定';
 }
 $('btnGen').addEventListener('click',gen);
 $('btnPrint').addEventListener('click',function(){gen();window.print();});

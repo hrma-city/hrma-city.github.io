@@ -13,6 +13,8 @@
    ========================================================================== */
 (function () {
   'use strict';
+  /* 2026-12-25 总开关：暂时全站不公开（公众号内容营销→问询→离线版→反馈迭代后，再改 true 公开展示） */
+  var PUBLIC_ENABLED = false;
   /* ⚠️ 维护须知（2026-12-20 修正）
      ────────────────────────────────────────────
      1. 公开页有两条通路，页面自带声明优先：
@@ -40,7 +42,7 @@
   ];
   var file = (location.pathname.split('/').pop() || '').toLowerCase();
   var declared = document.documentElement.getAttribute('data-rmc-public') === '1';
-  if (declared || PUBLIC.indexOf(file) !== -1) {
+  if (PUBLIC_ENABLED && (declared || PUBLIC.indexOf(file) !== -1)) {
     window.__RMC_PUBLIC_ACCESS__ = true;
     document.documentElement.setAttribute('data-rmc-public', '1');
     return;
