@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="auth.js?v=2"></script><script src="assets/js/access-gate.js?v=v12"></script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命题式任务卡模板 · 小旅馆周五定价决策</title><style>
+:root{
+  --navy:#1F3355; --blue:#1B5E8C; --blue-soft:#EAF1F7; --gold:#B9842A;
+  --gold-soft:#FBF4E6; --ink:#232B33; --muted:#5D6B77; --line:#DCE5EC;
+  --bg:#F5F8FA; --card:#FFFFFF; --green:#2E7D5B; --green-soft:#EAF5EF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,sans-serif;
+  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 10px rgba(31,51,85,.18)}
+.topbar .wrap{max-width:960px;margin:0 auto;padding:0 22px;display:flex;
+  align-items:center;justify-content:space-between;height:58px;gap:16px}
+.brand{font-weight:700;font-size:16px;letter-spacing:.5px;white-space:nowrap}
+.brand small{font-weight:400;opacity:.72;font-size:12px;margin-left:8px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:#CFE0EE;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:6px;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav a.on{background:#fff;color:var(--navy);font-weight:600}
+.hero{background:linear-gradient(135deg,#1F3355 0%,#1B5E8C 100%);color:#fff}
+.hero .wrap{max-width:960px;margin:0 auto;padding:46px 22px 42px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:2px;color:#F0D49B;
+  border:1px solid rgba(240,212,155,.55);padding:3px 12px;border-radius:20px;margin-bottom:16px}
+.hero h1{margin:0 0 12px;font-size:32px;line-height:1.35;font-weight:700}
+.hero .sub{font-size:17px;opacity:.9;margin:0;max-width:720px}
+.hero .meta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  padding:5px 13px;border-radius:6px;font-size:13px}
+main{max-width:960px;margin:0 auto;padding:34px 22px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:26px 30px;margin-bottom:20px;box-shadow:0 2px 8px rgba(31,51,85,.04)}
+h2{font-size:21px;color:var(--navy);margin:0 0 16px;padding-left:13px;
+  border-left:4px solid var(--blue);line-height:1.4}
+h3{font-size:16px;color:var(--blue);margin:20px 0 8px}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:7px}
+.lead{font-size:17px;color:var(--navy);font-weight:600}
+.muted{color:var(--muted);font-size:14px}
+.hl{background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15px}
+.callout{background:var(--blue-soft);border-radius:8px;padding:14px 18px;margin:14px 0;
+  color:var(--navy);font-size:15px}
+.formula{background:#F0F4F8;border:1px dashed var(--blue);border-radius:8px;
+  padding:14px 18px;text-align:center;font-size:19px;font-weight:700;color:var(--navy);
+  letter-spacing:.5px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:600}
+tbody tr:nth-child(even){background:#F6F9FB}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.tile .num{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px}
+.tile h4{margin:4px 0 8px;font-size:17px;color:var(--navy)}
+.tile p{font-size:14px;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.qbox{background:var(--gold-soft);border:1px solid #EBD7AE;border-radius:10px;padding:16px 20px;margin:12px 0}
+.qbox .qt{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px}
+.fenman{background:var(--green-soft);border:1px solid #BFE0CD;border-radius:10px;padding:16px 20px;margin:14px 0}
+.fenman .qt{font-weight:700;color:var(--green);font-size:15px;margin-bottom:6px}
+.cat-head{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:17px;font-weight:700;color:var(--navy)}
+.cat-dot{width:12px;height:12px;border-radius:3px;flex:none}
+.cat-count{font-size:12px;font-weight:500;color:var(--muted);background:#EEF2F6;padding:2px 9px;border-radius:12px}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tm{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:13px 16px}
+.tm .t{font-weight:700;color:var(--navy);font-size:15px}
+.tm .t em{font-style:normal;font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
+.tm .d{font-size:13.5px;color:var(--ink);margin:5px 0 4px}
+.tm .a{font-size:13px;color:var(--muted);background:#F6F9FB;padding:5px 9px;border-radius:6px;margin-top:6px}
+.tm .a b{color:var(--gold);font-weight:600}
+.foot{max-width:960px;margin:0 auto;padding:22px;color:var(--muted);font-size:13px;
+  border-top:1px solid var(--line);text-align:center}
+.btn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);
+  padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.26)}
+.cover-tiles{margin:24px 0}
+.cover-tiles a{display:block;text-decoration:none;color:inherit}
+.cover-tiles .tile{transition:transform .15s,box-shadow .15s}
+.cover-tiles a:hover .tile{transform:translateY(-3px);box-shadow:0 6px 18px rgba(31,51,85,.12)}
+.step{display:flex;gap:14px;margin-bottom:16px}
+.step .s-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.step .s-body{padding-top:2px}
+.step .s-body b{color:var(--navy)}
+@media(max-width:720px){.grid2,.grid3,.tm-grid{grid-template-columns:1fr}
+  .hero h1{font-size:25px}.topbar .wrap{flex-wrap:wrap;height:auto;padding:10px 16px}
+  .nav a{font-size:12px;padding:4px 8px}.brand small{display:none}
+  .card{padding:20px 18px}}
+@media print{
+  .topbar,.btn,.no-print{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .hero .wrap{padding:20px 0}.hero{background:#1F3355!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{padding:10px 0}
+  .card{box-shadow:none;border:1px solid #CCC;break-inside:avoid;margin-bottom:14px}
+  .tile,.tm,.qbox,.fenman,.hl,.callout{break-inside:avoid}
+  tr,.cat-head{break-inside:avoid}
+  .tm-grid{grid-template-columns:1fr 1fr}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="brand">收益管理思维 · 教师读书会<small>首期共读材料</small></div>
+  <nav class="nav">
+    <a href="index.html" class="">首页</a>
+    <a href="01_招募文案.html" class="">招募文案</a>
+    <a href="02_第1场精读页.html" class="">第1场精读页</a>
+    <a href="03_术语翻译表.html" class="">术语翻译表</a>
+    <a class="btn" onclick="window.print()">打印 / 存为 PDF</a>
+  </nav>
+</div></div>
+<div class="hero"><div class="wrap">
+  <div class="kicker">可直接用于课堂 / 实训</div>
+  <h1>命题式任务卡：小旅馆周五定价决策</h1>
+  <p class="sub">同一组数据、同一组约束，各小组独立决策并复盘</p>
+  <div class="meta"><span>依据 v141 与判定表体系</span><span>数据可复算</span><span>可直接打印</span></div>
+</div></div>
+<main><div class="card">
+<p class="lead">给你们班/实训课直接用的一张命题式任务卡：同一组数据、同一组约束，各小组独立决策、当众复盘。</p>
+<p class="muted">依据《酒店收益管理》v141 与 RMC 判定表体系；数据经内部复算，可直接打印分发。</p></div>
+<div class="card"><h2>一、背景与目标约束</h2>
+<p>你是「周五小旅馆」经理，全馆 <b>40 间同质房</b>，标准挂牌价 <b>¥580</b>，拥有完全定价权。明晚（周五）市体育中心举办顶流演唱会：<b>12000 座、开票 10 分钟售罄、二手溢价 300%、约 75% 购票者来自外地</b>。</p>
+<div class="hl"><b>业主目标：</b>提升每间可售房收入（RevPAR）。<b>品牌约束：</b>旺季不低价甩房、保证服务与履约。<b>决策窗口：</b>现在是周四 16:00。</div></div>
+<div class="card"><h2>二、统一数据集（全组用同一份）</h2>
+<h3>表 1｜过去 8 周周五经营数据（共 40 间房）</h3>
+
+<h3>表 2｜预订进度对比（各时点已预订间数）</h3>
+
+<h3>本周信息卡（7 张）</h3>
+</div><div class="card"><h2>三、小组决策任务（40 分钟 + 5 分钟汇报 + 2 分钟质询）</h2>
+<ol>
+<li>协议报价：全接 20 间 ¥260 / 部分接（¥280）/ 拒绝？</li>
+<li>散客挂牌价：定多少？</li>
+<li>超售：敢超过 40 间卖几间？补偿预算多少？</li>
+<li>理由：必须引用六格流程图中至少 3 格，并查至少 1 张判定表（写明表号与行位）。</li>
+<li>Plan B：若周五上午得到「演唱会可能取消」，你 12:00 前怎么调整？</li>
+</ol>
+<div class="qbox"><div class="qt">嵌入思考题</div>
+1. 那 20 间协议房是「稳定收入」还是「机会成本」？演唱会若取消，你的方案哪一格先崩？<br>
+2. 你准备超售几间？底气来自数据里的哪个数字？<br>
+3. 周日晚呢？周五方案能照搬到周日吗？</div>
+<div class="fenman"><div class="qt">汇报与评审规则</div>
+同一组数据、同一组约束，各组方案横向可比；评审（教师/业界）按「数据依据是否充分、判据引用是否准确、风险补偿是否算清」提问，不评人只评方案——这就是「可比较的咨询任务」。</div>
+<p class="muted">主持人答案钥匙（5 个数据信号、三方案收入矩阵）仅教师持有，见《读书会资料汇编》第六章。本卡用于教学与实训，不面向经营决策直接照搬；阈值须用本店真实数据校准。</p></div></main>
+<div class="foot">依据《酒店收益管理》v141 与 RMC 判定表体系 · 阈值须用本店真实数据校准</div>
+</body></html>
