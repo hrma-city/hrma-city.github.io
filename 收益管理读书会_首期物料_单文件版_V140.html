@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="auth.js?v=2"></script><script src="assets/js/access-gate.js?v=v12"></script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收益管理思维 · 教师读书会首期物料（V140）</title>
+<style>
+:root{
+  --navy:#1F3355; --blue:#1B5E8C; --blue-soft:#EAF1F7; --gold:#B9842A;
+  --gold-soft:#FBF4E6; --ink:#232B33; --muted:#5D6B77; --line:#DCE5EC;
+  --bg:#F5F8FA; --card:#FFFFFF; --green:#2E7D5B; --green-soft:#EAF5EF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,sans-serif;
+  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 10px rgba(31,51,85,.18)}
+.topbar .wrap{max-width:960px;margin:0 auto;padding:0 22px;display:flex;
+  align-items:center;justify-content:space-between;height:58px;gap:16px}
+.brand{font-weight:700;font-size:16px;letter-spacing:.5px;white-space:nowrap}
+.brand small{font-weight:400;opacity:.72;font-size:12px;margin-left:8px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:#CFE0EE;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:6px;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav a.on{background:#fff;color:var(--navy);font-weight:600}
+.hero{background:linear-gradient(135deg,#1F3355 0%,#1B5E8C 100%);color:#fff}
+.hero .wrap{max-width:960px;margin:0 auto;padding:46px 22px 42px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:2px;color:#F0D49B;
+  border:1px solid rgba(240,212,155,.55);padding:3px 12px;border-radius:20px;margin-bottom:16px}
+.hero h1{margin:0 0 12px;font-size:32px;line-height:1.35;font-weight:700}
+.hero .sub{font-size:17px;opacity:.9;margin:0;max-width:720px}
+.hero .meta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  padding:5px 13px;border-radius:6px;font-size:13px}
+main{max-width:960px;margin:0 auto;padding:34px 22px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:26px 30px;margin-bottom:20px;box-shadow:0 2px 8px rgba(31,51,85,.04)}
+h2{font-size:21px;color:var(--navy);margin:0 0 16px;padding-left:13px;
+  border-left:4px solid var(--blue);line-height:1.4}
+h3{font-size:16px;color:var(--blue);margin:20px 0 8px}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:7px}
+.lead{font-size:17px;color:var(--navy);font-weight:600}
+.muted{color:var(--muted);font-size:14px}
+.hl{background:var(--gold-soft);border-left:3px solid var(--gold);
+  padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15px}
+.callout{background:var(--blue-soft);border-radius:8px;padding:14px 18px;margin:14px 0;
+  color:var(--navy);font-size:15px}
+.formula{background:#F0F4F8;border:1px dashed var(--blue);border-radius:8px;
+  padding:14px 18px;text-align:center;font-size:19px;font-weight:700;color:var(--navy);
+  letter-spacing:.5px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:600}
+tbody tr:nth-child(even){background:#F6F9FB}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.tile .num{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px}
+.tile h4{margin:4px 0 8px;font-size:17px;color:var(--navy)}
+.tile p{font-size:14px;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:#fff;padding:2px 10px;border-radius:20px}
+.qbox{background:var(--gold-soft);border:1px solid #EBD7AE;border-radius:10px;padding:16px 20px;margin:12px 0}
+.qbox .qt{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px}
+.fenman{background:var(--green-soft);border:1px solid #BFE0CD;border-radius:10px;padding:16px 20px;margin:14px 0}
+.fenman .qt{font-weight:700;color:var(--green);font-size:15px;margin-bottom:6px}
+.cat-head{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:17px;font-weight:700;color:var(--navy)}
+.cat-dot{width:12px;height:12px;border-radius:3px;flex:none}
+.cat-count{font-size:12px;font-weight:500;color:var(--muted);background:#EEF2F6;padding:2px 9px;border-radius:12px}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tm{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:13px 16px}
+.tm .t{font-weight:700;color:var(--navy);font-size:15px}
+.tm .t em{font-style:normal;font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
+.tm .d{font-size:13.5px;color:var(--ink);margin:5px 0 4px}
+.tm .a{font-size:13px;color:var(--muted);background:#F6F9FB;padding:5px 9px;border-radius:6px;margin-top:6px}
+.tm .a b{color:var(--gold);font-weight:600}
+.foot{max-width:960px;margin:0 auto;padding:22px;color:var(--muted);font-size:13px;
+  border-top:1px solid var(--line);text-align:center}
+.btn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);
+  padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.26)}
+.cover-tiles{margin:24px 0}
+.cover-tiles a{display:block;text-decoration:none;color:inherit}
+.cover-tiles .tile{transition:transform .15s,box-shadow .15s}
+.cover-tiles a:hover .tile{transform:translateY(-3px);box-shadow:0 6px 18px rgba(31,51,85,.12)}
+.step{display:flex;gap:14px;margin-bottom:16px}
+.step .s-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.step .s-body{padding-top:2px}
+.step .s-body b{color:var(--navy)}
+@media(max-width:720px){.grid2,.grid3,.tm-grid{grid-template-columns:1fr}
+  .hero h1{font-size:25px}.topbar .wrap{flex-wrap:wrap;height:auto;padding:10px 16px}
+  .nav a{font-size:12px;padding:4px 8px}.brand small{display:none}
+  .card{padding:20px 18px}}
+@media print{
+  .topbar,.btn,.no-print{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .hero .wrap{padding:20px 0}.hero{background:#1F3355!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{padding:10px 0}
+  .card{box-shadow:none;border:1px solid #CCC;break-inside:avoid;margin-bottom:14px}
+  .tile,.tm,.qbox,.fenman,.hl,.callout{break-inside:avoid}
+  tr,.cat-head{break-inside:avoid}
+  .tm-grid{grid-template-columns:1fr 1fr}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+.tabbar{background:var(--navy);border-bottom:3px solid var(--gold)}
+.tabbar .wrap{max-width:960px;margin:0 auto;padding:0 22px;display:flex;gap:6px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:#CFE0EE;font:inherit;font-size:15px;
+  padding:14px 20px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px}
+.tab:hover{color:#fff}
+.tab.on{color:#fff;font-weight:700;border-bottom-color:var(--gold)}
+.panel{display:none}
+.panel.on{display:block}
+.hero{display:none}
+@media print{
+  .tabbar,.btn{display:none!important}
+  .panel{display:none!important}
+  .panel.on{display:block!important}
+}
+</style></head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="brand">收益管理思维 · 教师读书会<small>首期物料 · 单文件版</small></div>
+  <a class="btn" onclick="window.print()">打印当前页 / 存为 PDF</a>
+</div></div>
+<div class="tabbar"><div class="wrap"><button class="tab" data-target="tab-home">首页</button><button class="tab" data-target="tab-01">招募文案</button><button class="tab" data-target="tab-02">第1场精读页</button><button class="tab" data-target="tab-03">术语翻译表</button></div></div>
+<main><div class="panel" id="tab-home">
+<div class="card">
+  <p class="lead">这不是一门课，是四周的陪伴式共读。</p>
+  <p>给要开「收益管理」这门课、但还没带过、或总觉得概念讲不透的老师。我们一周读一小块，把书里的术语翻成课堂上讲得明白、学生听得懂的话。四周之后，希望每位老师都能向一个完全外行的人，讲清什么是收益管理。</p>
+  <div class="callout">共读方式：每周一次小班围坐共读 · 领读 + 讨论 + 每人一次「讲给外行听」的费曼输出 · 精读材料每场发放，无需自购教材。</div>
+</div>
+<div class="cover-tiles">
+  <a href="01_招募文案.html"><div class="tile">
+    <div class="num">物料 01 · 可直接转发</div>
+    <h4>招募文案</h4>
+    <p>发给同事、教研组的邀请说明：为什么读、给谁读、四周怎么走、你会带走什么、怎么参加。</p>
+  </div></a>
+  <a href="02_第1场精读页.html"><div class="tile">
+    <div class="num">物料 02 · 第 1 场共读</div>
+    <h4>第 1 场精读页：收益管理是什么</h4>
+    <p>易逝性、机会成本、OCC / ADR / RevPAR——含案例、算例、判定表、讨论题与备课迁移。</p>
+  </div></a>
+  <a href="03_术语翻译表.html"><div class="tile">
+    <div class="num">物料 03 · 全程配套</div>
+    <h4>术语翻译表</h4>
+    <p>把专业术语翻成生活与课堂场景，按类别分色分组，可直接用于备课与课堂举例。</p>
+  </div></a>
+</div>
+<div class="card">
+  <h2>四周读什么</h2>
+  <div class="grid2">
+    <div class="tile"><div class="num">第 1 场</div><h4>收益管理是什么</h4><p>易逝性、机会成本、三个核心指标。建立「该不该现在卖」的直觉。</p></div>
+    <div class="tile"><div class="num">第 2 场</div><h4>理解你的客户</h4><p>市场细分、价格弹性、预订曲线。为什么同一排座位价格差几倍。</p></div>
+    <div class="tile"><div class="num">第 3 场</div><h4>管好库存与价格</h4><p>存量控制、动态定价、超额预订、定价栅栏。商家「狡猾」背后的道理。</p></div>
+    <div class="tile"><div class="num">第 4 场</div><h4>把四周串成一张图 + 沙盘</h4><p>六格流程串讲，分组做一次小旅馆定价决策，并复盘。</p></div>
+  </div>
+</div>
+</div><div class="panel" id="tab-01">
+<div class="card">
+  <p class="lead">「四周，一起把收益管理讲明白——能讲给学生听的那种明白」</p>
+  <p>很多老师被安排讲「收益管理」，却苦于没有行业实操：书上的词都认识，一到课堂就不知道怎么举例子、怎么带学生算、怎么回答「为什么要涨价又为什么要打折」。这个读书会就是为这个处境办的。</p>
+  <p>我们不做高深模型，只做一件事：<b>把这套思维方式，翻译成你讲得明白、学生听得懂、备课时用得上的语言。</b></p>
+</div>
+
+<div class="card">
+  <h2>给谁读</h2>
+  <ul>
+    <li>要开设或准备开设收益管理相关课程的教师；</li>
+    <li>没有酒店、航空等行业实操经验，对概念和流程没有把握；</li>
+    <li>希望把概念讲得让零基础学生也能听懂，并带学生做一次像样的定价决策。</li>
+  </ul>
+  <p class="muted">不需要任何行业背景，也不用提前读完整本教材。每场精读材料会提前发给你。</p>
+</div>
+
+<div class="card">
+  <h2>四周怎么走</h2>
+  <table>
+    <thead><tr><th style="width:110px">周次</th><th>主题</th><th>读完能做什么</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 周</td><td>收益管理是什么：易逝性、机会成本、三个核心指标</td><td>用一句话向外行讲清什么是收益管理</td></tr>
+      <tr><td>第 2 周</td><td>理解客户：市场细分、价格弹性、预订曲线</td><td>用生活例子讲清「为什么同航班不同价」</td></tr>
+      <tr><td>第 3 周</td><td>管好库存与价格：存量控制、动态定价、超额预订、定价栅栏</td><td>讲清「酒店为什么敢多卖几间房」</td></tr>
+      <tr><td>第 4 周</td><td>六格流程整合 + 小旅馆定价决策沙盘</td><td>带小组做完一次完整决策，并向同伴复盘</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">每周一次小班围坐共读：领读 → 静读 → 分享 → 讨论 → 每人一次费曼输出。开场那次会多留一点时间互相认识。</p>
+</div>
+
+<div class="card">
+  <h2>你会带走什么</h2>
+  <div class="grid2">
+    <div class="tile"><div class="num">可直接备课</div><h4>概念翻译表 + 一页流程图</h4><p>把术语翻成生活与课堂场景，附一页可视化流程，备课时直接能用。</p></div>
+    <div class="tile"><div class="num">可直接举例</div><h4>教学案例集</h4><p>机票、面包、电影票、食堂等贴近学生的例子，课堂上一张口就来。</p></div>
+    <div class="tile"><div class="num">可带学生练</div><h4>情境题与定价沙盘</h4><p>情境判断卡与一套完整数据表，拿去就能带学生做决策练习。</p></div>
+    <div class="tile"><div class="num">讲得出来</div><h4>一次费曼输出</h4><p>四周里反复练习「讲给外行听」，结营时能完整讲清整套逻辑。</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>怎么参加</h2>
+  <ul>
+    <li><b>形式：</b>每周一次小班共读，围坐讨论，不是单向授课。</li>
+    <li><b>费用：</b>本期共读不收费。</li>
+    <li><b>约定：</b>既然占用彼此的时间，希望每位老师承诺每周做一次费曼输出（把本周概念讲给同事或家人听，一句话即可），并尽量不缺席。</li>
+    <li><b>报名：</b>把这份说明转发给感兴趣的同伴，或直接向发起人登记；具体开营安排会在报名后统一告知。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>几个常见疑问</h2>
+  <table>
+    <thead><tr><th style="width:42%">你可能想问</th><th>回答</th></tr></thead>
+    <tbody>
+      <tr><td>我没带过这门课，能来吗？</td><td>正是为没带过的老师办的，从最基础的概念讲起。</td></tr>
+      <tr><td>需要自己买书吗？</td><td>不用。每场精读页、术语表会提前发给你。</td></tr>
+      <tr><td>一周要花很多时间吗？</td><td>一次共读，加上很短的费曼输出；不打卡、不日更、不额外占用。</td></tr>
+      <tr><td>缺席一场怎么办？</td><td>提前说一声即可，材料会补发；下期可优先安排。</td></tr>
+      <tr><td>能带同事一起来吗？</td><td>欢迎。同行一起备课、一起讨论，收获更大。</td></tr>
+    </tbody>
+  </table>
+  <div class="hl"><b>一句话：</b>不用先懂，来了就会慢慢懂；四周之后，你要能把它讲给学生听。</div>
+</div>
+</div><div class="panel" id="tab-02">
+<div class="card">
+  <p class="lead">本场目标：能说清「为什么同样一间房，昨天卖 300、今天卖 800 都不是乱来」，并记住那条贯穿全书的判据。</p>
+  <div class="formula">本章口诀：100 × 70% × 400 = 28,000</div>
+  <p class="muted">读法：先看案例，再看三要点与公式，最后自己动手算一遍、讲一遍。文中带 ★ 的是要记牢的句子。</p>
+</div>
+
+<div class="card">
+  <h2>一、先从一个前台故事说起</h2>
+  <p>周三上午，前台小王接到电话：「明天还有房吗？多少钱？」他看了一眼系统：还剩 20 间。心想反正空着也是空着，报了个 300。对方立刻订了 5 间。</p>
+  <p>第二天下午，一个商务团打来电话要 10 间，出价 680、连住两晚。小王翻遍系统，只剩 3 间，只能说对不起。</p>
+  <p>他不是不努力，而是不知道：这 20 间房「留给谁更值」。更关键的是——他做决定的时候，手上其实就有答案：昨天同期还剩几间、去年这个日子卖了多少、附近展馆下周有没有活动。<b>他只是没看。</b></p>
+  <div class="hl">店长给他算了一笔账：那 5 间房若留到下午按 680 卖出，收入是 3,400；上午卖掉只收 1,600。<b>差额 1,800 元，就是「卖得太早」的代价。</b></div>
+  <p>小王后来养成一个习惯：报价前先问三个数——<b>今天已订出多少、去年同期是多少、还有几天。</b>这三个数，就是整门学科的起点。</p>
+</div>
+
+<div class="card">
+  <h2>二、三个底层要点</h2>
+  <div class="grid3">
+    <div class="tile"><div class="num">要点 ①</div><h4>库存易逝</h4><p>房晚不可储存。今晚卖不掉，价值永久归零——不像衣服能囤到明年卖，也不像产能可以补产。这是收益管理存在的第一前提。</p></div>
+    <div class="tile"><div class="num">要点 ②</div><h4>成本结构极端</h4><p>固定成本高（房租、人工、折旧、能耗），多卖一间的变动成本很低（洗涤、易耗品，几十元）。在成本之上多卖一间，几乎都是净利。</p></div>
+    <div class="tile"><div class="num">要点 ③</div><h4>客人出价不同</h4><p>商务客临时出差、时间紧、公司买单，愿付 680；游客提前一个月规划、自掏腰包，只愿付 300。同一间房，在不同人眼里值不同的钱。</p></div>
+  </div>
+  <div class="callout"><b>所以问题从来不是「定多少钱」，而是「把房留给哪一类人」。</b><br>
+  <span class="muted">课堂类比：易逝性＝晚上九点打折也卖不掉的面包；客群差异＝同一班车，赶时间的商务客与提前抢票的学生，愿意付的价不一样。</span></div>
+</div>
+
+<div class="card">
+  <h2>三、一句话定义与唯一判据</h2>
+  <div class="formula">收益管理 ＝ 在正确的时间，以正确的价格，<br>把有限的易逝库存，卖给愿意付最高价的客源</div>
+  <p>注意四个关键词：<b>有限、易逝、时间、价最高</b>。如果房间无限、或可以储存、或所有人出价一样，收益管理就不存在。</p>
+  <div class="hl">★ 贯穿全书的唯一判据：<b>一间房该不该现在卖掉，不看它能卖多少钱，看留给后面的客人能值多少钱——卖与不卖，比的都是「机会成本」。</b></div>
+  <p>算例：剩 10 间房、离入住还有 5 天。全部按 400 卖掉＝4,000；关掉 400 档只留 650 档、预计卖 6 间＝3,900（另空 4 间）。本例甲略优——说明<b>并非所有「等待」都划算</b>，关键看高价需求的概率；若预计能卖 7 间，乙＝4,550 就反超了。</p>
+</div>
+
+<div class="card">
+  <h2>四、三个核心指标：OCC、ADR、RevPAR</h2>
+  <p>月底经营会上，前厅报「出租率 85%」、销售报「平均房价 520」，两人都在报喜，总经理却皱眉——因为收入其实比上月少了。上个月是「出租率 70%、房价 600」。缺的，是一个把量和价合在一起看的指标。</p>
+  <table>
+    <thead><tr><th style="width:150px">指标</th><th>怎么算</th><th>看什么 / 单独看的坑</th></tr></thead>
+    <tbody>
+      <tr><td><b>OCC 出租率</b></td><td>已售房 ÷ 可售房</td><td>看「量」。一间 100 元卖掉和 1000 元卖掉，出租率完全一样，会掩盖价格。</td></tr>
+      <tr><td><b>ADR 平均房价</b></td><td>客房收入 ÷ 已售房</td><td>看「价」。只卖 1 间 1000 元，ADR 是 1000，可酒店几乎是空的。</td></tr>
+      <tr><td><b>RevPAR 每可售房收入</b></td><td>客房收入 ÷ 可售房 ＝ OCC × ADR</td><td>唯一把量与价合在一起的客房核心指标，<b>同时惩罚「空置」和「贱卖」</b>。</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">RevPAR ＝ OCC × ADR</div>
+  <table>
+    <thead><tr><th>算例</th><th>OCC</th><th>ADR</th><th>RevPAR</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>甲店（100 间卖 70 间）</td><td>70%</td><td>400</td><td><b>280</b></td><td>住得满，收入却未必高</td></tr>
+      <tr><td>乙店（100 间卖 60 间）</td><td>60%</td><td>460</td><td>276</td><td>价高，RevPAR 反而略低</td></tr>
+      <tr><td>丙店（只卖 10 间套房）</td><td>10%</td><td>2,800</td><td>280</td><td>只看 ADR 会误判得多离谱</td></tr>
+    </tbody>
+  </table>
+  <div class="hl"><b>课堂速判法：</b>降价 X% 后，出租率必须提升超过 X% 才划得来（降 10% 价，量要涨 11.1% 以上）。用一句话给学生：任何经营汇报，必须同时给出 OCC、ADR、RevPAR 三个数——只给一个，都是在回避另一半事实。</div>
+</div>
+
+<div class="card">
+  <h2>五、自检：什么生意需要收益管理（逐项勾选，全中才适用）</h2>
+  <table>
+    <thead><tr><th style="width:190px">判断项</th><th>适用 / 不适用</th></tr></thead>
+    <tbody>
+      <tr><td>产能是否易逝？</td><td>过期作废（房晚 / 机位 / 场次 / 车位）→ 需要；可储存 → 不需要</td></tr>
+      <tr><td>产能是否短期固定？</td><td>短期无法增加（房间数固定）→ 需要；可随时扩产 → 不需要</td></tr>
+      <tr><td>需求是否波动？</td><td>有明显淡旺 / 时段差异 → 需要；全年平稳 → 不需要</td></tr>
+      <tr><td>客群能否分层？</td><td>不同客群支付意愿不同 → 需要；所有人出价一样 → 不需要</td></tr>
+      <tr><td>能否提前预订？</td><td>可提前预订 → 可做预测与控制；只能现场买 → 只能现场定价</td></tr>
+      <tr><td>成本结构如何？</td><td>固定成本占比高、边际成本低 → 填满空房价值大</td></tr>
+      <tr><td>是否有历史数据？</td><td>有可分析的历史 → 可预测；无 → 只能凭经验</td></tr>
+      <tr><td>能否拒绝生意？</td><td>可以拒绝低价单 → 能做预测与保护位</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">课堂练习：用上面 8 行判断「理发店」「电影院」「学校食堂」各适用到什么程度。</p>
+</div>
+
+<div class="card">
+  <h2>六、留给学生的一句话（课堂提示）</h2>
+  <p>找一家你熟悉的酒店，查它<b>周一和周六</b>的价格——如果不同，它就在做收益管理；为什么周一便宜？因为商务客周末不来、周末有游客，这就是「客群分层」的直觉。再查<b>提前 30 天和提前 1 天</b>的价格，如果也不同，它就在按「时间」管理。这两组价格，就藏着整门学科。</p>
+  <div class="callout">常见误区提醒：把收益管理等同于「涨价」（它同样包括该低的时候低得下去）；把出租率当目标（出租率是手段、收入是结果、利润才是目的）。</div>
+</div>
+
+<div class="card">
+  <h2>七、本场讨论与费曼输出</h2>
+  <div class="qbox"><div class="qt">主问题</div>
+    <ol>
+      <li>为什么酒店宁愿把今晚卖不完的房间打折卖掉，也绝不「留着明天原价卖」？</li>
+      <li>「把房间住满」和「把房价卖高」能不能同时做到？什么时候必须二选一？</li>
+    </ol>
+    <p class="muted">追问：你教的学生里，有没有「打折也没人来」的情况？问题出在价格，还是别的？</p>
+  </div>
+  <div class="fenman"><div class="qt">费曼输出（讲给外行听）</div>
+    请用一句话，向你班里最调皮的学生解释「为什么晚上九点的面包会打折」。<br>
+    <span class="muted">再补一句备课迁移：这个例子，你会怎么改写，才能贴着你所在专业的学生？</span>
+  </div>
+</div>
+</div><div class="panel" id="tab-03"><div class="card"><p class="lead">把书上的专业词，翻成生活里和课堂上讲得明白的话。</p><p>下面按类别分组、每类一种颜色。第一组是第 1 场最常碰到的核心词，其余是之后几场会陆续用到的词，方便备课时随时查。定义依据 RMC 术语口径；文中涉及的数值是教学起点，用到本店时须用真实数据校准。</p></div>
+<div class="cat-head"><span class="cat-dot" style="background:#1B5E8C"></span>核心指标<span class="cat-count">5 条</span></div><div class="tm-grid"><div class="tm" style="border-left-color:#1B5E8C"><div class="t">出租率<em>OCC</em></div><div class="d">已售房晚数 ÷ 可售房晚数（分母要写清维修房是否扣除）</div><div class="a"><b>课堂 / 生活怎么讲：</b>像「一班 50 人来了 35 人」的上座率；只看来了多少人，看不出收了多少钱。</div></div><div class="tm" style="border-left-color:#1B5E8C"><div class="t">平均每日房价<em>ADR</em></div><div class="d">客房收入 ÷ 已售房晚数（分母是已售房，不是可售房）</div><div class="a"><b>课堂 / 生活怎么讲：</b>像「平均每份卖多少钱」；空房越多，均价反而可能被少数高价房拉高。</div></div><div class="tm" style="border-left-color:#1B5E8C"><div class="t">每可售房收入<em>RevPAR</em></div><div class="d">客房收入 ÷ 可售房晚数 ＝ OCC × ADR</div><div class="a"><b>课堂 / 生活怎么讲：</b>像「按全班总座位算的平均产出」，同时惩罚「空着」和「贱卖」。</div></div><div class="tm" style="border-left-color:#1B5E8C"><div class="t">每可售房总收入<em>TRevPAR</em></div><div class="d">全店全部业态总收入 ÷ 可售房晚数</div><div class="a"><b>课堂 / 生活怎么讲：</b>把客房、餐饮、会议的钱放进同一个分母，看整店创收规模。</div></div><div class="tm" style="border-left-color:#1B5E8C"><div class="t">每可售房经营毛利<em>GOPPAR</em></div><div class="d">经营毛利润 ÷ 可售房晚数</div><div class="a"><b>课堂 / 生活怎么讲：</b>扣掉成本与佣金后才见真章；RevPAR 看不出的盈利差异，它看得见。</div></div></div>
+<div class="cat-head"><span class="cat-dot" style="background:#B9842A"></span>机会与判断<span class="cat-count">4 条</span></div><div class="tm-grid"><div class="tm" style="border-left-color:#B9842A"><div class="t">机会成本<em>Opportunity Cost</em></div><div class="d">卖与不卖比的都是「留给后面的客人值多少钱」，收益管理的唯一判据</div><div class="a"><b>课堂 / 生活怎么讲：</b>像「这个周末时段，是排一场普通讲座，还是留给付费培训」——比的是另一种用法能值多少。</div></div><div class="tm" style="border-left-color:#B9842A"><div class="t">挤占收益<em>Displacement</em></div><div class="d">用更值钱的客人替换当前客人时的净收益差，依据是机会成本而非房价</div><div class="a"><b>课堂 / 生活怎么讲：</b>接了一个低价团，挤掉了本来会来的高价散客，这笔净差就是挤占收益。</div></div><div class="tm" style="border-left-color:#B9842A"><div class="t">校准<em>Calibration</em></div><div class="d">用本店真实数据回填教学起点阈值，并留校准记录</div><div class="a"><b>课堂 / 生活怎么讲：</b>教材给的是通用起点值，像「配方」，落地要按自家灶台的实际数据调准。</div></div><div class="tm" style="border-left-color:#B9842A"><div class="t">判据行位<em>Judgment Row / Cell</em></div><div class="d">判定表中可唯一定位一格的行列编号，记法 表X·RnCm</div><div class="a"><b>课堂 / 生活怎么讲：</b>像查表的「第几行第几列」，让每一次判断都能被复核、被追溯。</div></div></div>
+<div class="cat-head"><span class="cat-dot" style="background:#2E7D5B"></span>预测与需求<span class="cat-count">4 条</span></div><div class="tm-grid"><div class="tm" style="border-left-color:#2E7D5B"><div class="t">价格弹性<em>Price Elasticity</em></div><div class="d">需求量变动% ÷ 价格变动%；>1 敏感（降价有效），<1 迟钝</div><div class="a"><b>课堂 / 生活怎么讲：</b>学生自费买饭对涨价很敏感（弹性高）；赶时间的商务客涨价也照买（弹性低）。</div></div><div class="tm" style="border-left-color:#2E7D5B"><div class="t">预订进度<em>Booking Pace</em></div><div class="d">当前累计预订 ÷ 历史同期累计，与去年、与目标比</div><div class="a"><b>课堂 / 生活怎么讲：</b>像「这学期报名进度比去年同期快还是慢」，是速率，不是绝对量。</div></div><div class="tm" style="border-left-color:#2E7D5B"><div class="t">窗口内净新增<em>Pickup</em></div><div class="d">某预订窗口内累计新增的预订量，看「还剩多少需求会来」</div><div class="a"><b>课堂 / 生活怎么讲：</b>在手订单是「里程表」，pickup 是「速度表」——告诉我们后面还有多少客人在路上。</div></div><div class="tm" style="border-left-color:#2E7D5B"><div class="t">需求日历<em>Demand Calendar</em></div><div class="d">把需求状态（旺/平/淡/压缩/肩日）落到具体日期</div><div class="a"><b>课堂 / 生活怎么讲：</b>像校历里标出考试周、假期、开学日，提前知道哪几天会挤。</div></div></div>
+<div class="cat-head"><span class="cat-dot" style="background:#A84A3C"></span>价格与调价<span class="cat-count">3 条</span></div><div class="tm-grid"><div class="tm" style="border-left-color:#A84A3C"><div class="t">最佳可用房价<em>BAR</em></div><div class="d">公开挂牌的基准房价，是所有会员价、协议价、促销价的锚</div><div class="a"><b>课堂 / 生活怎么讲：</b>像「原价」，所有折扣都从它往下算；虚构划线价则违规。</div></div><div class="tm" style="border-left-color:#A84A3C"><div class="t">动态调价<em>Dynamic Pricing</em></div><div class="d">按需求状态而非固定日历调价，判定表规定「什么状态调多少」的红线</div><div class="a"><b>课堂 / 生活怎么讲：</b>不是看心情涨价，而是看预订曲线和判定表，每天重定一次。</div></div><div class="tm" style="border-left-color:#A84A3C"><div class="t">价格栅栏<em>Rate Fence</em></div><div class="d">让折扣只作用于「不打折就不来」客人的条件（提前期、不可退、会员身份）</div><div class="a"><b>课堂 / 生活怎么讲：</b>电影票「提前买、不退改」才便宜：时间灵活的人跨得过，临时出行的人跨不过。</div></div></div>
+<div class="cat-head"><span class="cat-dot" style="background:#6B4E9B"></span>库存与限制<span class="cat-count">3 条</span></div><div class="tm-grid"><div class="tm" style="border-left-color:#6B4E9B"><div class="t">产能<em>Capacity</em></div><div class="d">可销售的有限且易逝的供给能力（客房＝房晚×可售房，餐饮＝座位×时段）</div><div class="a"><b>课堂 / 生活怎么讲：</b>一节课的座位、一个时段的档口——过期作废，不能囤到明天。</div></div><div class="tm" style="border-left-color:#6B4E9B"><div class="t">保护位<em>Protection Level</em></div><div class="d">为高价值客群保留的最低库存量，决定「给谁留多少房」</div><div class="a"><b>课堂 / 生活怎么讲：</b>像「把前排好位置留给预约的贵宾」，不提前贱卖光。</div></div><div class="tm" style="border-left-color:#6B4E9B"><div class="t">最小停留期<em>MinLOS</em></div><div class="d">客人必须住满的最少夜数，用来筛掉短住客、拉高客单价</div><div class="a"><b>课堂 / 生活怎么讲：</b>演唱会之夜要求「连住两晚」，把只住一晚的客人挡在门外；它是筛选工具，不是涨价工具。</div></div></div>
+<div class="cat-head"><span class="cat-dot" style="background:#2C6E8F"></span>超售与履约<span class="cat-count">2 条</span></div><div class="tm-grid"><div class="tm" style="border-left-color:#2C6E8F"><div class="t">超售<em>Overbooking</em></div><div class="d">接受预订数超过物理可售量，超售率由取消率与 No-show 率实测反推</div><div class="a"><b>课堂 / 生活怎么讲：</b>明明 100 间房却卖 103 间，赌的是「总有人放鸽子」，超几间要用历史数据算。</div></div><div class="tm" style="border-left-color:#2C6E8F"><div class="t">订而不来<em>No-show</em></div><div class="d">预订了却未到店消费，是超售空间的来源</div><div class="a"><b>课堂 / 生活怎么讲：</b>像报了名却缺席的学员；知道大概会缺席多少，才敢多发几个名额。</div></div></div>
+<div class="cat-head"><span class="cat-dot" style="background:#8A6D2F"></span>渠道与客源<span class="cat-count">3 条</span></div><div class="tm-grid"><div class="tm" style="border-left-color:#8A6D2F"><div class="t">渠道净价<em>Net Rate</em></div><div class="d">扣除渠道成本后酒店实际到手的收入，选渠道应看净价而非挂牌价</div><div class="a"><b>课堂 / 生活怎么讲：</b>像「扣掉平台抽成后，真正到手多少」——挂牌价高不一定落到手里多。</div></div><div class="tm" style="border-left-color:#8A6D2F"><div class="t">竞争集<em>Comp Set</em></div><div class="d">用来计算对标指数的一组同档次、同区位酒店（3–5 家）</div><div class="a"><b>课堂 / 生活怎么讲：</b>比成绩得找同班同学比，不能拿自己跟全校第一比；对标组选错，指数全假。</div></div><div class="tm" style="border-left-color:#8A6D2F"><div class="t">收入生成指数<em>RGI</em></div><div class="d">本店 RevPAR ÷ 竞争集 RevPAR × 100；>100 跑赢市场</div><div class="a"><b>课堂 / 生活怎么讲：</b>市场普跌时跌得比别人少，也是赢——看的是相对位置，不是绝对数。</div></div></div>
+<div class="card"><div class="callout"><b>给老师的一句用法：</b>备课时不必一次讲完所有术语。第 1 场先讲透「易逝性 / 机会成本 / OCC·ADR·RevPAR」这几个，剩下的留到对应周次再亮出来——学生一次消化不了太多新词。</div></div></div></main>
+<div class="foot">「收益管理思维」教师读书会 · 首期共读材料（依据现行教材 V140）</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+  document.querySelector('[data-target="'+id+'"]').classList.add('on');
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){show(b.getAttribute('data-target'));});
+  });
+  show('tab-home');
+});
+</script>
+
+</body></html>
