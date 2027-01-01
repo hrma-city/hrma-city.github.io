@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<script src="auth.js?v=2"></script><script src="assets/js/access-gate.js?v=v12"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RMC 最小闭环训练原型（第5章＋第12章·门内）</title><style>
+:root{--navy:#1B3A5C;--blue:#1B5E8C;--gold:#B8894A;--ink:#1F2933;--mut:#52606D;--line:#DCE5EC;--bg:#F5F8FA;--sand:#F2F0EB}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:34px 24px 90px;background:#fff;box-shadow:0 2px 16px rgba(31,51,85,.06)}
+h1{color:var(--navy);font-size:25px;border-bottom:3px solid var(--blue);padding-bottom:12px;margin-bottom:6px}
+h2{color:var(--navy);font-size:19px;margin-top:30px;padding-left:12px;border-left:4px solid var(--gold)}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+.tabs{display:flex;gap:10px;margin:20px 0 10px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:9px 16px;font:inherit;font-size:14.5px;cursor:pointer;font-weight:700}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab .pg{font-size:11.5px;opacity:.75;margin-left:6px;font-weight:400}
+.card{background:#FBF9F4;border:1px solid #E4DAC6;border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin:14px 0}
+.card .tag{display:inline-block;background:var(--gold);color:#fff;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:4px;margin-bottom:6px}
+.card h3{color:var(--navy);font-size:16px;margin:4px 0 8px}
+.desc{font-size:14px;color:#33414E;margin:0 0 12px}
+.field{margin:10px 0}
+.field label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.field input,.field select{width:100%;max-width:420px;padding:7px 10px;border:1px solid #C9D3DD;border-radius:6px;font:inherit;font-size:14px;background:#fff}
+.field select{max-width:560px}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:6px;padding:9px 20px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn:hover{background:#14486E}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);margin-left:8px}
+.result{margin-top:14px;padding:12px 16px;border-radius:8px;font-size:14px;display:none}
+.result.ok{display:block;background:#EAF5EE;border:1px solid #B7DEC4;color:#1F5C33}
+.result.no{display:block;background:#FDF1EE;border:1px solid #EBC4BA;color:#8A3A2C}
+.result b{display:block;margin-bottom:6px}
+.result ul{margin:8px 0;padding-left:20px}.result li{margin:3px 0}
+.refs{margin-top:8px;font-size:12.5px;color:var(--mut)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#EEF2F6;padding:1px 6px;border-radius:4px;color:var(--blue);font-size:12px}
+.logbox{margin-top:26px;border:1px solid var(--line);border-radius:8px;padding:14px 18px;background:#F8FAFC}
+.logbox h3{margin:0 0 8px;color:var(--navy);font-size:15px}
+.logbox .cnt{font-size:13px;color:var(--mut)}
+table.log{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+table.log th,table.log td{border:1px solid var(--line);padding:5px 7px;text-align:left}
+table.log th{background:var(--navy);color:#fff}
+.note{background:#EAF1F7;border-left:4px solid var(--blue);padding:10px 14px;font-size:13px;color:var(--navy);border-radius:0 6px 6px 0;margin:14px 0}
+@media print{.tabs,.btn{display:none}.wrap{box-shadow:none;padding:0}}
+
+.badge{display:inline-block;background:#F3EAD8;color:#8A6A3A;border:1px solid #E4DAC6;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+</style></head><body><div class="wrap">
+<p><span class="badge">门内 · 需登录 · P0 最小闭环原型 · 2027-01-01</span></p>
+<h1>P0 最小闭环训练原型：把「知道」练成「会做」</h1>
+<p class="sub">第 5 章「什么时候涨价」＋第 12 章「超额预订」｜ 看情境 → 填数/选择 → 按判定表判分 → 出依据 → 统一留痕（供回流）</p>
+<div class="note"><b>这一页验证什么：</b>把 v147 教材活页卡里的「可训练场景」做成真能点、能判、能出依据、能留痕的闭环。判据全部来自教材判定表、807 引用码与 121 错判库；<b>AI 不进决策位</b>，判定由判据规则给出。留痕存在本机浏览器，可导出为统一格式供回流到错判库 / 卡点库。</div>
+<div class="tabs" id="tabs"></div>
+<p class="sub" id="jtline"></p>
+<div id="cases"></div>
+<div class="logbox">
+  <h3>统一留痕 · 回流格式</h3>
+  <div class="cnt" id="logcnt"></div>
+  <div id="log"></div>
+  <button class="btn" onclick="exportLog()">导出留痕 JSON（回流用）</button>
+  <button class="btn ghost" onclick="clearLog()">清空本机留痕</button>
+</div>
+<div class="note"><b>留痕字段（对应课程标准 6.4 过程性证据链）：</b>时间戳 ＋ 章 / 场景 / 类型 ＋ 输入数据 ＋ 判定结果 ＋ 判据行位 ＋ 引用码 / 错判库编码。导出后即为「产出回流」的标准输入，可归集到对应章的错判统计与卡点清单，供教材升版引用。<br><b>边界：</b>门内使用、不接任何外部平台、不替代 D1 峰值日审批、不承诺收益结果；所有阈值为教学起点，须用本店真实数据校准（标准 §8）。</div>
+</div><script>
+var DATA = {"5": {"title": "第 5 章 · 什么时候涨价", "pg": "P.35", "jt": "RMC-JT-A 每日价格调整", "mnemonic": "三条信号全中才涨，先关低价档再动价格", "cases": [{"type": "流程执行型", "name": "场景 A · 展会前 21 天，涨不涨、怎么涨", "desc": "距展会 21 天，在手 65 间（历史同期 30 间），近 3 天日均 pickup 9 间（历史 4 间），竞品均价明显高于我方，剩余套房不紧张。请按三条信号判断，并给出动作顺序。", "fields": [{"k": "boh", "label": "在手 vs 历史同期（高出 %）", "v": "117"}, {"k": "pickup", "label": "pickup 速度 vs 历史", "v": "快（9 vs 4）"}, {"k": "days", "label": "剩余天数", "v": "21"}, {"k": "action", "label": "你的动作", "opts": ["直接把 BAR 一次提到 800", "先关低价档 → 上调 BAR 一档 → 加 MinLOS，观察 24h pickup", "不涨，维持原价", "只看剩房少就翻倍报价"]}], "answer": {"action": 1}, "verdict": "正确：三条信号全中 → 涨，且按判定表第 6 行「先动可得性、再动价格」，先关低价档、再上调 BAR 一档，配 MinLOS，涨后 24h 盯 pickup（案例一 / 填表示例）。", "rows": ["判定表第 1 行：在手高出阈值（10–15%）→ 考虑涨", "判定表第 2 行：pickup 快于历史 → 涨", "判定表第 3 行：剩余 >7 天 → 可从容涨", "判定表第 6 行：先关低价档 → 加限制 → 最后提 BAR"], "refs": ["RMC-JT-A", "RMC-ER-05-01", "RMC-ER-05-02", "引用码见 standards.html"], "wrong_tip": "一次涨到位会失去观察市场反应的机会，pickup 骤降后被迫回撤（案例三）；只看剩房量调价是新手最常见错误（案例二）。"}, {"type": "检查找错型", "name": "场景 B · 周五剩 8 间报 899，错在哪", "desc": "前台看周五只剩 8 间房，报 899，结果只卖出 2 间、客人当场走。复盘数据：在手 52 间、去年同期 50 间（仅高 4%）；近三天 pickup 日均 6 间、历史 6 间；只剩 1 天。请找出这条决策违反了哪几条信号。", "fields": [{"k": "boh", "label": "在手高出阈值了吗（>10%）", "opts": ["是", "否（仅高 4%）"]}, {"k": "pickup", "label": "pickup 快于历史吗", "opts": ["是", "否（持平）"]}, {"k": "days", "label": "剩余天数 >7 天吗", "opts": ["是", "否（仅 1 天）"]}, {"k": "action", "label": "正确动作应是", "opts": ["报 899 博高价", "保守定价（约 620）或只关最低价档", "第三次翻倍到 1200", "不做任何判断，随系统价"]}], "answer": {"boh": 1, "pickup": 1, "days": 1, "action": 1}, "verdict": "正确：三条信号一条都不满足，剩 8 间只是正常水位。正确做法是保守定价或只关最低价档，而不是按紧俏日翻倍报价（案例四复盘）。", "rows": ["判定表第 1 行：在手高出 4% < 阈值 → 不涨", "判定表第 2 行：pickup 持平历史 → 即使在手高也不涨", "判定表第 3 行：剩余 ≤1 天 → 慎涨，宁可卖掉", "判定表第 5 行：剩余未到关低价档临界时优先关档而非提价"], "refs": ["RMC-JT-A", "RMC-ER-05-03", "引用码见 standards.html"], "wrong_tip": "「剩余房量少 ≠ 可以高价」，决定价格的是需求速度与剩余时间，不是剩几间；涨价伤客的常是「没道理」，需给理由、选择、提前量（案例五）。"}, {"type": "对话型", "name": "场景 C · 常客质问「为什么涨了 110 元」", "desc": "旺季对常住商务客涨价 15% 且未说明，两位常客发现同房型比上月贵 110 元、「没有任何说法」，当月复购率从 41% 掉到 33%。作为收益经理，你怎么回应并怎么改？", "fields": [{"k": "fair", "label": "客人不满的真正原因", "opts": ["单纯嫌贵", "看不出涨价的道理（感知公平）", "竞品更便宜", "酒店服务变差"]}, {"k": "action", "label": "最稳妥的改进", "opts": ["把价格降回去", "提前 2–4 周发函说明旺季价格与含早政策，给理由/选择/提前量", "只对常客隐藏涨价", "让前台临场解释"]}], "answer": {"fair": 1, "action": 1}, "verdict": "正确：客人不是不能接受涨价，是不能接受看不出道理的涨价。给理由（栅栏让差别看得见）、给选择（留一档老价格）、给提前量（提前 2–4 周告知），涨幅不变而复购率回升（案例五，康奈尔与 HSMAI 国际口径）。", "rows": ["感知公平三比较：与过去比 / 与他人比 / 与理由比", "涨价做「有道理」三条：给理由 / 给选择 / 给提前量", "判定表第 6 行：配合库存与栅栏，不只动价格"], "refs": ["RMC-JT-A", "RMC-ER-05-01", "引用码见 standards.html"], "wrong_tip": "临时加价、无说明，损失的是长期复购与定价能力，远大于当次差价。"}]}, "12": {"title": "第 12 章 · 超额预订", "pg": "P.89", "jt": "RMC-JT-E 超额预订标准", "mnemonic": "理论值减缓冲、分房型设、紧俏日少超", "cases": [{"type": "流程执行型", "name": "场景 A · 100 间房，明天超售几间", "desc": "100 间可售，历史取消率 7%、No-show 率 4%（按该星期几统计），预计明天满房（紧俏日），有 5 间套房可升级、周边有 2 家同档酒店，团队占 30%，已发到店确认短信。请用公式算理论超售与实际额度，并按判定表定分房型。", "fields": [{"k": "theory", "label": "理论超售 = 可售 ×(取消率+No-show率)", "v": "11"}, {"k": "buffer", "label": "安全缓冲（建议 3–5 间）", "v": "4"}, {"k": "real", "label": "实际超售额度（间）", "v": "7"}, {"k": "suite", "label": "套房超售几间", "opts": ["0（不超，无法升级替代）", "2", "5", "7"]}], "answer": {"theory": 11, "buffer": 4, "real": 7, "suite": 0}, "verdict": "正确：理论 100×11%=11 间，减缓冲 4 → 实际 7 间；紧俏日、团队占比高应少超，已到店确认可下调 No-show 预期；分房型：标准房 6、套房 0（套房无法升级替代，一旦 walk 只能外送）（填表示例）。", "rows": ["核心公式：理论超售 = 可售房 ×(取消率+No-show率)", "实际超售 = 理论超售 − 安全缓冲（3–5 间）", "判定表第 1 行：按星期几分统计近 90 天", "判定表第 2/4/5/6 行：紧俏日、团队占比高、已确认 → 少超", "判定表「用法」：分房型设置，套房通常不超"], "refs": ["RMC-JT-E", "RMC-ER-12-03", "RMC-ER-12-04", "引用码见 standards.html"], "wrong_tip": "超售不是「总数」问题，是「结构」问题；只按全店平均取消率、不分房型、不预留升级池，walk 风险陡增。"}, {"type": "检查找错型", "name": "场景 B · 超售 12 间，4 位客人被 walk", "desc": "某店超售 12 间，当天 4 位客人 walk：安置同档酒店 800/间＋交通次日房费约 300/人，赔付约 4,400 元，并收到 4 条差评使 OTA 评分 4.6→4.4。而不超售当天只空 5 间、损失 3,000 元。请判断这一单超售是否划算，并指出错误。", "fields": [{"k": "worth", "label": "这一单超售划算吗", "opts": ["划算，多卖了房", "不划算，walk 长期成本远超收益"]}, {"k": "hidden", "label": "最容易被忽略的成本", "opts": ["仅当晚房费赔付", "评分下降带来的长期定价能力损失（第28章）", "交通补偿", "次日房费"]}, {"k": "better", "label": "更合理的超售额度", "opts": ["降到 6–8 间", "升到 15 间", "维持 12 间", "完全不超售且不做确认"]}], "answer": {"worth": 1, "hidden": 1, "better": 0}, "verdict": "正确：赔付 4,400 元＋4 条差评使评分 4.6→4.4，按第 28 章「评分每降 0.1 需降价约 2–5% 维持转化」，相当于永久性损失 4–10% 定价能力（数十万元/年），远超多超几间的几千元增量。最优超售点常在「理论值减半」附近（本例 6–8 间）（算例 2/3、课堂任务卡）。", "rows": ["walk 成本 = 安置房费 + 交通补偿 + 次日房费 + 口碑损失", "判定表红线：预计 walk 率必须 ≤ 可接受阈值（通常 <0.5%）", "边际递减：增量收益递减、walk 风险递增 → 最优点在理论值减半附近", "判定表第 2 行：紧俏日 walk 代价最高，应降低超售"], "refs": ["RMC-JT-E", "RMC-ER-12-03", "引用码见 standards.html"], "wrong_tip": "只算当晚房费、不算口碑损失，是超售最常见的误判；每多超一间收益增量递减、walk 成本陡增。"}, {"type": "对话型", "name": "场景 C · walk 频发，怎么跟总经理说", "desc": "某店原超售 10 间、walk 频发。总经理要求「把超售降到 0」。作为收益经理，你如何既降 walk 又不白白空房？请给出比「一刀切不超」更优的做法。", "fields": [{"k": "root", "label": "walk 频发的根因", "opts": ["超售公式错了", "不确定性（No-show）没先降下来，就靠多超对冲", "客人太挑剔", "OTA 太多"]}, {"k": "action", "label": "最划算的改进", "opts": ["一律不超售", "先做到店确认 + 分房型设额度 + 留升级池，按确认结果动态调整超售", "维持 10 间不变", "只对套房超售"]}], "answer": {"root": 1, "action": 1}, "verdict": "正确：与其冒险多超售，不如先把不确定性降下来——入住前 1 天短信/电话确认、团队提前 3 天确认、按确认结果动态调整额度。案例四实测：No-show 5%→3%，超售 10→6 间，walk 月均 2.3→0.2 次，出租率未受影响，还顺带提升直销转化。", "rows": ["判定表第 6 行：做到店确认 → No-show 率下降，可少超", "判定表「用法」：分房型设置 + 留升级池", "课堂提示：到店确认能把 No-show 砍掉约三分之一，比盲目多超安全"], "refs": ["RMC-JT-E", "RMC-ER-12-04", "引用码见 standards.html"], "wrong_tip": "一刀切不超售会让 No-show 的房白白归零（第 1 章易逝性）；正确路径是「先降不确定性，再设分房型额度」。"}]}};
+var LS='rmc_p0_trainer_log_v1';
+var initCh=parseInt((new URLSearchParams(location.search).get('ch')||'5'),10);
+var state={ch:(initCh===12?12:5), log:loadLog()};
+function loadLog(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return []}}
+function saveLog(){try{localStorage.setItem(LS,JSON.stringify(state.log))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function renderTabs(){
+  var el=document.getElementById('tabs');el.innerHTML='';
+  [5,12].forEach(function(n){
+    var b=document.createElement('button');b.className='tab'+(state.ch===n?' active':'');
+    b.innerHTML='第 '+n+' 章 · '+(n===5?'什么时候涨价':'超额预订')+'<span class="pg">'+DATA[n].pg+'</span>';
+    b.onclick=function(){state.ch=n;renderTabs();renderCases()};
+    el.appendChild(b);
+  });
+}
+function renderCases(){
+  var d=DATA[state.ch],box=document.getElementById('cases');box.innerHTML='';
+  document.getElementById('jtline').innerHTML='本章判定表：<span class="code">'+esc(d.jt)+'</span> ｜ 口诀：'+esc(d.mnemonic);
+  d.cases.forEach(function(c,ci){
+    var card=document.createElement('div');card.className='card';
+    var h='<span class="tag">'+esc(c.type)+'</span><h3>'+esc(c.name)+'</h3><p class="desc">'+esc(c.desc)+'</p>';
+    var fields='';
+    c.fields.forEach(function(f,fi){
+      var id='f_'+state.ch+'_'+ci+'_'+fi;
+      if(f.opts){
+        fields+='<div class="field"><label for="'+id+'">'+esc(f.label)+'</label><select id="'+id+'">';
+        fields+='<option value="">— 请选择 —</option>';
+        f.opts.forEach(function(o,oi){fields+='<option value="'+oi+'">'+esc(o)+'</option>'});
+        fields+='</select></div>';
+      }else{
+        fields+='<div class="field"><label for="'+id+'">'+esc(f.label)+'</label><input id="'+id+'" type="text" value="'+esc(f.v||'')+'"></div>';
+      }
+    });
+    h+=fields+'<button class="btn" onclick="grade('+state.ch+','+ci+')">提交判定</button>'+
+       '<button class="btn ghost" onclick="showAnswer('+state.ch+','+ci+')">直接看依据</button>'+
+       '<div class="result" id="res_'+state.ch+'_'+ci+'"></div>';
+    card.innerHTML=h;box.appendChild(card);
+  });
+}
+function collect(ch,ci){
+  var c=DATA[ch].cases[ci],vals={};
+  c.fields.forEach(function(f,fi){
+    var el=document.getElementById('f_'+ch+'_'+ci+'_'+fi);
+    vals[f.k]=f.opts?el.value:(f.k==='real'?parseInt(el.value,10):el.value);
+  });
+  return vals;
+}
+function grade(ch,ci){
+  var c=DATA[ch].cases[ci],vals=collect(ch,ci),ok=true,miss=[];
+  Object.keys(c.answer).forEach(function(k){
+    if(String(vals[k])!==String(c.answer[k])){ok=false;miss.push(k)}
+  });
+  var res=document.getElementById('res_'+ch+'_'+ci);
+  res.className='result '+(ok?'ok':'no');
+  var verdict=ok?c.verdict:(c.wrong_tip+'<br><b>再对照判定表：</b>'+c.verdict);
+  res.innerHTML='<b>'+(ok?'✓ 判定正确':'✗ 与判定表不符，请复核')+'</b>'+
+    '<div>'+esc(verdict).replace(/<br>/g,'<br>')+'</div>'+
+    '<div class="refs"><b>判定依据（行位）：</b><ul>'+c.rows.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>'+
+    '<b>引用码 / 错判库：</b>'+c.refs.map(function(r){return '<span class="code">'+esc(r)+'</span>'}).join(' ')+'</div>';
+  logRecord(ch,ci,vals,ok,c);
+}
+function showAnswer(ch,ci){
+  var c=DATA[ch].cases[ci],vals=collect(ch,ci);
+  var res=document.getElementById('res_'+ch+'_'+ci);
+  res.className='result ok';
+  res.innerHTML='<b>判定依据（标准答案）</b><div>'+esc(c.verdict)+'</div>'+
+    '<div class="refs"><ul>'+c.rows.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>'+
+    '<b>引用码 / 错判库：</b>'+c.refs.map(function(r){return '<span class="code">'+esc(r)+'</span>'}).join(' ')+'</div>';
+  logRecord(ch,ci,vals,null,c);
+}
+function logRecord(ch,ci,vals,ok,c){
+  state.log.unshift({
+    ts:new Date().toISOString(),ch:ch,pg:DATA[ch].pg,case:c.name,type:c.type,
+    input:vals,verdict:ok===null?'查看依据':(ok?'正确':'不符'),
+    judge_rows:c.rows,refs:c.refs
+  });
+  if(state.log.length>200)state.log=state.log.slice(0,200);
+  saveLog();renderLog();
+}
+function renderLog(){
+  var el=document.getElementById('log');
+  document.getElementById('logcnt').textContent='本机已留痕 '+state.log.length+' 条（每条含：输入数据 + 判据行位 + 决策/判定 + 复盘依据）';
+  if(!state.log.length){el.innerHTML='<p class="cnt">尚无练习记录。提交判定后自动留痕。</p>';return}
+  var h='<table class="log"><tr><th>时间</th><th>章 / 场景</th><th>输入数据</th><th>判定</th><th>判据行位 / 引用码</th></tr>';
+  state.log.slice(0,12).forEach(function(r){
+    h+='<tr><td>'+esc(r.ts.slice(0,16).replace('T',' '))+'</td>'+
+       '<td>第'+r.ch+'章 '+esc(r.case)+'</td>'+
+       '<td>'+esc(JSON.stringify(r.input))+'</td>'+
+       '<td>'+esc(r.verdict)+'</td>'+
+       '<td>'+esc(r.judge_rows[0]||'')+' <span class="code">'+esc(r.refs[0]||'')+'</span></td></tr>';
+  });
+  h+='</table>';
+  el.innerHTML=h;
+}
+function exportLog(){
+  var blob=new Blob([JSON.stringify(state.log,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rmc-训练留痕-回流.json';a.click();
+}
+function clearLog(){if(confirm('清空本机留痕？')){state.log=[];saveLog();renderLog()}}
+document.addEventListener('DOMContentLoaded',function(){renderTabs();renderCases();renderLog()});
+</script></body></html>
