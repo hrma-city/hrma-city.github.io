@@ -16,8 +16,6 @@ th{background:var(--navy);color:#fff}tbody tr:nth-child(even){background:#F6F9FB
 .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
 .btn:hover{background:#14486E}
 input[type=file],textarea,select,input[type=text]{font:inherit;font-size:14px;padding:7px 10px;border:1px solid #C9D3DD;border-radius:6px;max-width:560px;width:100%}
-textarea{min-height:70px}
-.field{margin:10px 0}.field label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
 .stat{display:inline-block;background:#F4F7FA;border:1px solid #C9DDEC;border-radius:8px;padding:10px 16px;margin:6px 8px 6px 0;text-align:center}
 .stat b{display:block;font-size:22px;color:var(--navy)}
 .stat span{font-size:12px;color:var(--mut)}
@@ -27,26 +25,33 @@ textarea{min-height:70px}
 </style></head><body><div class="wrap">
 <p><span class="badge">门内 · 需登录 · P1 回流看板 · 2027-01-02</span></p>
 <h1>演练记录 → 错判 / 卡点库 · 回流看板</h1>
-<p class="sub">把训练演练页导出的留痕 JSON 导入此处，自动归集为「按章统计 + 待核查清单」，供教材升版与卡点库引用。</p>
-<div class="note"><b>回流链路：</b>章节演练（判分＋留痕）→ 导出 JSON → 本看板导入归集 → 待核查清单 → 错判库 / 卡点库修订提案 → 教材活页卡版本更新记录。<b>AI 不进决策位</b>：看板只做归集统计，判定与修订由教师按判据复核。</div>
-<h2>一、导入留痕</h2>
+<p class="sub">导入训练演练留痕 JSON 与读书会四维采样 JSON，自动归集为「按章统计 + 待核查清单 + 四维采样」，供教材升版与卡点库引用。</p>
+<div class="note"><b>回流链路：</b>章节演练（判分＋留痕）→ 导出 JSON → 本看板导入归集 → 待核查清单 → 错判库 / 卡点库修订提案 → 教材活页卡版本更新记录。<b>AI 不进决策位</b>。</div>
+<h2>一、导入</h2>
 <input type="file" id="file" accept=".json" multiple>
-<button class="btn ghost" onclick="document.getElementById('file').click()">选择一个或多个留痕 JSON</button>
+<button class="btn ghost" onclick="document.getElementById('file').click()">选择留痕 / 采样 JSON（可多选）</button>
 <h2>二、总览</h2>
 <div id="stats"></div>
-<h2>三、按章统计</h2>
+<h2>三、按章统计（训练留痕）</h2>
 <table><thead><tr><th>章节</th><th>练习数</th><th>正确</th><th>不符</th><th>正确率</th></tr></thead><tbody id="bych"></tbody></table>
 <h2>四、待核查清单（不符排前，最多 30 条）</h2>
 <table><thead><tr><th>时间</th><th>章 / 场景</th><th>输入数据</th><th>判定</th><th>应查判据</th></tr></thead><tbody id="watch"></tbody></table>
+<h2>五、四维采样（卡点候选）</h2>
+<table><thead><tr><th>时间</th><th>对象</th><th>维度</th><th>内容</th><th>关联章</th></tr></thead><tbody id="survey"></tbody></table>
 <button class="btn" onclick="exportAgg()">导出回流汇总 JSON（供教材升版引用）</button>
 <button class="btn ghost" onclick="clearBoard()">清空看板数据</button>
 <div class="note"><b>边界：</b>门内使用；数据存本机浏览器；不宣称职业资格；所有阈值为教学起点，须用本店真实数据校准（标准 §8）。</div>
 </div><script>
-var LS='rmc_reflux_board_v1';
-var board=load();
-function load(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}}
-function save(){try{localStorage.setItem(LS,JSON.stringify(board))}catch(e){}}
+var LS='rmc_reflux_board_v2';
+var DATA={log:{},survey:{}};
+function load(){try{var d=JSON.parse(localStorage.getItem(LS)||'{}');return {log:d.log||{},survey:d.survey||{}}}catch(e){return {log:{},survey:{}}}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(DATA))}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function inpTxt(inp){
+  if(inp==null)return '';
+  if(typeof inp==='object'){return Object.keys(inp).map(function(k){return k+'='+(typeof inp[k]==='object'?JSON.stringify(inp[k]):inp[k])}).join('；')}
+  return String(inp);
+}
 
 function importFiles(files){
   var pending=files.length, batch=[];
@@ -58,28 +63,36 @@ function importFiles(files){
         if(!Array.isArray(arr))arr=[arr];
         batch=batch.concat(arr);
       }catch(e){alert('文件解析失败：'+f.name)}
-      if(--pending===0){merge(batch)}
+      if(--pending===0)merge(batch);
     };
     r.readAsText(f);
   });
 }
 function merge(arr){
   arr.forEach(function(r){
-    var key=(r.ts||'')+'|'+(r.ch||'')+'|'+(r.case||'');
-    board[key]=r;
+    if(r && r.type==='rmc-survey-v1'){
+      var sk=r.ts+'|'+(r.who||'');
+      DATA.survey[sk]=r;
+    }else if(r && r.verdict){
+      var key=(r.ts||'')+'|'+(r.ch||'')+'|'+(r.case||'');
+      DATA.log[key]=r;
+    }
   });
   save();render();
 }
+
 function render(){
-  var rows=Object.values(board);
+  var rows=Object.values(DATA.log);
   var graded=rows.filter(function(r){return r.verdict!=='查看依据'});
   var ok=graded.filter(function(r){return r.verdict==='正确'});
   var bad=graded.filter(function(r){return r.verdict==='不符'});
+
   // 按章聚合
   var byCh={};
   graded.forEach(function(r){
-    if(!byCh[r.ch])byCh[r.ch]={n:0,ok:0,bad:0};
-    byCh[r.ch].n++; if(r.verdict==='正确')byCh[r.ch].ok++; else byCh[r.ch].bad++;
+    var k=String(r.ch);
+    if(!byCh[k])byCh[k]={n:0,ok:0,bad:0};
+    byCh[k].n++; if(r.verdict==='正确')byCh[k].ok++; else byCh[k].bad++;
   });
   var h1='';
   Object.keys(byCh).sort(function(a,b){return a-b}).forEach(function(ch){
@@ -87,38 +100,58 @@ function render(){
     h1+='<tr><td>第 '+ch+' 章</td><td>'+s.n+'</td><td class="okk">'+s.ok+'</td><td class="kpi">'+s.bad+'</td><td>'+(s.n?Math.round(s.ok/s.n*100)+'%':'—')+'</td></tr>';
   });
   document.getElementById('bych').innerHTML=h1||'<tr><td colspan="5">暂无数据——请先在训练演练页练习并导出留痕 JSON。</td></tr>';
-  // 待核查清单（不符的排前）
+
+  // 待核查清单（不符排前 + 查看依据）
   var watch=bad.concat(rows.filter(function(r){return r.verdict==='查看依据'}));
   var h2='';
   watch.slice(0,30).forEach(function(r){
-    h2+='<tr><td>'+esc((r.ts||'').slice(0,16).replace('T',' '))+'</td><td>第'+esc(r.ch)+'章 '+esc(r.case||'')+'</td>'+
-        '<td>'+esc(JSON.stringify(r.input||{})).slice(0,120)+'</td>'+
+    h2+='<tr><td>'+esc((r.ts||'').slice(0,16).replace('T',' '))+'</td><td>第'+esc(r.ch)+'章 '+esc((r.case||'').slice(0,22))+'</td>'+
+        '<td>'+esc(inpTxt(r.input)).slice(0,140)+'</td>'+
         '<td class="kpi">'+esc(r.verdict)+'</td>'+
         '<td>'+esc((r.judge_rows||[])[0]||'')+'</td></tr>';
   });
   document.getElementById('watch').innerHTML=h2||'<tr><td colspan="5">暂无待核查项。</td></tr>';
+
+  // 四维采样
+  var sv=Object.values(DATA.survey);
+  var h3='';
+  sv.sort(function(a,b){return (b.ts||'').localeCompare(a.ts||'')}).forEach(function(r){
+    var dims=[];
+    if(r.level)dims.push('水平'); if(r.pain)dims.push('痛点');
+    if(r.dilemma)dims.push('困境'); if(r.stuck)dims.push('卡点');
+    var content=r.stuck||r.pain||r.dilemma||r.level||'';
+    h3+='<tr><td>'+esc((r.ts||'').slice(0,16).replace('T',' '))+'</td><td>'+esc((r.role||'')+' '+(r.who||''))+'</td>'+
+        '<td>'+esc(dims.join('/'))+'</td><td>'+esc(content).slice(0,120)+'</td><td>'+esc(r.chapter||'—')+'</td></tr>';
+  });
+  document.getElementById('survey').innerHTML=h3||'<tr><td colspan="5">暂无四维采样——可在「读书会四维采样登记」页登记并导出 JSON 后导入。</td></tr>';
+
+  var s=Object.keys(DATA.survey).length;
   document.getElementById('stats').innerHTML=
-    '<div class="stat"><b>'+rows.length+'</b><span>留痕总数</span></div>'+
+    '<div class="stat"><b>'+rows.length+'</b><span>训练留痕总数</span></div>'+
     '<div class="stat"><b>'+graded.length+'</b><span>已判分</span></div>'+
     '<div class="stat"><b class="okk">'+ok.length+'</b><span>判定正确</span></div>'+
     '<div class="stat"><b class="kpi">'+bad.length+'</b><span>判定不符（待核查）</span></div>'+
+    '<div class="stat"><b>'+s+'</b><span>四维采样</span></div>'+
     '<div class="stat"><b>'+(graded.length?Math.round(ok.length/graded.length*100)+'%':'—')+'</b><span>总正确率</span></div>';
 }
 function exportAgg(){
-  var rows=Object.values(board);
+  var rows=Object.values(DATA.log), sv=Object.values(DATA.survey);
   var byCh={};
+  graded=rows.filter(function(r){return r.verdict!=='查看依据'});
   rows.forEach(function(r){
     if(r.verdict==='查看依据')return;
-    if(!byCh[r.ch])byCh[r.ch]={n:0,ok:0,bad:0,watch:[]};
-    byCh[r.ch].n++;
-    if(r.verdict==='正确')byCh[r.ch].ok++; else {byCh[r.ch].bad++; byCh[r.ch].watch.push({case:r.case,input:r.input,rows:r.judge_rows,ts:r.ts})}
+    var k=String(r.ch);
+    if(!byCh[k])byCh[k]={n:0,ok:0,bad:0,watch:[]};
+    byCh[k].n++;
+    if(r.verdict==='正确')byCh[k].ok++; else {byCh[k].bad++;byCh[k].watch.push({case:r.case,input:inpTxt(r.input),rows:r.judge_rows,ts:r.ts})}
   });
   var agg={generated:new Date().toISOString(),type:'rmc-reflux-summary-v1',byChapter:byCh,
-           note:'供教材升版引用：各章错判高频场景与卡点待核查清单；引用码见 standards.html'};
+    surveys:sv.map(function(r){return {ts:r.ts,who:r.who,role:r.role,dims:[r.level?'水平':'',r.pain?'痛点':'',r.dilemma?'困境':'',r.stuck?'卡点':''].filter(Boolean),content:r.stuck||r.pain||r.dilemma||r.level,chapter:r.chapter}}),
+    note:'供教材升版引用：各章错判高频场景、待核查清单与四维采样；引用码见 standards.html'};
   var blob=new Blob([JSON.stringify(agg,null,2)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rmc-回流汇总.json';a.click();
 }
-function clearBoard(){if(confirm('清空看板数据？')){board={};save();render()}}
+function clearBoard(){if(confirm('清空看板数据？')){DATA={log:{},survey:{}};save();render()}}
 document.getElementById('file').addEventListener('change',function(e){if(e.target.files.length)importFiles(e.target.files)});
 render();
 </script></body></html>
