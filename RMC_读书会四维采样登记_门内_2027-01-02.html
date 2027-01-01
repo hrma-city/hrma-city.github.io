@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<script src="auth.js?v=2"></script><script src="assets/js/access-gate.js?v=v12"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RMC 读书会四维采样登记（门内）</title><style>
+:root{--navy:#1B3A5C;--blue:#1B5E8C;--gold:#B8894A;--ink:#1F2933;--mut:#52606D;--line:#DCE5EC}
+*{box-sizing:border-box}body{margin:0;background:#F5F8FA;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:34px 24px 90px;background:#fff;box-shadow:0 2px 16px rgba(31,51,85,.06)}
+h1{color:var(--navy);font-size:24px;border-bottom:3px solid var(--blue);padding-bottom:12px}
+h2{color:var(--navy);font-size:18px;margin-top:28px;padding-left:12px;border-left:4px solid var(--gold)}
+h3{color:var(--blue);font-size:15px;margin-top:18px}
+.badge{display:inline-block;background:#F3EAD8;color:#8A6A3A;border:1px solid #E4DAC6;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.sub{color:var(--mut);font-size:13px;margin:4px 0 14px}
+.note{background:#EAF1F7;border-left:4px solid var(--blue);padding:10px 14px;font-size:13px;color:var(--navy);border-radius:0 6px 6px 0;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}tbody tr:nth-child(even){background:#F6F9FB}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:6px;padding:8px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:6px 8px 6px 0}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn:hover{background:#14486E}
+input[type=file],textarea,select,input[type=text]{font:inherit;font-size:14px;padding:7px 10px;border:1px solid #C9D3DD;border-radius:6px;max-width:560px;width:100%}
+textarea{min-height:70px}
+.field{margin:10px 0}.field label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.stat{display:inline-block;background:#F4F7FA;border:1px solid #C9DDEC;border-radius:8px;padding:10px 16px;margin:6px 8px 6px 0;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--mut)}
+.kpi{color:#B4574A;font-weight:700}
+.okk{color:#2F7A3E;font-weight:700}
+@media print{.btn,input,textarea{display:none}.wrap{box-shadow:none;padding:0}}
+</style></head><body><div class="wrap">
+<p><span class="badge">门内 · 需登录 · P2 读书会四维采样 · 2027-01-02</span></p>
+<h1>读书会四维采样登记 · 真实水平 / 痛点 / 困境 / 卡点</h1>
+<p class="sub">读书会现场用：每位教师的发言按四维当场登记，24h 内导出回流卡点库「待核查清单」与教材修订提案。</p>
+<div class="note"><b>四维定义（对应读书会 SOP 采样机制）：</b><b>真实水平</b>＝能不能讲清概念/算例（费曼输出质量）；<b>痛点</b>＝教学中最想解决的事；<b>困境</b>＝处境限制（课时/系统/数据/支持）；<b>卡点</b>＝某个具体知识点或判据「过不去」的地方。登记即候选卡点条目，采纳即署名。</div>
+<div class="field"><label>对象称呼（可选）</label><input type="text" id="who" placeholder="如：李老师 / 王同学"></div>
+<div class="field"><label>身份</label><select id="role"><option value="">— 请选择 —</option><option>高职教师</option><option>本科教师</option><option>学生</option><option>行业从业者</option><option>其他</option></select></div>
+<div class="field"><label>① 真实水平（能不能讲清楚）</label><textarea id="level" placeholder="例：能背 RevPAR 公式，但讲不清为什么分母用可售房而非已售房"></textarea></div>
+<div class="field"><label>② 痛点（最想解决的事）</label><textarea id="pain" placeholder="例：想加实训课时但没有可用的系统与数据"></textarea></div>
+<div class="field"><label>③ 困境（处境限制）</label><textarea id="dilemma" placeholder="例：一学期 32 学时，46 章上不完；学校不给买 RMS"></textarea></div>
+<div class="field"><label>④ 卡点（具体过不去的知识点/判据）</label><textarea id="stuck" placeholder="例：保护位每天重算，但不知道高价期望需求用什么数据估"></textarea></div>
+<div class="field"><label>关联章节（可选，如：第 13 章）</label><input type="text" id="chapter"></div>
+<div class="field"><label>期望（可选）</label><input type="text" id="wish" placeholder="例：希望有现成的演唱会周末实训包"></div>
+<button class="btn" onclick="submit()">登记这条采样</button>
+<button class="btn ghost" onclick="exportRecs()">导出采样 JSON（回流用）</button>
+<button class="btn ghost" onclick="clearRecs()">清空本机记录</button>
+<h2>本机登记列表</h2>
+<div class="sub" id="cnt"></div>
+<div id="list"></div>
+<div class="note"><b>回流去向：</b>导出的 JSON 与训练留痕同属「产出回流」输入——卡点进卡点库「待核查清单」，痛点/困境进教材修订提案，真实水平进教学标准 §8 校准依据。采纳即署名，记入活页卡版本更新记录。<b>边界：</b>门内使用；登记内容如含企业/个人信息须脱敏，不进公开面客页。</div>
+</div><script>
+var LS='rmc_survey_log_v1';
+var recs=load();
+function load(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return []}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(recs))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function submit(){
+  var g=function(id){return document.getElementById(id).value.trim()};
+  var r={
+    ts:new Date().toISOString(), type:'rmc-survey-v1',
+    who:g('who'), role:g('role'),
+    level:g('level'), pain:g('pain'), dilemma:g('dilemma'), stuck:g('stuck'),
+    chapter:g('chapter'), wish:g('wish')
+  };
+  if(!r.level&&!r.pain&&!r.dilemma&&!r.stuck){alert('四维至少填一维');return}
+  recs.unshift(r); if(recs.length>300)recs=recs.slice(0,300);
+  save(); render(); clearForm();
+}
+function clearForm(){['who','role','level','pain','dilemma','stuck','chapter','wish'].forEach(function(id){document.getElementById(id).value=''})}
+function render(){
+  document.getElementById('cnt').textContent='本机已登记 '+recs.length+' 条四维采样';
+  var h='';
+  if(!recs.length){h='<p class="sub">尚无登记。每条登记 = 一条卡点库候选条目。</p>'}
+  else{
+    h='<table><thead><tr><th>时间</th><th>对象</th><th>维度</th><th>内容摘要</th><th>关联章</th></tr></thead><tbody>';
+    recs.slice(0,15).forEach(function(r){
+      var dims=[];
+      if(r.level)dims.push('水平');
+      if(r.pain)dims.push('痛点');
+      if(r.dilemma)dims.push('困境');
+      if(r.stuck)dims.push('卡点');
+      var content=r.stuck||r.pain||r.dilemma||r.level;
+      h+='<tr><td>'+esc(r.ts.slice(0,16).replace('T',' '))+'</td><td>'+esc((r.role||'')+' '+(r.who||''))+'</td>'+
+         '<td>'+dims.join('/')+'</td><td>'+esc(content).slice(0,90)+'</td><td>'+esc(r.chapter||'—')+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  document.getElementById('list').innerHTML=h;
+}
+function exportRecs(){
+  var blob=new Blob([JSON.stringify(recs,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rmc-四维采样-回流.json';a.click();
+}
+function clearRecs(){if(confirm('清空本机采样记录？')){recs=[];save();render()}}
+document.addEventListener('DOMContentLoaded',render);
+</script></body></html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<script src="auth.js?v=2"></script><script src="assets/js/access-gate.js?v=v12"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RMC 演练回流看板（门内）</title><style>
+:root{--navy:#1B3A5C;--blue:#1B5E8C;--gold:#B8894A;--ink:#1F2933;--mut:#52606D;--line:#DCE5EC}
+*{box-sizing:border-box}body{margin:0;background:#F5F8FA;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:34px 24px 90px;background:#fff;box-shadow:0 2px 16px rgba(31,51,85,.06)}
+h1{color:var(--navy);font-size:24px;border-bottom:3px solid var(--blue);padding-bottom:12px}
+h2{color:var(--navy);font-size:18px;margin-top:28px;padding-left:12px;border-left:4px solid var(--gold)}
+h3{color:var(--blue);font-size:15px;margin-top:18px}
+.badge{display:inline-block;background:#F3EAD8;color:#8A6A3A;border:1px solid #E4DAC6;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.sub{color:var(--mut);font-size:13px;margin:4px 0 14px}
+.note{background:#EAF1F7;border-left:4px solid var(--blue);padding:10px 14px;font-size:13px;color:var(--navy);border-radius:0 6px 6px 0;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}tbody tr:nth-child(even){background:#F6F9FB}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:6px;padding:8px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:6px 8px 6px 0}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn:hover{background:#14486E}
+input[type=file],textarea,select,input[type=text]{font:inherit;font-size:14px;padding:7px 10px;border:1px solid #C9D3DD;border-radius:6px;max-width:560px;width:100%}
+textarea{min-height:70px}
+.field{margin:10px 0}.field label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.stat{display:inline-block;background:#F4F7FA;border:1px solid #C9DDEC;border-radius:8px;padding:10px 16px;margin:6px 8px 6px 0;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--mut)}
+.kpi{color:#B4574A;font-weight:700}
+.okk{color:#2F7A3E;font-weight:700}
+@media print{.btn,input,textarea{display:none}.wrap{box-shadow:none;padding:0}}
+</style></head><body><div class="wrap">
+<p><span class="badge">门内 · 需登录 · P1 回流看板 · 2027-01-02</span></p>
+<h1>演练记录 → 错判 / 卡点库 · 回流看板</h1>
+<p class="sub">把训练演练页导出的留痕 JSON 导入此处，自动归集为「按章统计 + 待核查清单」，供教材升版与卡点库引用。</p>
+<div class="note"><b>回流链路：</b>章节演练（判分＋留痕）→ 导出 JSON → 本看板导入归集 → 待核查清单 → 错判库 / 卡点库修订提案 → 教材活页卡版本更新记录。<b>AI 不进决策位</b>：看板只做归集统计，判定与修订由教师按判据复核。</div>
+<h2>一、导入留痕</h2>
+<input type="file" id="file" accept=".json" multiple>
+<button class="btn ghost" onclick="document.getElementById('file').click()">选择一个或多个留痕 JSON</button>
+<h2>二、总览</h2>
+<div id="stats"></div>
+<h2>三、按章统计</h2>
+<table><thead><tr><th>章节</th><th>练习数</th><th>正确</th><th>不符</th><th>正确率</th></tr></thead><tbody id="bych"></tbody></table>
+<h2>四、待核查清单（不符排前，最多 30 条）</h2>
+<table><thead><tr><th>时间</th><th>章 / 场景</th><th>输入数据</th><th>判定</th><th>应查判据</th></tr></thead><tbody id="watch"></tbody></table>
+<button class="btn" onclick="exportAgg()">导出回流汇总 JSON（供教材升版引用）</button>
+<button class="btn ghost" onclick="clearBoard()">清空看板数据</button>
+<div class="note"><b>边界：</b>门内使用；数据存本机浏览器；不宣称职业资格；所有阈值为教学起点，须用本店真实数据校准（标准 §8）。</div>
+</div><script>
+var LS='rmc_reflux_board_v1';
+var board=load();
+function load(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(board))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function importFiles(files){
+  var pending=files.length, batch=[];
+  Array.prototype.forEach.call(files,function(f){
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var arr=JSON.parse(r.result);
+        if(!Array.isArray(arr))arr=[arr];
+        batch=batch.concat(arr);
+      }catch(e){alert('文件解析失败：'+f.name)}
+      if(--pending===0){merge(batch)}
+    };
+    r.readAsText(f);
+  });
+}
+function merge(arr){
+  arr.forEach(function(r){
+    var key=(r.ts||'')+'|'+(r.ch||'')+'|'+(r.case||'');
+    board[key]=r;
+  });
+  save();render();
+}
+function render(){
+  var rows=Object.values(board);
+  var graded=rows.filter(function(r){return r.verdict!=='查看依据'});
+  var ok=graded.filter(function(r){return r.verdict==='正确'});
+  var bad=graded.filter(function(r){return r.verdict==='不符'});
+  // 按章聚合
+  var byCh={};
+  graded.forEach(function(r){
+    if(!byCh[r.ch])byCh[r.ch]={n:0,ok:0,bad:0};
+    byCh[r.ch].n++; if(r.verdict==='正确')byCh[r.ch].ok++; else byCh[r.ch].bad++;
+  });
+  var h1='';
+  Object.keys(byCh).sort(function(a,b){return a-b}).forEach(function(ch){
+    var s=byCh[ch];
+    h1+='<tr><td>第 '+ch+' 章</td><td>'+s.n+'</td><td class="okk">'+s.ok+'</td><td class="kpi">'+s.bad+'</td><td>'+(s.n?Math.round(s.ok/s.n*100)+'%':'—')+'</td></tr>';
+  });
+  document.getElementById('bych').innerHTML=h1||'<tr><td colspan="5">暂无数据——请先在训练演练页练习并导出留痕 JSON。</td></tr>';
+  // 待核查清单（不符的排前）
+  var watch=bad.concat(rows.filter(function(r){return r.verdict==='查看依据'}));
+  var h2='';
+  watch.slice(0,30).forEach(function(r){
+    h2+='<tr><td>'+esc((r.ts||'').slice(0,16).replace('T',' '))+'</td><td>第'+esc(r.ch)+'章 '+esc(r.case||'')+'</td>'+
+        '<td>'+esc(JSON.stringify(r.input||{})).slice(0,120)+'</td>'+
+        '<td class="kpi">'+esc(r.verdict)+'</td>'+
+        '<td>'+esc((r.judge_rows||[])[0]||'')+'</td></tr>';
+  });
+  document.getElementById('watch').innerHTML=h2||'<tr><td colspan="5">暂无待核查项。</td></tr>';
+  document.getElementById('stats').innerHTML=
+    '<div class="stat"><b>'+rows.length+'</b><span>留痕总数</span></div>'+
+    '<div class="stat"><b>'+graded.length+'</b><span>已判分</span></div>'+
+    '<div class="stat"><b class="okk">'+ok.length+'</b><span>判定正确</span></div>'+
+    '<div class="stat"><b class="kpi">'+bad.length+'</b><span>判定不符（待核查）</span></div>'+
+    '<div class="stat"><b>'+(graded.length?Math.round(ok.length/graded.length*100)+'%':'—')+'</b><span>总正确率</span></div>';
+}
+function exportAgg(){
+  var rows=Object.values(board);
+  var byCh={};
+  rows.forEach(function(r){
+    if(r.verdict==='查看依据')return;
+    if(!byCh[r.ch])byCh[r.ch]={n:0,ok:0,bad:0,watch:[]};
+    byCh[r.ch].n++;
+    if(r.verdict==='正确')byCh[r.ch].ok++; else {byCh[r.ch].bad++; byCh[r.ch].watch.push({case:r.case,input:r.input,rows:r.judge_rows,ts:r.ts})}
+  });
+  var agg={generated:new Date().toISOString(),type:'rmc-reflux-summary-v1',byChapter:byCh,
+           note:'供教材升版引用：各章错判高频场景与卡点待核查清单；引用码见 standards.html'};
+  var blob=new Blob([JSON.stringify(agg,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rmc-回流汇总.json';a.click();
+}
+function clearBoard(){if(confirm('清空看板数据？')){board={};save();render()}}
+document.getElementById('file').addEventListener('change',function(e){if(e.target.files.length)importFiles(e.target.files)});
+render();
+</script></body></html>
