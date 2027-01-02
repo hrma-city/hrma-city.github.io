@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<script src="auth.js?v=2"></script><script src="assets/js/access-gate.js?v=v12"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 场景脚本模板</title><style>
+:root{--navy:#1B3A5C;--blue:#1B5E8C;--gold:#B8894A;--bg:#F4F7FA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#22303F;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:34px 26px 70px;background:#fff;min-height:100vh;box-shadow:0 2px 16px rgba(31,51,85,.07)}
+h1{color:var(--navy);font-size:23px;border-bottom:3px solid var(--blue);padding-bottom:10px;margin-top:8px}
+h2{color:var(--navy);font-size:18px;margin-top:26px;padding-left:10px;border-left:4px solid var(--blue)}
+h3{color:var(--blue);font-size:15.5px;margin-top:18px}
+.badge{display:inline-block;background:var(--navy);color:#fff;font-size:12px;padding:3px 10px;border-radius:12px}
+.note{background:#EAF1F7;border-left:4px solid var(--blue);padding:9px 14px;color:#1F3355;font-size:13.5px;margin:12px 0}
+.warn{background:#FBF3E4;border-left:4px solid var(--gold);padding:9px 14px;color:#6B531B;font-size:13.5px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid #DCE5EC;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:600}
+tbody tr:nth-child(even){background:#F6F9FB}
+label{display:block;font-weight:700;color:var(--navy);margin:14px 0 4px;font-size:13.5px}
+input[type=text],textarea,select{width:100%;border:1px solid #C6D4E0;border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;background:#FBFDFE}
+textarea{min-height:64px}
+button{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:9px 22px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
+button:hover{background:#14486E}
+#out{margin-top:10px;min-height:260px;background:#0F2233;color:#D9E6F2;font-family:Menlo,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;padding:14px;border-radius:8px}
+.tree{padding-left:6px}
+.tree li{margin:5px 0;list-style:none}
+.tree li::before{content:"├ ";color:#9BB2CC}
+@media print{.wrap{box-shadow:none}body{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="wrap"><p><span class="badge">门内 · 需登录 · AI 场景脚本模板 · 2027-01-02</span></p>
+<h1>AI 场景脚本模板（系统无关 · 门内）</h1>
+<div class="note"><b>定位：</b>给教师一个「五分钟出一份可用的 AI 陪练脚本」的模板。系统无关、不绑定任何平台（不接问途/Cesim）；<b>AI 只进校验链与陪练位，不进决策位</b>——判分依据永远是判定表行位＋引用码，不是模型说了算。</div>
+<h2>一、脚本七要素</h2>
+<table>
+<tr><th style="width:130px">要素</th><th>填写要求</th><th>示例（第 12 章 超售）</th></tr>
+<tr><td>① 场景名称</td><td>一句话说清情境</td><td>周五满房夜，超售几间</td></tr>
+<tr><td>② 对应章与判定表行位</td><td>指到章＋表＋行，可核</td><td>第 12 章「超额预订」判定表第 2 行（取消率+No-show）</td></tr>
+<tr><td>③ 角色设定</td><td>AI 扮演谁、学生扮演谁</td><td>AI=前台经理（报数据），学生=收益经理（做决定）</td></tr>
+<tr><td>④ 数据输入</td><td>给出可复算的数字（须本店校准）</td><td>可售房 100，取消率 6%，No-show 4%，团队 8 间</td></tr>
+<tr><td>⑤ AI 的任务</td><td>只做三件事：报数据 / 追问理由 / 依判定表复核</td><td>学生给超售数后，AI 按公式复核并追问依据</td></tr>
+<tr><td>⑥ 评分点（红线）</td><td>列出判分点，每点挂引用码</td><td>理论超售=100×10%=10 间；留保护 >0；引用 RMC-JT-E</td></tr>
+<tr><td>⑦ 收尾复盘</td><td>AI 输出复盘三问</td><td>依据哪行？偏差多少？下次怎么改？</td></tr>
+</table>
+<h2>二、生成器（填完点「生成脚本」）</h2>
+<label>① 场景名称</label><input type="text" id="f1" placeholder="如：周五满房夜，超售几间">
+<label>② 对应章与判定表行位</label><input type="text" id="f2" placeholder="如：第 12 章「超额预订」判定表第 2 行">
+<label>③ 角色设定（AI 扮演 / 学生扮演）</label><input type="text" id="f3" placeholder="如：AI=前台经理；学生=收益经理">
+<label>④ 数据输入（可复算的数字，须本店校准）</label><textarea id="f4" placeholder="如：可售房 100；取消率 6%；No-show 4%；团队 8 间"></textarea>
+<label>⑤ AI 的任务（只做：报数据 / 追问理由 / 依判定表复核）</label><textarea id="f5" placeholder="如：学生给出超售数后，按公式复核并追问依据行位"></textarea>
+<label>⑥ 评分点（每点挂引用码）</label><textarea id="f6" placeholder="如：理论超售=10 间（RMC-JT-E）；必须留保护位；说明 Plan B"></textarea>
+<label>⑦ 收尾复盘三问</label><input type="text" id="f7" value="依据哪一行？偏差多少？下次怎么改？">
+<button onclick="gen()">生成脚本</button>
+<div id="out">（生成的脚本显示在这里）</div>
+<div class="warn"><b>使用边界：</b>① 脚本判分点必须人工预先写死并挂引用码，AI 只复核不复判；② 数据须脱敏并经本店校准（标准 §8）；③ 脚本可导入任何对话式 AI 平台使用，本模板不依赖、不推荐、不绑定任何平台。</div>
+<script>
+function gen(){
+ var g=function(id){var v=document.getElementById(id).value.trim();return v||"（待填）"};
+ var s=["【AI 场景脚本 · "+g("f1")+"】","",
+ "一、对应章与判定表行位："+g("f2"),
+ "二、角色：AI 扮演 "+g("f3").split("；")[0]+"；学生扮演 "+(g("f3").split("；")[1]||"（待填）"),
+ "三、数据输入（本店校准）："+g("f4"),
+ "四、AI 任务（不进决策位）：只做——报数据；追问「依据判定表哪一行」；学生作答后按以下评分点复核。",
+ "五、评分点：","- "+g("f6").split(/\n|；|;/).filter(Boolean).join("\n- "),
+ "六、AI 复核口径提示词：请逐条核对评分点，指出学生答对了哪几条、漏了哪几条，并引用判定表行位；不得直接给出新的决策结论。",
+ "七、收尾复盘三问："+g("f7"),
+ "",
+ "（本脚本由 RMC 模板生成 · 判分依据=判定表行位＋引用码 · AI 不进决策位）"].join("\n");
+ document.getElementById("out").textContent=s;
+}
+</script>
+</div></body></html>
