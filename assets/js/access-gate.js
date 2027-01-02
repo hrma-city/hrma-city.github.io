@@ -52,6 +52,7 @@
     'access.html': 1, 'pending.html': 1, 'rejected.html': 1,
     'login.html': 1, 'register.html': 1, 'reset-me.html': 1,
     'admin-approve.html': 1, 'signin.html': 1,
+    'rmc_收益管理单点决策训练包_2027-01-02.html': 1,
     'rmc_收益管理共创社区白皮书_2026-12-30.html': 1
   };
   if (OPEN[here] === 1) return;
